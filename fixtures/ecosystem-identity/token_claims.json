@@ -178,13 +178,13 @@
       "claim": "act",
       "type": "object",
       "shape": {
-        "sub": "string — the service that minted this token"
+        "sub": "string — the prn_ id of the service that asked Accounts for this token"
       },
       "required": false,
-      "meaning": "RFC 8693's actor claim. Present when a SERVICE minted this token while asserting a principal who was not present to sign in — today, the Matrix Application Service resolving an approval gate on behalf of the human who tapped a button in a room. `sub` remains the human; `act.sub` is who spoke for them.",
+      "meaning": "RFC 8693's actor claim. Present when a SERVICE obtained this token for a principal who did not sign in. Accounts sets it on two exchanges: an agent exchange (amr `exchange`), where a service gets a token for an agent of its own workspace, and an assertion exchange (amr `assertion`), where a service speaks for a person who acted from chat, such as a human who tapped an approval button in a room. `sub` is the agent or the person; `act.sub` is the prn_ id of the calling service.",
       "whyItExists": "charter decisions/2026-08-14-approvals-cross-planes-as-events.md requires a human's approval to reach superpipeline AS that human, because a bridge substituting its own identity would make every approval in the suite attribute to one account and void the separation-of-duties check. That requirement creates a token nobody signed in for. Such a token should not be INDISTINGUISHABLE from one a person minted from their own session — delegation that cannot be seen in the record is impersonation with better manners.",
-      "consumerObligation": "A consumer MUST NOT grant more because `act` is present, and MUST NOT deny because it is absent. It carries no authority of its own: the claims beside it are built by the same code path a session token uses, so an assertion can never carry reach the person's own token would not. What a consumer MAY do is RECORD it, so an audit can distinguish 'she approved it' from 'the bridge approved it for her'.",
-      "signedBy": "A separate key from the one session tokens use — agentpod migration 0054. Both are published in the same JWKS and verify identically, so this is an authority boundary rather than a cryptographic one: revoking the bridge's ability to speak for people is deleting one row, and does not sign every human out of the console."
+      "consumerObligation": "A consumer MUST NOT grant more because `act` is present, and MUST NOT deny because it is absent. It carries no authority of its own: the claims beside it are built by the same code path a session token uses, so an assertion can never carry reach the person's own token would not. What a consumer MAY do is RECORD it, so an audit can distinguish 'she approved it' from 'a service approved it for her'.",
+      "signedBy": "Accounts, with the same key as every other token it issues, published in the same JWKS. Nothing about the signature marks the token: the boundary is the calling service's grant. An agent exchange needs `token:agent` and an assertion exchange needs `token:assert`, so revoking a service's ability to speak for people or agents is a grant change, and signs nobody out."
     },
     {
       "claim": "email",
