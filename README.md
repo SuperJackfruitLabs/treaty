@@ -7,15 +7,19 @@ records the agreements between products in prose. treaty holds the parts of thos
 that software must check, so no single product is the authority over a contract several
 products share.
 
-## What will live here
+## What lives here
 
-- **The event envelope:** a small CloudEvents 1.0 codec (binary mode), with conformance tests.
-- **Event schemas:** JSON Schemas for each event type, including audit events.
+- **The event envelope:** a small CloudEvents 1.0 codec (binary mode, over HTTP and NATS). It
+  runs the language-neutral cases in [`fixtures/cloudevents/`](fixtures/cloudevents/README.md).
+- **Schemas:** JSON Schemas for each event type, Matrix event and shared payload under
+  [`schemas/`](schemas/README.md), and OpenAPI 3.1 documents for HTTP APIs. The audit event
+  schema is not written yet; it comes with the shared audit trail.
 - **The identity fixture corpus** (`fixtures/ecosystem-identity/`), moved from AgentPod with
   its history: the id grammar, token claims, the card prompt, the run join key and the chat
   events a gate, question or permission crosses Matrix on.
-- **The relay** that lets Cloudflare Workers and Durable Objects publish to NATS JetStream and
-  receive events by HTTP push.
+- **The relay** ([`apps/relay/`](apps/relay/README.md)) that lets Cloudflare Workers and Durable
+  Objects publish to NATS JetStream and receive events by HTTP push. It is not an npm package: a
+  release tag builds its image and deploys it.
 
 ## Packages
 
