@@ -1,7 +1,7 @@
 {
   "registry": "treaty error codes",
-  "version": 2,
-  "description": "Every error code a suite product's API returns, with the status it carries and the envelope it travels in. SuperPipeline's codes are its statusForCode table, its route-level codes and its entitlement gate's flat product_not_enabled; Accounts' are its flat codes; SuperLibrary's are the flat codes of the routes other products call; AgentPod's are the Matrix errcodes of its Live Activity token routes and the flat codes of its service reads. Seeded 2026-11-22.",
+  "version": 3,
+  "description": "Every error code a suite product's API returns, with the status it carries and the envelope it travels in. SuperPipeline's codes are its statusForCode table, its route-level codes and its entitlement gate's flat product_not_enabled; Accounts' are its flat codes and the code-error.v1 codes of its Matrix link-status route; SuperLibrary's are the flat codes of the routes other products call; AgentPod's are the Matrix errcodes of its Live Activity token routes and the flat codes of its service reads. Seeded 2026-11-22.",
   "codes": [
     {
       "code": "AGENT_NOT_ELIGIBLE",
@@ -1468,6 +1468,41 @@
       "envelope": "flat-error.v1",
       "status": 413,
       "meaning": "A transcript item asked for whole (`full=1`) is over 1 MiB serialised."
+    },
+    {
+      "code": "INVALID_REQUEST",
+      "owner": "accounts",
+      "envelope": "code-error.v1",
+      "status": 400,
+      "meaning": "Matrix link-status: the body is not JSON or not exactly { token, serverName } within their lengths."
+    },
+    {
+      "code": "UNKNOWN_HOMESERVER",
+      "owner": "accounts",
+      "envelope": "code-error.v1",
+      "status": 400,
+      "meaning": "Matrix link-status: the server name is not one of the homeservers Accounts is configured to ask."
+    },
+    {
+      "code": "MATRIX_TOKEN_INVALID",
+      "owner": "accounts",
+      "envelope": "code-error.v1",
+      "status": 400,
+      "meaning": "Matrix link-status: the homeserver did not vouch for the OpenID token, or vouched for an id on another server."
+    },
+    {
+      "code": "HOMESERVER_UNREACHABLE",
+      "owner": "accounts",
+      "envelope": "code-error.v1",
+      "status": 503,
+      "meaning": "Matrix link-status: the homeserver did not answer within 3 s, redirected or failed."
+    },
+    {
+      "code": "RATE_LIMITED",
+      "owner": "accounts",
+      "envelope": "code-error.v1",
+      "status": 429,
+      "meaning": "Matrix link-status: past 60 checks an hour from one address or 600 an hour for one homeserver. The homeserver is not asked."
     }
   ]
 }

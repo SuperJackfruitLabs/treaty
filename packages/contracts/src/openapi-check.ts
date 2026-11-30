@@ -16,6 +16,7 @@ export const ERROR_ENVELOPES = [
   "flat-error.v1",
   "matrix-error.v1",
   "oauth-bearer-error.v1",
+  "code-error.v1",
 ] as const;
 export type ErrorEnvelope = (typeof ERROR_ENVELOPES)[number];
 
@@ -150,6 +151,7 @@ function checkCases(
 function codeOf(envelope: ErrorEnvelope, body: unknown): unknown {
   if (!isObject(body)) return undefined;
   if (envelope === "matrix-error.v1") return body.errcode;
+  if (envelope === "code-error.v1") return body.code;
   if (envelope === "error.v1")
     return isObject(body.error) ? body.error.code : undefined;
   return body.error;

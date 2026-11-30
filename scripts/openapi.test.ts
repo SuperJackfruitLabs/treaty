@@ -14,6 +14,7 @@ const documents = [...bundle.files.keys()]
 describe("schemas/http", () => {
   test("the number of HTTP contracts is recorded here, so adding one is a visible diff", () => {
     expect(documents).toEqual([
+      "schemas/http/accounts/matrix-link-status.v1.openapi.json",
       "schemas/http/accounts/plane.v1.openapi.json",
       "schemas/http/agentpod/capability-catalog.v1.openapi.json",
       "schemas/http/agentpod/evidence.v1.openapi.json",

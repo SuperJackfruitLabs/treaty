@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/SuperJackfruitLabs/treaty/main/schemas/common/code-error.v1.json",
+  "title": "A refusal that names its code at the top level",
+  "description": "Accounts' Matrix link routes answer `{ \"code\": \"<SCREAMING_SNAKE>\" }`, sometimes with a `message` for people beside it. `code` is a name from contracts/error-codes.json in this envelope; `message`, when present, carries no meaning a program may read. Other fields may sit beside them.",
+  "type": "object",
+  "required": ["code"],
+  "properties": {
+    "code": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$"
+    },
+    "message": {
+      "type": "string"
+    }
+  }
+}

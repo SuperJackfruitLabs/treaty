@@ -25,7 +25,8 @@ Every document keeps these rules, checked by `scripts/openapi.test.ts`:
 - Bodies are `application/json`. A response without content accepts only an empty body.
 - Every 4xx and 5xx response is the document's error envelope, `schemas/common/<envelope>.json`,
   named by `x-treaty-error-envelope` (`error.v1` when it names none). The suite's envelopes are
-  `error.v1`, `flat-error.v1` and `matrix-error.v1`; `oauth-bearer-error.v1` is RFC 6750's.
+  `error.v1`, `flat-error.v1`, `matrix-error.v1` and `code-error.v1`; `oauth-bearer-error.v1` is
+  RFC 6750's.
 - An operation names the codes it may return in `x-treaty-error-codes`. Each is the owner's in
   `contracts/error-codes.json`, recorded in the document's envelope. In `oauth-bearer-error.v1`
   a code is RFC 6750's (the schema's `$defs/standardCode`) or the owner's `flat-error.v1` code.

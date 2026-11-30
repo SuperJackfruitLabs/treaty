@@ -750,12 +750,13 @@
     },
     {
       "id": "accounts.matrix-link",
-      "title": "Linking a Matrix account with a homeserver OpenID token",
+      "title": "Linking a Matrix account with a homeserver OpenID token, and asking whether it is linked",
       "owner": "accounts",
       "consumers": ["supermessage"],
       "kind": "http",
       "status": "contracted",
       "contract": [
+        "schemas/http/accounts/matrix-link-status.v1.openapi.json",
         "schemas/urls/accounts-matrix-link.v1.json",
         "schemas/urls/supermessage-linked.v1.json",
         "fixtures/urls/accounts-matrix-link.v1.cases.json",
@@ -769,6 +770,7 @@
         "accounts:src/client/link-matrix.page.ts",
         "accounts:src/pages/link-matrix.tsx",
         "accounts:src/me/identities-routes.ts",
+        "accounts:src/me/matrix-link-status-routes.ts",
         "supermessage:crates/supermessage-core/src/account_link.rs"
       ]
     },
