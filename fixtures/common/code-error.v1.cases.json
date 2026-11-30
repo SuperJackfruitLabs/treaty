@@ -1,0 +1,39 @@
+{
+  "valid": {
+    "a code alone": { "code": "MATRIX_TOKEN_INVALID" },
+    "a code with a message": {
+      "code": "IDENTITY_TAKEN",
+      "message": "That Matrix id is linked to somebody else."
+    },
+    "a refusal with a field beside it": {
+      "code": "RATE_LIMITED",
+      "retryAfter": 60
+    }
+  },
+  "invalid": [
+    {
+      "why": "no code",
+      "body": { "message": "Try again later." }
+    },
+    {
+      "why": "a lower-case code",
+      "body": { "code": "matrix_token_invalid" }
+    },
+    {
+      "why": "a flat-error.v1 body",
+      "body": { "error": "invalid_request" }
+    },
+    {
+      "why": "an error.v1 body",
+      "body": { "error": { "code": "INVALID_REQUEST", "message": "bad" } }
+    },
+    {
+      "why": "a code that is not a string",
+      "body": { "code": 400 }
+    },
+    {
+      "why": "a message that is not a string",
+      "body": { "code": "RATE_LIMITED", "message": 1 }
+    }
+  ]
+}

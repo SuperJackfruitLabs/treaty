@@ -1,0 +1,158 @@
+{
+  "operations": {
+    "matrixLinkStatus": {
+      "request": {
+        "valid": {
+          "a token and its server": {
+            "token": "syt_YWxpY2U_openid_token",
+            "serverName": "id.agentpod.dev"
+          },
+          "a server with a port": {
+            "token": "t",
+            "serverName": "matrix.example.org:8448"
+          }
+        },
+        "invalid": [
+          {
+            "why": "no token (INVALID_REQUEST)",
+            "body": { "serverName": "id.agentpod.dev" }
+          },
+          {
+            "why": "no serverName (INVALID_REQUEST)",
+            "body": { "token": "syt_YWxpY2U_openid_token" }
+          },
+          {
+            "why": "an empty token (INVALID_REQUEST)",
+            "body": { "token": "", "serverName": "id.agentpod.dev" }
+          },
+          {
+            "why": "a token longer than 512 (INVALID_REQUEST)",
+            "body": {
+              "token": "ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+              "serverName": "id.agentpod.dev"
+            }
+          },
+          {
+            "why": "an empty serverName (INVALID_REQUEST)",
+            "body": { "token": "t", "serverName": "" }
+          },
+          {
+            "why": "an unknown field (INVALID_REQUEST)",
+            "body": {
+              "token": "t",
+              "serverName": "id.agentpod.dev",
+              "extra": 1
+            }
+          },
+          {
+            "why": "the self-link page's field names (INVALID_REQUEST)",
+            "body": { "t": "t", "s": "id.agentpod.dev" }
+          }
+        ]
+      },
+      "responses": {
+        "200": {
+          "valid": {
+            "not linked": {
+              "mxid": "@alice:id.agentpod.dev",
+              "linked": false,
+              "usableAt": null
+            },
+            "linked and acting": {
+              "mxid": "@alice:id.agentpod.dev",
+              "linked": true,
+              "usableAt": null
+            },
+            "linked and held": {
+              "mxid": "@alice:id.agentpod.dev",
+              "linked": true,
+              "usableAt": "2026-11-30T12:15:00.000Z"
+            },
+            "an agent's id": {
+              "mxid": "@agent_scout:id.agentpod.dev",
+              "linked": true,
+              "usableAt": null
+            },
+            "a homeserver with a port": {
+              "mxid": "@bob:matrix.example.org:8448",
+              "linked": false,
+              "usableAt": null
+            }
+          },
+          "invalid": [
+            {
+              "why": "anything about the principal",
+              "body": {
+                "mxid": "@alice:id.agentpod.dev",
+                "linked": true,
+                "usableAt": null,
+                "principalId": "prn_4f1c2a9e8b7d6c5a4e3f"
+              }
+            },
+            {
+              "why": "no usableAt",
+              "body": { "mxid": "@alice:id.agentpod.dev", "linked": false }
+            },
+            {
+              "why": "a hold on nothing linked",
+              "body": {
+                "mxid": "@alice:id.agentpod.dev",
+                "linked": false,
+                "usableAt": "2026-11-30T12:15:00.000Z"
+              }
+            },
+            {
+              "why": "linked as a string",
+              "body": {
+                "mxid": "@alice:id.agentpod.dev",
+                "linked": "true",
+                "usableAt": null
+              }
+            },
+            {
+              "why": "an mxid without a server",
+              "body": { "mxid": "@alice", "linked": false, "usableAt": null }
+            },
+            {
+              "why": "an mxid with an upper-case server",
+              "body": {
+                "mxid": "@alice:ID.agentpod.dev",
+                "linked": false,
+                "usableAt": null
+              }
+            }
+          ]
+        },
+        "400": {
+          "valid": {
+            "a bad body": { "code": "INVALID_REQUEST" },
+            "a homeserver Accounts does not ask": {
+              "code": "UNKNOWN_HOMESERVER"
+            },
+            "a token the homeserver does not vouch for": {
+              "code": "MATRIX_TOKEN_INVALID"
+            }
+          },
+          "invalid": [
+            {
+              "why": "a flat-error.v1 body",
+              "body": { "error": "invalid_request" }
+            }
+          ]
+        },
+        "429": {
+          "valid": { "rate limited": { "code": "RATE_LIMITED" } },
+          "invalid": []
+        },
+        "503": {
+          "valid": {
+            "the homeserver did not answer": {
+              "code": "HOMESERVER_UNREACHABLE"
+            }
+          },
+          "invalid": []
+        }
+      }
+    }
+  }
+}
