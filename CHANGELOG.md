@@ -5,6 +5,16 @@ deploys the event relay to production.
 
 ## Unreleased
 
+### Added
+
+- **SuperBench's watch grants, watcher certificates, workspace labels and status features are contracts, proposed** (`schemas/superbench/remote-grant-request.v1.json`, `remote-grant-response.v1.json`, `remote-watch-request.v1.json`, `remote-watch-response.v1.json`, `remote-status-response.v1.json`, and optional `labels` in `operation.v2.json`).
+  - `POST /v2/remote/grants` adds, removes and lists read-only watch grants: closed per-operation requests, `grant_add` naming exactly one of `scope` and `key`, and a reply carrying the grant or `{grants}`. `POST /v2/remote/watch` asks for a 15-minute read-only watcher certificate under the grant that covers a principal on a workspace; its ten-field result names the grant, never a lease.
+  - Every new time is RFC 3339 UTC to whole seconds, with no fraction or offset; `grant_expires_at` is `""` for a grant that never expires.
+  - The error envelope pins `workspace_not_found`, `not_found` and `watchers_off` as distinct 404 codes. On the grants route the 405, 415 and 413 refusals come before `watchers_off` and carry `"operation": ""`.
+  - `remote-status-response.v1.json` requires `features`, an open array of unique strings matching `^[a-z][a-z0-9_]{0,31}$`, so a later milestone adds a feature without a new version, and describes the optional `workspace` labels.
+  - `labels` on a `create` or `recover` request is 1 to 8 immutable pairs.
+  - Cases are in `fixtures/superbench-api/remote-watch.json` and, for labels, `fixtures/superbench-api/workspace-operations.json`. Registered on `superbench.local-api`, which stays partial: SuperBench produces these on its remote-access branch and no consumer is pinned to them. Described in `docs/2026-11-14-superbench-local-api.md`.
+
 ## v0.0.22 — 2026-11-26
 
 ### Added
