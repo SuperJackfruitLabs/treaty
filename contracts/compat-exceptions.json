@@ -30,6 +30,12 @@
       "rule": "new-case-refused-by-old readBoard 200",
       "against": "v0.0.20",
       "reason": "SuperPipeline's StageDef was written from boards made from its templates and web app, which number every stage. SuperPipeline has never required `order`: board create (POST /v1/boards, apps/api/src/routes/boards/collection.ts) needs only a string `key`, and the whole-pipeline write (setStages in apps/api/src/board/pipeline.ts) needs `key` and `name`; both store stages as sent, sorted by `order`, where a stage without one keeps its place. So a board whose stages were sent without `order` has always been read back without it, and SuperDispatch, validating board-read v0.0.20 strictly, refused such a production board at #/stages/0 on every pass. `order` is made optional, and no more: `key` and `name` stay required and `order`, when present, is still a number. A reader that validated v0.0.20's shape strictly was already refusing these real bodies. Recorded in the charter: decisions/2026-11-24-a-contract-wrong-about-what-ships-is-fixed-in-place.md (charter#47)."
+    },
+    {
+      "path": "schemas/superbench/operation.v2.json",
+      "rule": "property-added-to-closed",
+      "against": "v0.0.22",
+      "reason": "SuperBench's M3 adds optional immutable workspace labels to the create and recover requests of the proposed operation.v2 request contract, which v0.0.22 published. The node sends `labels` on create and recover only when the reader's `remote_status` advertises the `labels` feature, so no reader older than M3 ever receives the field. Every case valid under v0.0.22's schema is still valid, and nothing else in operation.v2.json changes. No charter decision covers growing a proposed contract yet. The entry lapses once v0.0.23, which holds the change, is the base."
     }
   ]
 }

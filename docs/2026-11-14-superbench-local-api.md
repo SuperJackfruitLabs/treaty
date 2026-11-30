@@ -127,3 +127,74 @@ in), or `ok: false` with an `error` code of `invalid_request`, `forbidden`,
 `not_found`, `conflict` or `unavailable`. The reply schema is closed, as every other
 SuperBench reply schema is. `fixtures/superbench-api/remote-credentials.json` holds
 the valid and invalid cases. The lease token is never echoed in a reply.
+
+## Watch grants and watcher certificates (proposed)
+
+A watcher is look-only: it runs commands in its workspace's bench (`git log`, `ls`, `cat`) and its
+writes fail at the kernel. It needs no lease. SuperBench enforces this itself; these two routes are
+the only way a coordinator or an operator asks for one. Both are proposed: SuperBench produces them
+on its remote-access branch, and no consumer is pinned to them.
+
+`POST /v2/remote/grants` adds, removes and lists grants. The request is
+`schemas/superbench/remote-grant-request.v1.json`: one closed object per operation, and any other
+field is refused. `grant_add` names a `principal` and exactly one of `scope` (`bench:<id>` or
+`label:<key>=<value>`) and `key` (a workspace key, which SuperBench resolves to `bench:<id>`), and an
+optional `expires_at`. `grant_remove` names a 32-hex `grant_id`. `grant_list` takes an optional
+`principal` and `key`. A grant is read-only; there is no `mode` field, and `mode: "write"` is refused.
+The reply is `schemas/superbench/remote-grant-response.v1.json`: a grant (`grant_id`, `principal`,
+`scope`, `mode`, `created_by`, `created_at`, `expires_at`, `removed_at`) for `grant_add` and
+`grant_remove`, or `{grants}` for `grant_list` (active grants only, newest first, at most 200).
+
+`POST /v2/remote/watch` asks for a read-only watcher certificate for a `public_key` (ssh-ed25519 or
+ecdsa-sha2-nistp256) on the workspace `key`, under a grant that covers `principal`. The request is
+`schemas/superbench/remote-watch-request.v1.json`. The reply is
+`schemas/superbench/remote-watch-response.v1.json`, and its ten result fields are all required:
+`certificate` (valid 15 minutes; ask again to renew), `user`, `address`, `host_key`,
+`host_key_fingerprint`, `grant_id`, `principal`, `valid_before`, `working_directory` and
+`grant_expires_at`. It names the grant, never a lease.
+
+Every time is RFC 3339 UTC to whole seconds, like `2026-11-29T20:00:00Z`, with no fraction and no
+offset. An empty time is `""`: `grant_expires_at` is `""` for a grant that never expires, and
+`removed_at` is `""` until a grant is removed.
+
+Refusals use the same envelope as the credential route, with these codes:
+
+| Status | Code                  | Meaning                                                                                                                                   |
+| ------ | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| 400    | `invalid_request`     | a malformed request, or a public key SuperBench refuses                                                                                   |
+| 403    | `forbidden`           | the peer is not an operator or coordinator, no grant covers the principal, or the grant is outside a coordinator's ceiling or not its own |
+| 404    | `watchers_off`        | remote watchers are off on this host                                                                                                      |
+| 404    | `workspace_not_found` | no such workspace                                                                                                                         |
+| 404    | `not_found`           | no such grant                                                                                                                             |
+| 409    | `conflict`            | the workspace is not watchable                                                                                                            |
+| 503    | `unavailable`         | the state, or the certificate record, is unavailable; no certificate is returned                                                          |
+
+An unknown workspace and a switch that is off are different codes, so a missing workspace is never
+hidden by a host that does not offer watchers.
+
+On the grants route the operation is in the body, so a refusal that comes before the body is parsed
+carries `"operation": ""`. The method, media-type and size checks come first and come before
+`watchers_off`: `405` (`POST required`), `415` (`application/json required`) and `413`
+(`request body too large`) are `invalid_request`. Then `watchers_off` and `forbidden` carry the
+operation if the body names a known one, and `""` if it does not. On the watch route the caller is
+checked first, so a `405`, `415` or `413` there carries `watcher_certificate`.
+
+`fixtures/superbench-api/remote-watch.json` holds the valid and invalid cases for the five schemas
+of this section and the next. The grant schemas are strict about shape and leave the rest to
+SuperBench: whether a scope names a bench that exists, whether a time is a real instant, and which
+public keys are accepted.
+
+## Workspace labels and status features (proposed)
+
+A `create` or `recover` request may carry `labels` (`schemas/superbench/operation.v2.json`): 1 to 8
+pairs, set once and never changed, and not part of the creation identity. A key is a lowercase letter
+then up to 31 of `a-z`, `0-9`, `_`, `.` or `-`; a value is 1 to 128 of letters, digits, `_`, `.`, `:`
+or `-`, starting with a letter or digit. An empty or `null` `labels` is refused. A label grants
+nothing by itself; a `label:` grant scope matches workspaces by them.
+
+`remote_status` answers `schemas/superbench/remote-status-response.v1.json`. Its result requires
+`features`, the list of what the host supports (today `labels`, and `watchers` while remote watchers
+are on). The list is open: each entry matches `^[a-z][a-z0-9_]{0,31}$`, a client ignores an entry it
+does not know, and a later milestone adds one without a new version. When the request names a
+`key`, the result also carries `workspace`: its `key`, `bench_id`, `labels` (`{}` for none) and
+`labels_by`, the uid that set them. The result allows other properties.
