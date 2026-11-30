@@ -2168,6 +2168,41 @@
             "watchers"
           ]
         }
+      },
+      "a writer session naming a grant": {
+        "version": "superbench.remote.v1",
+        "operation": "remote_status",
+        "ok": true,
+        "result": {
+          "address": "10.0.0.5:2222",
+          "host_key_fingerprint": "SHA256:abc",
+          "remote": [],
+          "certificates": [],
+          "sessions": [
+            {
+              "id": 1,
+              "serial": "1234567890123",
+              "key": "card-1",
+              "bench_id": "0123456789abcdef0123456789abcdef",
+              "fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+              "source": "10.0.0.9:50000",
+              "kind": "exec",
+              "access": "write",
+              "grant_id": "89abcdef0123456789abcdef01234567",
+              "principal": "",
+              "command_name": "git",
+              "started_at": "2026-11-29T12:00:00Z",
+              "ended_at": "",
+              "bytes_in": 0,
+              "bytes_out": 0,
+              "end_reason": ""
+            }
+          ],
+          "features": [
+            "labels",
+            "watchers"
+          ]
+        }
       }
     },
     "invalid": [
@@ -2704,82 +2739,6 @@
         }
       },
       {
-        "name": "writer session naming a grant",
-        "body": {
-          "version": "superbench.remote.v1",
-          "operation": "remote_status",
-          "ok": true,
-          "result": {
-            "address": "10.0.0.5:2222",
-            "host_key_fingerprint": "SHA256:abc",
-            "remote": [],
-            "certificates": [],
-            "sessions": [
-              {
-                "id": 1,
-                "serial": "1234567890123",
-                "key": "card-1",
-                "bench_id": "0123456789abcdef0123456789abcdef",
-                "fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
-                "source": "10.0.0.9:50000",
-                "kind": "exec",
-                "access": "write",
-                "grant_id": "89abcdef0123456789abcdef01234567",
-                "principal": "",
-                "command_name": "git",
-                "started_at": "2026-11-29T12:00:00Z",
-                "ended_at": "",
-                "bytes_in": 0,
-                "bytes_out": 0,
-                "end_reason": ""
-              }
-            ],
-            "features": [
-              "labels",
-              "watchers"
-            ]
-          }
-        }
-      },
-      {
-        "name": "watcher session without a grant",
-        "body": {
-          "version": "superbench.remote.v1",
-          "operation": "remote_status",
-          "ok": true,
-          "result": {
-            "address": "10.0.0.5:2222",
-            "host_key_fingerprint": "SHA256:abc",
-            "remote": [],
-            "certificates": [],
-            "sessions": [
-              {
-                "id": 1,
-                "serial": "1234567890123",
-                "key": "card-1",
-                "bench_id": "0123456789abcdef0123456789abcdef",
-                "fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
-                "source": "10.0.0.9:50000",
-                "kind": "exec",
-                "access": "read",
-                "grant_id": "",
-                "principal": "agentpod:usr_1",
-                "command_name": "git",
-                "started_at": "2026-11-29T12:00:00Z",
-                "ended_at": "",
-                "bytes_in": 0,
-                "bytes_out": 0,
-                "end_reason": ""
-              }
-            ],
-            "features": [
-              "labels",
-              "watchers"
-            ]
-          }
-        }
-      },
-      {
         "name": "watcher session with a 31-hex grant",
         "body": {
           "version": "superbench.remote.v1",
@@ -2818,7 +2777,7 @@
         }
       },
       {
-        "name": "watcher session without a principal",
+        "name": "session with an uppercase grant_id",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "remote_status",
@@ -2837,9 +2796,47 @@
                 "fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
                 "source": "10.0.0.9:50000",
                 "kind": "exec",
-                "access": "read",
-                "grant_id": "89abcdef0123456789abcdef01234567",
+                "access": "write",
+                "grant_id": "89ABCDEF0123456789ABCDEF01234567",
                 "principal": "",
+                "command_name": "git",
+                "started_at": "2026-11-29T12:00:00Z",
+                "ended_at": "",
+                "bytes_in": 0,
+                "bytes_out": 0,
+                "end_reason": ""
+              }
+            ],
+            "features": [
+              "labels",
+              "watchers"
+            ]
+          }
+        }
+      },
+      {
+        "name": "session with a principal with a space",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "remote_status",
+          "ok": true,
+          "result": {
+            "address": "10.0.0.5:2222",
+            "host_key_fingerprint": "SHA256:abc",
+            "remote": [],
+            "certificates": [],
+            "sessions": [
+              {
+                "id": 1,
+                "serial": "1234567890123",
+                "key": "card-1",
+                "bench_id": "0123456789abcdef0123456789abcdef",
+                "fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+                "source": "10.0.0.9:50000",
+                "kind": "exec",
+                "access": "write",
+                "grant_id": "89abcdef0123456789abcdef01234567",
+                "principal": "a b",
                 "command_name": "git",
                 "started_at": "2026-11-29T12:00:00Z",
                 "ended_at": "",
