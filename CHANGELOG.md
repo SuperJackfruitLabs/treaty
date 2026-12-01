@@ -5,6 +5,8 @@ deploys the event relay to production.
 
 ## Unreleased
 
+## v0.0.25 — 2026-12-01
+
 ### Added
 
 - **The identity corpus's `ent` may name `superbench`** (`fixtures/ecosystem-identity/token_claims.json`). The organization plane can register SuperBench as a product, with one token audience per bench host. A consumer that does not recognise the value ignores it, as for every `ent` value, so the corpus version is unchanged.
