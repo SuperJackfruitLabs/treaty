@@ -194,7 +194,7 @@ nothing by itself; a `label:` grant scope matches workspaces by them.
 
 `remote_status` answers `schemas/superbench/remote-status-response.v1.json`. Its result requires
 `features`, the list of what the host supports, sorted: `labels`, `keys` while the operator key list
-is on, and `watchers` while remote watchers are on. The list is open: each entry matches `^[a-z][a-z0-9_]{0,31}$`, a client ignores an entry it
+is on, `oidc` while remote OIDC is on, and `watchers` while remote watchers are on. The list is open: each entry matches `^[a-z][a-z0-9_]{0,31}$`, a client ignores an entry it
 does not know, and a later milestone adds one without a new version. When the request names a
 `key`, the result also carries `workspace`: its `key`, `bench_id`, `labels` (`{}` for none) and
 `labels_by`, the uid that set them. The result allows other properties.
@@ -247,7 +247,27 @@ changes.
 | 400    | `invalid_request` | a malformed request; also 405, 413 and 415, with operation `""`  |
 | 400    | `invalid_policy`  | the reloaded file was refused: `remote policy refused: <reason>` |
 | 403    | `forbidden`       | the peer is not an operator, or is a coordinator                 |
-| 404    | `policy_off`      | remote watchers and remote keys are both off                     |
+| 404    | `policy_off`      | remote watchers, remote keys and remote OIDC are all off         |
 | 503    | `unavailable`     | the state is unavailable, or the reload could not be applied     |
 
 `fixtures/superbench-api/remote-keys.json` holds the valid and invalid cases for these four schemas.
+
+## OIDC: the token door and issuer summaries (proposed)
+
+When remote OIDC is on and at least one token issuer is configured, any SSH key, listed or not, may
+use the credential door with an identity token instead of a key-list entry. The command,
+`schemas/superbench/remote-door-command.v1.json`, is `oidc read <workspace key>` or
+`oidc write <workspace key>`. The token is the exec's stdin, at most 8192 bytes read to EOF, and is
+never in the command. The certificate is for the key that authenticated. Stdout is the same envelope
+and eleven-field result as the key-list door, with operation `oidc_credential`. Its grants come from
+the issuer's rules and last as long as the certificate. Codes: those of the key-list door, and
+`oidc_off` (remote OIDC is off or no issuer is configured) and `invalid_token` (message always
+`token not accepted`). A token whose principal has no grant of the asked mode, from the issuer's
+rules or an operator grant, is answered `forbidden` (`no grant covers this workspace for this
+principal`) before any workspace lookup. A principal with 32 live tokens is answered `unavailable`
+(`asking too often; try again later`).
+
+The policy reply gains `oidc_enabled` and `issuers`. Each issuer shows `name`, `issuer`, `audience`,
+`jwks` (the `https://` URI, or `inline (N keys)`), `max_token_seconds`, its `rules` (`id`, `match`,
+`grants` of `mode` and `scope`) and `status` (`last_fetched`, `keys`, `last_error`), never key
+material. `fixtures/superbench-api/remote-oidc.json` holds the cases.

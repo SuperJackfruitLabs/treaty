@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/SuperJackfruitLabs/treaty/main/schemas/superbench/remote-door-response.v1.json",
   "title": "PROPOSED SuperBench credential-door reply",
-  "description": "The SSH credential door's stdout: one envelope, operation key_credential, then exit-status 0 with a certificate (ok true) or 1 with a refusal (ok false); the exit status carries nothing the envelope does not. The result certifies the key the connection authenticated with: mode read is a 15-minute watcher certificate, mode write a 30-minute lease writer certificate while the workspace's lease is held for the key's principal. It names the grant and principal, never a lease or its token, and never a public key. All eleven fields are required. Every time is RFC 3339 UTC to whole seconds; grant_expires_at is \"\" for a grant that never expires, which every key-list grant is. Refusal codes: invalid_request (the command is not \"read KEY\" or \"write KEY\"), forbidden (the key is not listed, or no grant covers the workspace), workspace_not_found, conflict (the workspace is not watchable or not grantable), not_holder (write: the lease is not held for the principal), watchers_off (read while remote watchers are off), unavailable. The reply schema is closed.",
+  "description": "The SSH credential door's stdout: one envelope, operation key_credential (a listed key's read or write command) or oidc_credential (an \"oidc read|write KEY\" command, with the token on stdin; the result is the same eleven fields), then exit-status 0 with a certificate (ok true) or 1 with a refusal (ok false); the exit status carries nothing the envelope does not. The result certifies the key the connection authenticated with: mode read is a 15-minute watcher certificate, mode write a 30-minute lease writer certificate while the workspace's lease is held for the key's principal. It names the grant and principal, never a lease or its token, and never a public key. All eleven fields are required. Every time is RFC 3339 UTC to whole seconds; grant_expires_at is \"\" for a grant that never expires, which every key-list grant is. Refusal codes: invalid_request (the command is not \"read KEY\" or \"write KEY\"), forbidden (the key is not listed, or no grant covers the workspace), workspace_not_found, conflict (the workspace is not watchable or not grantable), not_holder (write: the lease is not held for the principal), watchers_off (read while remote watchers are off), unavailable, and for oidc_credential also oidc_off (remote OIDC is off or no issuer is configured) and invalid_token (the token is not accepted; the message is always \"token not accepted\", never the reason). For oidc_credential, forbidden (\"no grant covers this workspace for this principal\") is answered before any workspace lookup when neither the issuer's rules nor an operator grant gives the principal the asked mode, and unavailable also covers a principal with 32 live tokens (\"asking too often; try again later\"). The reply schema is closed.",
   "oneOf": [
     {
       "type": "object",
@@ -13,7 +13,7 @@
           "const": "superbench.remote.v1"
         },
         "operation": {
-          "const": "key_credential"
+          "enum": ["key_credential", "oidc_credential"]
         },
         "ok": {
           "const": true
@@ -32,7 +32,7 @@
           "const": "superbench.remote.v1"
         },
         "operation": {
-          "const": "key_credential"
+          "enum": ["key_credential", "oidc_credential"]
         },
         "ok": {
           "const": false
@@ -140,7 +140,9 @@
             "conflict",
             "not_holder",
             "watchers_off",
-            "unavailable"
+            "unavailable",
+            "oidc_off",
+            "invalid_token"
           ]
         },
         "message": {

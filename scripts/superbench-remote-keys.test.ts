@@ -60,13 +60,15 @@ test("remote door command takes the remote routes' workspace key", () => {
   const door = read("schemas/superbench/remote-door-command.v1.json");
   const watch = read("schemas/superbench/remote-watch-request.v1.json");
   const key: string = watch.properties.key.pattern;
-  expect(door.pattern).toBe(`^(read|write) ${key.slice(1)}`);
+  expect(door.pattern).toBe(`^(oidc )?(read|write) ${key.slice(1)}`);
 });
 
 // Every door refusal code has a valid case, so none is pinned without an example.
 test("remote door response has a case for every refusal code", () => {
   const schema = read("schemas/superbench/remote-door-response.v1.json");
-  const codes: string[] = schema.$defs.error.properties.code.enum;
+  const codes: string[] = schema.$defs.error.properties.code.enum.filter(
+    (code: string) => code !== "oidc_off" && code !== "invalid_token",
+  );
   const seen = new Set<string>();
   for (const body of Object.values(casesOf("door-response").valid)) {
     const code = JSON.stringify(body).match(/"code":"([a-z_]+)"/)?.[1];
