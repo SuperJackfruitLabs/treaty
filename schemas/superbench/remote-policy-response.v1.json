@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/SuperJackfruitLabs/treaty/main/schemas/superbench/remote-policy-response.v1.json",
+  "title": "PROPOSED SuperBench remote policy reply",
+  "description": "Reply to /v2/remote/policy: ok true with the policy in force (HTTP 200), after a reload the new one, or ok false with an error. The result names each listed key by its SHA256 fingerprint, never its public key line, and each key grant by the ID its certificates name; no array is null. HTTP status carries the refusal class: 400 invalid_request (a malformed request) or invalid_policy (the reload's file was refused; the message is \"remote policy refused: <reason>\" and the running policy is kept), 403 forbidden (not an operator, or a uid the policy names as a coordinator), 404 policy_off (remote watchers and remote keys are both off), 503 unavailable. The method, media-type and size checks come first: 405, 415 and 413 are invalid_request with operation \"\". After that a refusal carries the operation if the body names policy_show or policy_reload, and \"\" if it does not. The reply schema is closed.",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "operation", "ok", "result"],
+      "properties": {
+        "version": {
+          "const": "superbench.remote.v1"
+        },
+        "operation": {
+          "enum": ["policy_show", "policy_reload"]
+        },
+        "ok": {
+          "const": true
+        },
+        "result": {
+          "$ref": "#/$defs/summary"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "operation", "ok", "error"],
+      "properties": {
+        "version": {
+          "const": "superbench.remote.v1"
+        },
+        "operation": {
+          "enum": ["policy_show", "policy_reload", ""]
+        },
+        "ok": {
+          "const": false
+        },
+        "error": {
+          "$ref": "#/$defs/error"
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["keys_enabled", "watchers_enabled", "coordinators", "keys"],
+      "properties": {
+        "keys_enabled": {
+          "type": "boolean"
+        },
+        "watchers_enabled": {
+          "type": "boolean"
+        },
+        "coordinators": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/coordinator"
+          }
+        },
+        "keys": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/$defs/key"
+          }
+        }
+      }
+    },
+    "coordinator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "uid", "ceiling", "max_grant_hours"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,31}$"
+        },
+        "uid": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967294
+        },
+        "ceiling": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,31}=(\\*|[A-Za-z0-9][A-Za-z0-9_.:-]{0,127})$"
+          }
+        },
+        "max_grant_hours": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 168
+        }
+      }
+    },
+    "key": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "principal", "fingerprint", "grants"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,31}$"
+        },
+        "principal": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._@:+-]{0,127}$"
+        },
+        "fingerprint": {
+          "type": "string",
+          "minLength": 50,
+          "maxLength": 50,
+          "pattern": "^SHA256:[A-Za-z0-9+/]{43}$"
+        },
+        "grants": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/grant"
+          }
+        }
+      }
+    },
+    "grant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["grant_id", "mode", "scope"],
+      "properties": {
+        "grant_id": {
+          "type": "string",
+          "minLength": 32,
+          "maxLength": 32,
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "mode": {
+          "enum": ["read", "write"]
+        },
+        "scope": {
+          "type": "string",
+          "pattern": "^(bench:[a-f0-9]{32}|label:[a-z][a-z0-9_.-]{0,31}=[A-Za-z0-9][A-Za-z0-9_.:-]{0,127})$"
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message"],
+      "properties": {
+        "code": {
+          "enum": [
+            "invalid_request",
+            "invalid_policy",
+            "forbidden",
+            "policy_off",
+            "unavailable"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "if": {
+        "properties": {
+          "code": {
+            "const": "invalid_policy"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "message": {
+            "pattern": "^remote policy refused: "
+          }
+        }
+      }
+    }
+  }
+}

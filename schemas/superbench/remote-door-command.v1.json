@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/SuperJackfruitLabs/treaty/main/schemas/superbench/remote-door-command.v1.json",
+  "title": "PROPOSED SuperBench credential-door command",
+  "description": "The one exec command a listed key sends on SuperBench's SSH credential door (user \"credential\" on the fleet listener). Exactly \"read <workspace key>\" or \"write <workspace key>\": the mode, one ASCII space and a workspace key, nothing before or after, no newline. The producer bounds the command at 512 bytes. The door carries no public key: SuperBench certifies the key the connection authenticated with. The reply on stdout is remote-door-response.v1.json.",
+  "type": "string",
+  "minLength": 6,
+  "maxLength": 86,
+  "pattern": "^(read|write) [A-Za-z0-9][A-Za-z0-9_-]{0,79}$"
+}
