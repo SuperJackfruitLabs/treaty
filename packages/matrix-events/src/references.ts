@@ -10,25 +10,29 @@
  *
  * Pure; no database and no Matrix. Every field comes off the network, so each is re-checked here. A
  * reference that cannot be carried whole is left out and counted, never cut: a shortened URL is a
- * different address.
+ * different address. A URL is carried only when its host as written is the host a browser opens
+ * (`isSafeHttpsLink`), so a client that shows the host beside the label shows where a tap goes.
  */
 
-import { isHttpsUrl } from "./safe-url.ts";
+import { cutText } from "./cut.ts";
+import { DEEP_LINK_MAX, isSafeHttpsLink } from "./safe-url.ts";
 
 /** At most this many references ride on a gate.v2; the board's list is in its order, oldest first. */
 export const GATE_REFERENCES_MAX = 10;
 /** The longest URL carried. Longer is left out, never cut. */
-export const REFERENCE_URL_MAX = 2_048;
+export const REFERENCE_URL_MAX = DEEP_LINK_MAX;
 /** A label is display text: one line, cut to this many characters. */
 const LABEL_MAX = 200;
 /** An external id or a version: an opaque token, carried whole or not at all. */
 const TOKEN_MAX = 200;
 /**
- * The whole list's budget, in UTF-8 bytes of its JSON-encoded strings. The list rides twice on a
- * subject-bound gate (in `references` and in the prose), beside a preview that may already fill
- * 32,000 bytes of a 64 KiB event; this keeps the sum under Matrix's limit after Megolm's base64.
+ * The whole list's budget: the UTF-8 bytes of each carried reference's JSON encoding, keys included.
+ * A subject-bound gate already carries its 16,000-byte preview twice and its summary twice; with
+ * this, the fullest gate a board sends today still reaches an encrypted room under Matrix's 65,536
+ * bytes and stays under SuperMessage's 32 KiB gate.v2 payload (`test/event-size.test.ts`). Short
+ * links fit ten; a reference too large for what is left is counted, never cut.
  */
-const REFERENCES_TOTAL_BYTES = 3_000;
+export const GATE_REFERENCES_BYTES = 1_500;
 /** A provider or kind: SuperPipeline's registry keys and source types are this shape. */
 const KEY = /^[a-z][a-z0-9_]{0,39}$/;
 
@@ -59,7 +63,6 @@ export interface GateReferencesV2 {
 }
 
 const utf8 = new TextEncoder();
-const jsonBytes = (v: string): number => utf8.encode(JSON.stringify(v)).length;
 
 const field = (v: object, k: string): unknown => Reflect.get(v, k);
 const isRecord = (v: unknown): v is object =>
@@ -73,16 +76,25 @@ const token = (v: unknown): string | undefined =>
     : undefined;
 const key = (v: unknown): string | undefined =>
   typeof v === "string" && KEY.test(v) ? v : undefined;
-const oneLine = (v: string): string => v.replace(/\s+/g, " ").trim();
-const cutLabel = (v: string): string =>
-  v.length > LABEL_MAX ? `${v.slice(0, LABEL_MAX - 1)}…` : v;
+/** Control (Cc) and format (Cf) characters: line breaks, bidi overrides and isolates, zero widths. */
+const CONTROL_OR_FORMAT = /[\p{Cc}\p{Cf}]/gu;
+/**
+ * One line of display text: whitespace runs become one space, then every control and format
+ * character goes. A bidi override (U+202A–202E, U+2066–2069, U+200E/F) in a label could make it read
+ * as something it is not beside the host a client shows.
+ */
+const oneLine = (v: string): string =>
+  v
+    .replace(/\s+/g, " ")
+    .replace(CONTROL_OR_FORMAT, "")
+    .replace(/ {2,}/g, " ")
+    .trim();
 
 /** One reference off the board's push, or null when it cannot be carried whole. */
 function referenceV2(raw: unknown): GateReferenceV2 | null {
   if (!isRecord(raw)) return null;
   const url = field(raw, "url");
-  if (typeof url !== "string" || url.length > REFERENCE_URL_MAX) return null;
-  if (!isHttpsUrl(url)) return null;
+  if (!isSafeHttpsLink(url)) return null;
   const title = field(raw, "title");
   const named = typeof title === "string" ? oneLine(title) : "";
   // A provider or kind the board did not say, or said in a shape no registry key has, is the
@@ -93,7 +105,7 @@ function referenceV2(raw: unknown): GateReferenceV2 | null {
   const version = token(field(raw, "version"));
   return {
     url,
-    label: cutLabel(named || url),
+    label: cutText(named || url, LABEL_MAX),
     provider,
     kind,
     ...(externalId ? { external_id: externalId } : {}),
@@ -101,11 +113,9 @@ function referenceV2(raw: unknown): GateReferenceV2 | null {
   };
 }
 
+/** What one reference costs against the budget: its whole JSON encoding. */
 const cost = (r: GateReferenceV2): number =>
-  jsonBytes(r.url) +
-  jsonBytes(r.label) +
-  jsonBytes(r.external_id ?? "") +
-  jsonBytes(r.version ?? "");
+  utf8.encode(JSON.stringify(r)).length;
 
 /**
  * The board's `references`, re-validated and bounded, or undefined when it sent no list (an older
@@ -133,7 +143,7 @@ export function gateReferencesV2(raw: unknown): GateReferencesV2 | undefined {
     if (
       full ||
       references.length === GATE_REFERENCES_MAX ||
-      used + cost(r) > REFERENCES_TOTAL_BYTES
+      used + cost(r) > GATE_REFERENCES_BYTES
     ) {
       full = true;
       omitted += 1;
@@ -185,22 +195,17 @@ export function referenceLine(r: unknown): string | null {
 }
 
 /**
- * The paragraph a subject-bound or variant gate's prose ends its preview with: the carried
- * references, said to be outside what is approved. Empty when there are none to show, so a gate
- * whose run linked nothing reads exactly as before.
+ * The sentence a subject-bound or variant gate's prose ends its preview with: how many links the run
+ * made, said to be outside what is approved, and where they are. A count, not the list: that prose
+ * already carries the preview, which with the list beside it again would not fit an encrypted room
+ * (`test/event-size.test.ts`), and a client that can draw the list reads `references`. Empty when
+ * the run linked nothing, so such a gate reads exactly as before.
  */
 export function referencesParagraph(
   carried: GateReferencesV2 | undefined,
 ): string {
   if (!carried) return "";
-  const lines = carried.references.flatMap((r) => {
-    const line = referenceLine({ title: r.label, url: r.url });
-    return line ? [line] : [];
-  });
-  if (carried.omitted > 0)
-    lines.push(
-      `- ${lines.length ? "and " : ""}${carried.omitted} more on the card`,
-    );
-  if (lines.length === 0) return "";
-  return `For reference — not part of what is approved:\n${lines.join("\n")}`;
+  const n = carried.references.length + carried.omitted;
+  if (n === 0) return "";
+  return `For reference, not part of what is approved: this run linked ${n} ${n === 1 ? "page" : "pages"}, listed on the card.`;
 }

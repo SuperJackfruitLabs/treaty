@@ -5,9 +5,14 @@
  */
 
 import { describe, expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import {
   deepLinkField,
+  GATE_REFERENCES_BYTES,
   GATE_REFERENCES_MAX,
+  isSafeHttpsLink,
+  SAFE_HTTPS_LINK_PATTERN,
   gateOptionsV2,
   gateProseBody,
   gateReferencesV2,
@@ -64,6 +69,9 @@ const item = {
   version: "3",
 };
 
+/** What a value costs in an event: its JSON encoding, in UTF-8 bytes. */
+const size = (v: unknown) => new TextEncoder().encode(JSON.stringify(v)).length;
+
 /** The ids of the options a gate offers. */
 const ids = (d: GatePendingDelivery) => gateOptionsV2(d).map((o) => o.id);
 
@@ -74,6 +82,96 @@ const bodyOf = (content: Record<string, unknown>): string =>
 /** Whatever a board sent; the type says nothing about it. */
 const withReferences = (references: unknown, over = {}) =>
   Object.assign(gate(over), { references });
+
+/**
+ * Links whose written host is not the host a browser opens, or that read as something else. The
+ * same list SuperMessage's `safe_url` refuses (supermessage#216): every one must be refused.
+ */
+const MISLEADING = [
+  "https:///evil.example/x",
+  "https:////evil.example",
+  "https://docs.example.com@evil.example/x",
+  "https://user:pass@docs.example.com/x",
+  "https://@docs.example.com/x",
+  "https://docs.example.com\\@evil.example/x",
+  "https://docs.example.com\\evil.example",
+  "https://docs.example.com%E3%80%82evil.example/x",
+  "https://2130706433/",
+  "https://0x7f.1/",
+  "https://127.1/",
+  "https://192.168.0.1/",
+  "https://[::ffff:127.0.0.1]/",
+  "https://\u0430pple.com/",
+  "https://xn--pple-43d.com\u3002evil.example/",
+  "https://a,b.example/",
+  "https://a_b.example/",
+  "https://a.example/\u202Egnp.exe",
+  "https://a.example/a b",
+  "https://a.example/<script>",
+  "https://a.example/\u0007",
+  "https://a.example:99999/",
+  "https://a.example:/x",
+  "HTTPS://a.example/",
+  "https://",
+  "http://a.example/",
+  "javascript:alert(1)",
+];
+
+describe("a link this package carries", () => {
+  test("is https, ASCII, and opens the host it shows", () => {
+    for (const ok of [
+      "https://a.example",
+      "https://a.example/",
+      "https://Docs.Example.com/Path?q=1#frag",
+      "https://a.example:8443/x",
+      "https://a.example/a@b/c",
+      "https://xn--pple-43d.com/",
+      "https://[2001:db8::1]/x",
+      "https://a.example/%E2%80%AE",
+      "https://a.example/{|}^~`",
+    ])
+      expect([ok, isSafeHttpsLink(ok)]).toEqual([ok, true]);
+    for (const bad of MISLEADING)
+      expect([bad, isSafeHttpsLink(bad)]).toEqual([bad, false]);
+    expect(isSafeHttpsLink(`https://a.example/${"x".repeat(2_048)}`)).toBe(
+      false,
+    );
+  });
+
+  test("is described by the same pattern in every schema that carries one", () => {
+    const root = join(import.meta.dir, "../../..");
+    // A JSON pointer's value out of a schema file, read without trusting its shape.
+    const at = (f: string, path: string[]): unknown =>
+      path.reduce<unknown>(
+        (v, k) =>
+          typeof v === "object" && v !== null ? Reflect.get(v, k) : undefined,
+        JSON.parse(readFileSync(join(root, "schemas/matrix", f), "utf8")),
+      );
+    const patterns = [
+      at("dev.superpipeline.gate.v2.json", [
+        "$defs",
+        "reference",
+        "properties",
+        "url",
+        "pattern",
+      ]),
+      at("dev.agentpod.permission.v2.json", [
+        "properties",
+        "deep_link",
+        "pattern",
+      ]),
+      at("dev.agentpod.turn.v1.json", ["properties", "deep_link", "pattern"]),
+    ];
+    expect(patterns).toEqual(Array(3).fill(SAFE_HTTPS_LINK_PATTERN));
+    // The pattern alone refuses every misleading link a schema can see: all but the IPv6 literal a
+    // browser rewrites, which only the builder's parse catches.
+    const re = new RegExp(SAFE_HTTPS_LINK_PATTERN, "u");
+    expect(MISLEADING.filter((u) => re.test(u))).toEqual([
+      "https://[::ffff:127.0.0.1]/",
+      "https://a.example:99999/",
+    ]);
+  });
+});
 
 describe("a gate's references", () => {
   test("ride on gate.v2 as the board sent them, renamed to the wire's words", () => {
@@ -119,6 +217,11 @@ describe("a gate's references", () => {
     ]);
     expect(carried?.references.map((r) => r.url)).toEqual([pr.url]);
     expect(carried?.omitted).toBe(6);
+    // Every misleading link is left out and counted, never carried.
+    const misleading = gateReferencesV2(
+      MISLEADING.map((url) => ({ title: "t", url })),
+    );
+    expect(misleading).toEqual({ references: [], omitted: MISLEADING.length });
     expect(
       gateV2Content(withReferences([{ url: "http://example.com/a" }, pr])),
     ).toMatchObject({ references_omitted: 1 });
@@ -141,14 +244,23 @@ describe("a gate's references", () => {
     expect(carried?.references[0]?.label).toBe("Link 0");
     expect(carried?.omitted).toBe(15 - GATE_REFERENCES_MAX);
 
-    // Four references whose URLs are near the limit outgrow the byte budget before the count.
-    const big = Array.from({ length: 4 }, (_, n) => ({
+    // References with long URLs outgrow the byte budget before the count: the list carried fits
+    // it, and the next one would not have.
+    const big = Array.from({ length: 6 }, (_, n) => ({
       title: `Big ${n}`,
-      url: `https://a.example/${n}/${"y".repeat(1_000)}`,
+      url: `https://a.example/${n}/${"y".repeat(400)}`,
     }));
     const bounded = gateReferencesV2(big);
-    expect(bounded?.references.map((r) => r.label)).toEqual(["Big 0", "Big 1"]);
-    expect(bounded?.omitted).toBe(2);
+    const kept = bounded?.references ?? [];
+    expect(kept.length).toBeGreaterThan(0);
+    expect(kept.length).toBeLessThan(6);
+    expect(kept.reduce((n, r) => n + size(r), 0)).toBeLessThanOrEqual(
+      GATE_REFERENCES_BYTES,
+    );
+    expect(bounded?.omitted).toBe(6 - kept.length);
+    expect(kept.map((r) => r.label)).toEqual(
+      big.slice(0, kept.length).map((r) => r.title),
+    );
   });
 
   test("keep the first of a repeated URL, without counting the repeat as lost", () => {
@@ -168,6 +280,28 @@ describe("a gate's references", () => {
     expect(multiline?.label).toBe("two lines");
     expect(long?.label).toHaveLength(200);
     expect(long?.label.endsWith("…")).toBe(true);
+  });
+
+  test("cut a label without splitting a surrogate pair", () => {
+    const [r] =
+      gateReferencesV2([
+        { title: `${"a".repeat(198)}😀 and more`, url: "https://a.example/1" },
+      ])?.references ?? [];
+    expect(r?.label).toBe(`${"a".repeat(198)}…`);
+    expect(r?.label.isWellFormed()).toBe(true);
+  });
+
+  test("strip control and format characters from a label, bidi overrides among them", () => {
+    const [mixed, onlyBidi] =
+      gateReferencesV2([
+        {
+          title: "a\u202Eb\u2066c\u200Fd\u0007e\u200Bf\u2069g\u202Ah\u200Ei",
+          url: "https://a.example/1",
+        },
+        { title: "\u202E\u2067", url: "https://a.example/2" },
+      ])?.references ?? [];
+    expect(mixed?.label).toBe("abcdefghi");
+    expect(onlyBidi?.label).toBe("https://a.example/2");
   });
 
   test("fall back to the generic provider and kind, and drop an id or version that is not a token", () => {
@@ -203,7 +337,7 @@ describe("a gate's references", () => {
 });
 
 describe("a subject-bound gate's prose", () => {
-  test("lists what the run linked after the preview, said to be outside what is approved", () => {
+  test("says how many links the run made after the preview, outside what is approved, and lists none", () => {
     const body = bodyOf(
       gateV2Content(
         gate({ approvalSubject: subject, references: [pr, item] }),
@@ -214,13 +348,14 @@ describe("a subject-bound gate's prose", () => {
       [
         'Approval needed — "Ship it" at stage `review`.',
         "Post:\n```\nHello\n```",
-        `For reference — not part of what is approved:\n- [${pr.title}](${pr.url})\n- [${item.title}](${item.url})`,
+        "For reference, not part of what is approved: this run linked 2 pages, listed on the card.",
         "[Open the card](https://superpipeline.dev/b/brd_1/c/crd_1)",
       ].join("\n\n"),
     );
+    expect(body).not.toContain(pr.url);
   });
 
-  test("says how many more are on the card when some were left out", () => {
+  test("counts the links it could not carry too", () => {
     const body = bodyOf(
       gateV2Content(
         withReferences([pr, { url: "http://example.com" }], {
@@ -228,9 +363,11 @@ describe("a subject-bound gate's prose", () => {
         }),
       ),
     );
-    expect(body).toContain(
-      `- [${pr.title}](${pr.url})\n- and 1 more on the card`,
+    expect(body).toContain("this run linked 2 pages, listed on the card.");
+    const one = bodyOf(
+      gateV2Content(gate({ approvalSubject: subject, references: [pr] })),
     );
+    expect(one).toContain("this run linked 1 page, listed on the card.");
   });
 
   test("is unchanged for a run that linked nothing, or a board that sent no list", () => {
@@ -241,7 +378,7 @@ describe("a subject-bound gate's prose", () => {
     expect(before).not.toContain("For reference");
   });
 
-  test("lists them after a choice of variants too", () => {
+  test("says the same after a choice of variants", () => {
     const body = bodyOf(
       gateV2Content(
         gate({
@@ -251,7 +388,7 @@ describe("a subject-bound gate's prose", () => {
       ),
     );
     expect(body).toContain(
-      `For reference — not part of what is approved:\n- [${pr.title}](${pr.url})\n\nTo choose,`,
+      "For reference, not part of what is approved: this run linked 1 page, listed on the card.\n\nTo choose,",
     );
   });
 
@@ -294,6 +431,7 @@ describe("a console link", () => {
       "https://console.agentpod.dev/a b",
       `https://console.agentpod.dev/${"x".repeat(2_048)}`,
       7,
+      ...MISLEADING,
     ])
       expect(deepLinkField(bad)).toEqual({});
   });

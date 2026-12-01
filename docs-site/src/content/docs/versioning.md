@@ -26,9 +26,10 @@ old one:
   keeps catching both.
 - **Matrix events:** a type string never changes. A breaking change is a new type beside the old
   one (`.v1` to `.v2`). An additive change bumps `schema_version` inside the content instead,
-  when a reader that ignores it would draw something wrong. An optional field a reader can ignore
-  without drawing anything wrong, present only when it applies (gate.v2's `checks` or `references`,
-  a card's `deep_link`), is added without a bump, so a card that does not use it is unchanged.
+  unless ignoring it can never let a reader approve or act wrongly, because the producer still
+  judges every answer. Such a field, optional and present only when it applies (gate.v2's `checks`,
+  `run_id` or `references`, a card's `deep_link`), is added without a bump, so a card that does not
+  use it is unchanged (charter `decisions/2026-12-01-schema-version-rises-only-when-ignoring-could-mislead.md`, proposed).
 
 The gate is the worked example. `dev.superpipeline.gate.v2`, the decision envelope, was added
 beside the v1 card rather than in place of it, and both are in the [Matrix catalogue](/matrix/)

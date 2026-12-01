@@ -90,8 +90,8 @@
     "deep_link": {
       "type": "string",
       "maxLength": 2048,
-      "pattern": "^https://[^\\s<>]+$",
-      "description": "The session in the AgentPod console, where the person can see what the agent is doing and answer the request there: the place a client sends someone it withholds an approving option from. An absolute https address with a host, never cut; absent when the hub has no console address. A client opens it in a browser and never sends an answer through it."
+      "pattern": "^https://(([A-Za-z0-9-]+\\.)*[A-Za-z][A-Za-z0-9-]*|\\[[0-9A-Fa-f:.]+\\])(:[0-9]{1,5})?([/?#][!-;=?-\\[\\]-~]*)?$",
+      "description": "The session in the AgentPod console, where the person can see what the agent is doing and answer the request there: the place a client sends someone it withholds an approving option from. Never cut, and a client shows its host beside the button; absent when the hub has no console address. A client opens it in a browser and never sends an answer through it. The pattern is the URL rule as data: printable ASCII with no < > or backslash; a host written plainly (letters, digits, dots and hyphens, last label starting with a letter, or a bracketed IPv6 literal); no userinfo, no percent-encoding or Unicode in the host, no numeric IPv4. A carrier also requires the written host, lower-cased, to be the hostname a WHATWG URL parser gives, which a pattern cannot say."
     }
   },
   "x-uniqueBy": ["options[].id"],

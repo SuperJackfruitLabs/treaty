@@ -538,8 +538,9 @@ function gateV2ProseBodyWithoutRelease(
   if (!subject) return gateProseBody(d, link);
   const head = `Approval needed — "${d.cardTitle}" at stage \`${d.stageKey}\`.`;
   const preview = previewMarkdown(subject.preview);
-  // What the run linked, after the preview and said to be outside it (charter 2026-12-01 §2): the
-  // preview is what is approved, and nothing a link points at is.
+  // How many links the run made, after the preview and said to be outside it (charter 2026-12-01,
+  // a gate carries its run and what it linked, §3): the preview is what is approved, and nothing a
+  // link points at is.
   const refs = referencesParagraph(gateReferencesV2(d.references));
   const tail = link ? `[Open the card](${link})` : "";
   return [head, preview, refs, tail].filter((part) => part !== "").join("\n\n");

@@ -36,21 +36,24 @@ posted, and acting on it, stay with the carrier.
 | `isGatePending()`, `isElicitationPending()`, `isDeliveryPending()`, `isAttentionPending()` | Check a SuperPipeline body before building from it. |
 | `isSubjectExpiry()` | Check the strict RFC 3339 rule for a subject's `expires_at`, which the schemas express with `format` and `pattern`. |
 | `uniqueByViolations()` | Check the `x-uniqueBy` rules JSON Schema cannot state. |
-| `gateReferencesV2()`, `deepLinkField()` | Bound a gate's references (https only, never cut, ten at most, the rest counted) and a card's `deep_link` (https only, never cut). |
+| `gateReferencesV2()`, `deepLinkField()`, `isSafeHttpsLink()` | Bound a gate's references (safe links only, never cut, ten at most within 1,500 bytes, the rest counted) and a card's `deep_link`; the link rule itself. |
 | `boardRoomNames()` | The board room's alias and speaker for a carrier: `agentpod` or `superexchange`. |
 
 ## The rules it keeps
 
 - **Type strings never change.** We publish a breaking change as a new type (`.v2` to `.v3`) beside the old
-  one; an additive change bumps `schema_version` inside the content when a reader that ignores it
-  would draw something wrong. An optional field a reader may ignore safely (gate.v2's `deadline`,
-  `quorum`, `release`, `checks`, `run_id` and `references`, a card's `deep_link`) is added without a
-  bump. See [Versioning](/versioning/).
+  one; an additive change bumps `schema_version` inside the content unless ignoring it can never
+  let a reader approve or act wrongly, because the producer still judges every answer (gate.v2's
+  `checks`, `run_id` and `references`, a card's `deep_link`). See [Versioning](/versioning/).
 - **A gate's `references` are for reference only.** An approval approves the gate's stage, or its
   subject's digest, never what a link points at; a client draws them apart from the subject, and
   they never decide whether an approving option is offered.
-- **A link is https and never cut.** `references[].url` and every `deep_link` are absolute https
-  addresses with a host, at most 2048 characters. One that is not is left out, never shortened.
+- **A link opens the host it shows, and is never cut.** `references[].url` and every `deep_link`
+  pass `isSafeHttpsLink`: `https://`, at most 2048 characters of printable ASCII with no `<`, `>` or
+  backslash, an authority with no `@`, a host written plainly (letters, digits, dots and hyphens
+  whose last label starts with a letter, or a bracketed IPv6 literal) that is exactly the hostname a
+  URL parser gives. One that is not is left out, never shortened. A client shows the host beside
+  the label. A reference's label has no control or format characters.
 - **A subject's `expires_at`** (on gate.v2, question.v2, delivery.v2 and permission.v2) is an RFC
   3339 date-time with seconds and an explicit offset, or null. The schemas carry both `"format":
   "date-time"` and a `pattern`, because a validator need not assert `format`.
