@@ -8,9 +8,10 @@ deploys the event relay to production.
 ### Added
 
 - **SuperBench's OIDC credential door and issuer summaries are contracts, proposed** (`schemas/superbench/remote-door-command.v1.json`, `remote-door-response.v1.json`, `remote-policy-response.v1.json`, `remote-status-response.v1.json`).
-  - Any SSH key, listed or not, may send `oidc read <key>` or `oidc write <key>` on the credential door when remote OIDC is on. The token travels on the exec's stdin (at most 8192 bytes), never in the command. Stdout is an `oidc_credential` envelope with the same eleven-field result as `key_credential`. The refusal codes gain `oidc_off` and `invalid_token` (message always `token not accepted`).
+  - Any SSH key, listed or not, may send `oidc read <key>` or `oidc write <key>` on the credential door when remote OIDC is on. The token travels on the exec's stdin (at most 8192 bytes), never in the command. Stdout is an `oidc_credential` envelope with the same eleven-field result as `key_credential`. The refusal codes gain `oidc_off` and `invalid_token` (message always `token not accepted`). A token whose principal has no grant of the asked mode is `forbidden` before any workspace lookup, and a principal with 32 live tokens is `unavailable` (`asking too often; try again later`).
   - The policy reply now requires `oidc_enabled` and `issuers`: each trusted issuer's name, issuer, audience, JWKS source (`https://` URI or `inline (N keys)`), `max_token_seconds`, rules (ID, claim match, grants) and key-set status. No key material. A reply without them no longer validates.
   - `remote_status` may list `oidc` among its `features`.
+  - The policy route's `policy_off` now means remote watchers, keys and OIDC are all off (message `remote watchers, keys and OIDC are off`).
   - Cases are in `fixtures/superbench-api/remote-oidc.json`, `remote-keys.json` and `remote-watch.json`. Described in `docs/2026-11-14-superbench-local-api.md`.
 
 ## v0.0.25 — 2026-12-01

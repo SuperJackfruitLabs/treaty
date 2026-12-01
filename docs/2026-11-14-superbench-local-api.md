@@ -247,7 +247,7 @@ changes.
 | 400    | `invalid_request` | a malformed request; also 405, 413 and 415, with operation `""`  |
 | 400    | `invalid_policy`  | the reloaded file was refused: `remote policy refused: <reason>` |
 | 403    | `forbidden`       | the peer is not an operator, or is a coordinator                 |
-| 404    | `policy_off`      | remote watchers and remote keys are both off                     |
+| 404    | `policy_off`      | remote watchers, remote keys and remote OIDC are all off         |
 | 503    | `unavailable`     | the state is unavailable, or the reload could not be applied     |
 
 `fixtures/superbench-api/remote-keys.json` holds the valid and invalid cases for these four schemas.
@@ -262,7 +262,10 @@ never in the command. The certificate is for the key that authenticated. Stdout 
 and eleven-field result as the key-list door, with operation `oidc_credential`. Its grants come from
 the issuer's rules and last as long as the certificate. Codes: those of the key-list door, and
 `oidc_off` (remote OIDC is off or no issuer is configured) and `invalid_token` (message always
-`token not accepted`).
+`token not accepted`). A token whose principal has no grant of the asked mode, from the issuer's
+rules or an operator grant, is answered `forbidden` (`no grant covers this workspace for this
+principal`) before any workspace lookup. A principal with 32 live tokens is answered `unavailable`
+(`asking too often; try again later`).
 
 The policy reply gains `oidc_enabled` and `issuers`. Each issuer shows `name`, `issuer`, `audience`,
 `jwks` (the `https://` URI, or `inline (N keys)`), `max_token_seconds`, its `rules` (`id`, `match`,

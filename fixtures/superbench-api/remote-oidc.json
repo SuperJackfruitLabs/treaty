@@ -104,7 +104,7 @@
         "ok": false,
         "error": {
           "code": "forbidden",
-          "message": "no grant covers this workspace"
+          "message": "no grant covers this workspace for this principal"
         }
       },
       "not_holder refusal": {
@@ -150,6 +150,15 @@
         "error": {
           "code": "unavailable",
           "message": "remote access unavailable"
+        }
+      },
+      "unavailable refusal when the principal asks too often": {
+        "version": "superbench.remote.v1",
+        "operation": "oidc_credential",
+        "ok": false,
+        "error": {
+          "code": "unavailable",
+          "message": "asking too often; try again later"
         }
       },
       "invalid_request refusal": {

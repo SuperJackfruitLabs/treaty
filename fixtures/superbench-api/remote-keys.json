@@ -783,7 +783,7 @@
           "ok": false,
           "error": {
             "code": "policy_off",
-            "message": "remote watchers and keys are off"
+            "message": "remote watchers, keys and OIDC are off"
           }
         }
       },
@@ -1077,7 +1077,7 @@
         "ok": false,
         "error": {
           "code": "policy_off",
-          "message": "remote watchers and keys are off"
+          "message": "remote watchers, keys and OIDC are off"
         }
       },
       "policy off on show": {
@@ -1086,7 +1086,7 @@
         "ok": false,
         "error": {
           "code": "policy_off",
-          "message": "remote watchers and keys are off"
+          "message": "remote watchers, keys and OIDC are off"
         }
       },
       "not an operator": {
