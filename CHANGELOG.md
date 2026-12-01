@@ -5,6 +5,8 @@ deploys the event relay to production.
 
 ## Unreleased
 
+## v0.0.26 — 2026-12-02
+
 ### Added
 
 - **SuperBench's OIDC credential door and issuer summaries are contracts, proposed** (`schemas/superbench/remote-door-command.v1.json`, `remote-door-response.v1.json`, `remote-policy-response.v1.json`, `remote-status-response.v1.json`).
