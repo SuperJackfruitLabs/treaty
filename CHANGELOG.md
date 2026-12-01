@@ -5,6 +5,8 @@ deploys the event relay to production.
 
 ## Unreleased
 
+## v0.0.27 — 2026-12-02
+
 Not for release until the charter records below are accepted: once a carrier moves to a release with
 these builders, gate.v2 carries `references` with no SuperPipeline change, because the board already
 sends them on `gate.pending`.
