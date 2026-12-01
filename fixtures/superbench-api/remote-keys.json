@@ -1,0 +1,2340 @@
+{
+  "version": "superbench.remote-keys-fixtures.v1",
+  "status": "proposed; structural conformance is not runtime evidence",
+  "door-command": {
+    "valid": {
+      "read a workspace": "read card-1",
+      "write a workspace": "write card-1",
+      "read a max-length key": "read aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "write a key with an underscore and a digit first": "write 9A_b-c"
+    },
+    "invalid": [
+      {
+        "name": "two spaces",
+        "body": "read  card-1"
+      },
+      {
+        "name": "unknown mode",
+        "body": "admin card-1"
+      },
+      {
+        "name": "uppercase mode",
+        "body": "Read card-1"
+      },
+      {
+        "name": "trailing newline",
+        "body": "read card-1\n"
+      },
+      {
+        "name": "trailing carriage return",
+        "body": "write card-1\r"
+      },
+      {
+        "name": "trailing space",
+        "body": "read card-1 "
+      },
+      {
+        "name": "leading space",
+        "body": " read card-1"
+      },
+      {
+        "name": "tab separator",
+        "body": "read\tcard-1"
+      },
+      {
+        "name": "mode without a key",
+        "body": "read"
+      },
+      {
+        "name": "mode and a space without a key",
+        "body": "write "
+      },
+      {
+        "name": "a second argument",
+        "body": "read card-1 extra"
+      },
+      {
+        "name": "key with a slash",
+        "body": "read card/1"
+      },
+      {
+        "name": "key starting with a dash",
+        "body": "read -card"
+      },
+      {
+        "name": "81-character key",
+        "body": "read aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "name": "empty command",
+        "body": ""
+      },
+      {
+        "name": "a JSON object instead of a command",
+        "body": {
+          "mode": "read",
+          "key": "card-1"
+        }
+      }
+    ]
+  },
+  "door-response": {
+    "valid": {
+      "read under a key-list grant": {
+        "version": "superbench.remote.v1",
+        "operation": "key_credential",
+        "ok": true,
+        "result": {
+          "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+          "user": "b-0123456789abcdef0123456789abcdef",
+          "address": "10.0.0.5:2222",
+          "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+          "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+          "mode": "read",
+          "principal": "alice",
+          "grant_id": "89abcdef0123456789abcdef01234567",
+          "valid_before": "2026-11-30T12:15:00Z",
+          "working_directory": "/bounded/benches/card-1",
+          "grant_expires_at": ""
+        }
+      },
+      "read under an operator grant that expires": {
+        "version": "superbench.remote.v1",
+        "operation": "key_credential",
+        "ok": true,
+        "result": {
+          "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+          "user": "b-0123456789abcdef0123456789abcdef",
+          "address": "10.0.0.5:2222",
+          "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+          "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+          "mode": "read",
+          "principal": "agentpod:usr_1",
+          "grant_id": "89abcdef0123456789abcdef01234567",
+          "valid_before": "2026-11-30T12:15:00Z",
+          "working_directory": "/bounded/benches/card-1",
+          "grant_expires_at": "2026-11-30T20:00:00Z"
+        }
+      },
+      "write while the lease is held for the principal": {
+        "version": "superbench.remote.v1",
+        "operation": "key_credential",
+        "ok": true,
+        "result": {
+          "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+          "user": "b-0123456789abcdef0123456789abcdef",
+          "address": "10.0.0.5:2222",
+          "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+          "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+          "mode": "write",
+          "principal": "alice",
+          "grant_id": "fedcba9876543210fedcba9876543210",
+          "valid_before": "2026-11-30T12:30:00Z",
+          "working_directory": "/bounded/benches/card-1",
+          "grant_expires_at": ""
+        }
+      },
+      "read for an ecdsa client key": {
+        "version": "superbench.remote.v1",
+        "operation": "key_credential",
+        "ok": true,
+        "result": {
+          "certificate": "ecdsa-sha2-nistp256-cert-v01@openssh.com AAAAKGVjZHNhLXNoYTItbmlzdHAyNTYtY2VydC12MDFAb3BlbnNzaC5jb20",
+          "user": "b-0123456789abcdef0123456789abcdef",
+          "address": "10.0.0.5:2222",
+          "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+          "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+          "mode": "read",
+          "principal": "alice",
+          "grant_id": "89abcdef0123456789abcdef01234567",
+          "valid_before": "2026-11-30T12:15:00Z",
+          "working_directory": "/bounded/benches/card-1",
+          "grant_expires_at": ""
+        }
+      },
+      "write with an ipv6 address": {
+        "version": "superbench.remote.v1",
+        "operation": "key_credential",
+        "ok": true,
+        "result": {
+          "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+          "user": "b-0123456789abcdef0123456789abcdef",
+          "address": "[fd7a:115c:a1e0::5]:2222",
+          "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+          "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+          "mode": "write",
+          "principal": "alice",
+          "grant_id": "fedcba9876543210fedcba9876543210",
+          "valid_before": "2026-11-30T12:30:00Z",
+          "working_directory": "/bounded/benches/card-1",
+          "grant_expires_at": ""
+        }
+      },
+      "invalid command": {
+        "version": "superbench.remote.v1",
+        "operation": "key_credential",
+        "ok": false,
+        "error": {
+          "code": "invalid_request",
+          "message": "invalid credential command"
+        }
+      },
+      "key not listed": {
+        "version": "superbench.remote.v1",
+        "operation": "key_credential",
+        "ok": false,
+        "error": {
+          "code": "forbidden",
+          "message": "key not listed"
+        }
+      },
+      "no covering grant": {
+        "version": "superbench.remote.v1",
+        "operation": "key_credential",
+        "ok": false,
+        "error": {
+          "code": "forbidden",
+          "message": "no grant covers this workspace for this key"
+        }
+      },
+      "unknown workspace": {
+        "version": "superbench.remote.v1",
+        "operation": "key_credential",
+        "ok": false,
+        "error": {
+          "code": "workspace_not_found",
+          "message": "unknown workspace"
+        }
+      },
+      "workspace not usable": {
+        "version": "superbench.remote.v1",
+        "operation": "key_credential",
+        "ok": false,
+        "error": {
+          "code": "conflict",
+          "message": "workspace is not usable for remote access"
+        }
+      },
+      "lease not held for the principal": {
+        "version": "superbench.remote.v1",
+        "operation": "key_credential",
+        "ok": false,
+        "error": {
+          "code": "not_holder",
+          "message": "the workspace's lease is not held for this principal"
+        }
+      },
+      "watchers off on read": {
+        "version": "superbench.remote.v1",
+        "operation": "key_credential",
+        "ok": false,
+        "error": {
+          "code": "watchers_off",
+          "message": "remote watchers are off"
+        }
+      },
+      "unavailable": {
+        "version": "superbench.remote.v1",
+        "operation": "key_credential",
+        "ok": false,
+        "error": {
+          "code": "unavailable",
+          "message": "remote access unavailable"
+        }
+      }
+    },
+    "invalid": [
+      {
+        "name": "lease token in the result",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "key_credential",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "mode": "read",
+            "principal": "alice",
+            "grant_id": "89abcdef0123456789abcdef01234567",
+            "valid_before": "2026-11-30T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": "",
+            "lease_token": "0123456789abcdef0123456789abcdef"
+          }
+        }
+      },
+      {
+        "name": "mode admin",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "key_credential",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "mode": "admin",
+            "principal": "alice",
+            "grant_id": "89abcdef0123456789abcdef01234567",
+            "valid_before": "2026-11-30T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": ""
+          }
+        }
+      },
+      {
+        "name": "missing mode",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "key_credential",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "principal": "alice",
+            "grant_id": "89abcdef0123456789abcdef01234567",
+            "valid_before": "2026-11-30T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": ""
+          }
+        }
+      },
+      {
+        "name": "missing principal",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "key_credential",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "mode": "read",
+            "grant_id": "89abcdef0123456789abcdef01234567",
+            "valid_before": "2026-11-30T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": ""
+          }
+        }
+      },
+      {
+        "name": "missing grant_id",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "key_credential",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "mode": "read",
+            "principal": "alice",
+            "valid_before": "2026-11-30T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": ""
+          }
+        }
+      },
+      {
+        "name": "missing grant_expires_at",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "key_credential",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "mode": "read",
+            "principal": "alice",
+            "grant_id": "89abcdef0123456789abcdef01234567",
+            "valid_before": "2026-11-30T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1"
+          }
+        }
+      },
+      {
+        "name": "missing working_directory",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "key_credential",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "mode": "read",
+            "principal": "alice",
+            "grant_id": "89abcdef0123456789abcdef01234567",
+            "valid_before": "2026-11-30T12:15:00Z",
+            "grant_expires_at": ""
+          }
+        }
+      },
+      {
+        "name": "lease id",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "key_credential",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "mode": "read",
+            "principal": "alice",
+            "grant_id": "89abcdef0123456789abcdef01234567",
+            "valid_before": "2026-11-30T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": "",
+            "lease_id": "lease-1"
+          }
+        }
+      },
+      {
+        "name": "generation",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "key_credential",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "mode": "read",
+            "principal": "alice",
+            "grant_id": "89abcdef0123456789abcdef01234567",
+            "valid_before": "2026-11-30T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": "",
+            "generation": 3
+          }
+        }
+      },
+      {
+        "name": "public key in the result",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "key_credential",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "mode": "read",
+            "principal": "alice",
+            "grant_id": "89abcdef0123456789abcdef01234567",
+            "valid_before": "2026-11-30T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": "",
+            "public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGtleQ"
+          }
+        }
+      },
+      {
+        "name": "user without the b- prefix",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "key_credential",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "mode": "read",
+            "principal": "alice",
+            "grant_id": "89abcdef0123456789abcdef01234567",
+            "valid_before": "2026-11-30T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": ""
+          }
+        }
+      },
+      {
+        "name": "31-hex grant id",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "key_credential",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "mode": "read",
+            "principal": "alice",
+            "grant_id": "89abcdef0123456789abcdef0123456",
+            "valid_before": "2026-11-30T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": ""
+          }
+        }
+      },
+      {
+        "name": "uppercase grant id",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "key_credential",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "mode": "read",
+            "principal": "alice",
+            "grant_id": "89ABCDEF0123456789ABCDEF01234567",
+            "valid_before": "2026-11-30T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": ""
+          }
+        }
+      },
+      {
+        "name": "valid_before with a fraction",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "key_credential",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "mode": "read",
+            "principal": "alice",
+            "grant_id": "89abcdef0123456789abcdef01234567",
+            "valid_before": "2026-11-30T12:15:00.5Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": ""
+          }
+        }
+      },
+      {
+        "name": "valid_before with an offset",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "key_credential",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "mode": "read",
+            "principal": "alice",
+            "grant_id": "89abcdef0123456789abcdef01234567",
+            "valid_before": "2026-11-30T17:45:00+05:30",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": ""
+          }
+        }
+      },
+      {
+        "name": "grant_expires_at with an offset",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "key_credential",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "mode": "read",
+            "principal": "alice",
+            "grant_id": "89abcdef0123456789abcdef01234567",
+            "valid_before": "2026-11-30T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": "2026-11-30T20:00:00+00:00"
+          }
+        }
+      },
+      {
+        "name": "certificate of an unaccepted key type",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "key_credential",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-rsa-cert-v01@openssh.com AAAA",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "mode": "read",
+            "principal": "alice",
+            "grant_id": "89abcdef0123456789abcdef01234567",
+            "valid_before": "2026-11-30T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": ""
+          }
+        }
+      },
+      {
+        "name": "relative working directory",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "key_credential",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "mode": "read",
+            "principal": "alice",
+            "grant_id": "89abcdef0123456789abcdef01234567",
+            "valid_before": "2026-11-30T12:15:00Z",
+            "working_directory": "benches/card-1",
+            "grant_expires_at": ""
+          }
+        }
+      },
+      {
+        "name": "principal with a space",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "key_credential",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "mode": "read",
+            "principal": "alice smith",
+            "grant_id": "89abcdef0123456789abcdef01234567",
+            "valid_before": "2026-11-30T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": ""
+          }
+        }
+      },
+      {
+        "name": "empty result",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "key_credential",
+          "ok": true,
+          "result": {}
+        }
+      },
+      {
+        "name": "operation of another route",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "watcher_certificate",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "mode": "read",
+            "principal": "alice",
+            "grant_id": "89abcdef0123456789abcdef01234567",
+            "valid_before": "2026-11-30T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": ""
+          }
+        }
+      },
+      {
+        "name": "empty operation",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "",
+          "ok": false,
+          "error": {
+            "code": "invalid_request",
+            "message": "invalid credential command"
+          }
+        }
+      },
+      {
+        "name": "wrong version",
+        "body": {
+          "version": "superbench.remote.v2",
+          "operation": "key_credential",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "mode": "read",
+            "principal": "alice",
+            "grant_id": "89abcdef0123456789abcdef01234567",
+            "valid_before": "2026-11-30T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": ""
+          }
+        }
+      },
+      {
+        "name": "ok reply with an error",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "key_credential",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "mode": "read",
+            "principal": "alice",
+            "grant_id": "89abcdef0123456789abcdef01234567",
+            "valid_before": "2026-11-30T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": ""
+          },
+          "error": {
+            "code": "forbidden",
+            "message": "key not listed"
+          }
+        }
+      },
+      {
+        "name": "error reply with a result",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "key_credential",
+          "ok": false,
+          "error": {
+            "code": "forbidden",
+            "message": "key not listed"
+          },
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "mode": "read",
+            "principal": "alice",
+            "grant_id": "89abcdef0123456789abcdef01234567",
+            "valid_before": "2026-11-30T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": ""
+          }
+        }
+      },
+      {
+        "name": "ok reply without a result",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "key_credential",
+          "ok": true
+        }
+      },
+      {
+        "name": "not_found is not a door code",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "key_credential",
+          "ok": false,
+          "error": {
+            "code": "not_found",
+            "message": "unknown workspace"
+          }
+        }
+      },
+      {
+        "name": "policy_off is not a door code",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "key_credential",
+          "ok": false,
+          "error": {
+            "code": "policy_off",
+            "message": "remote watchers and keys are off"
+          }
+        }
+      },
+      {
+        "name": "empty error message",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "key_credential",
+          "ok": false,
+          "error": {
+            "code": "forbidden",
+            "message": ""
+          }
+        }
+      },
+      {
+        "name": "error without a code",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "key_credential",
+          "ok": false,
+          "error": {
+            "message": "key not listed"
+          }
+        }
+      }
+    ]
+  },
+  "policy-request": {
+    "valid": {
+      "show": {
+        "version": "superbench.remote.v1",
+        "operation": "policy_show"
+      },
+      "reload": {
+        "version": "superbench.remote.v1",
+        "operation": "policy_reload"
+      }
+    },
+    "invalid": [
+      {
+        "name": "unknown operation",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_edit"
+        }
+      },
+      {
+        "name": "operation of another route",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "grant_list"
+        }
+      },
+      {
+        "name": "wrong version",
+        "body": {
+          "version": "superbench.remote.v2",
+          "operation": "policy_show"
+        }
+      },
+      {
+        "name": "missing operation",
+        "body": {
+          "version": "superbench.remote.v1"
+        }
+      },
+      {
+        "name": "missing version",
+        "body": {
+          "operation": "policy_reload"
+        }
+      },
+      {
+        "name": "a key field",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "key": "card-1"
+        }
+      },
+      {
+        "name": "a public key line",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_reload",
+          "public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGtleQ"
+        }
+      },
+      {
+        "name": "a policy body",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_reload",
+          "policy": {
+            "keys": []
+          }
+        }
+      }
+    ]
+  },
+  "policy-response": {
+    "valid": {
+      "show with a coordinator and two keys": {
+        "version": "superbench.remote.v1",
+        "operation": "policy_show",
+        "ok": true,
+        "result": {
+          "keys_enabled": true,
+          "watchers_enabled": true,
+          "coordinators": [
+            {
+              "name": "agentpod",
+              "uid": 990,
+              "ceiling": [
+                "board=*",
+                "team=core"
+              ],
+              "max_grant_hours": 24
+            }
+          ],
+          "keys": [
+            {
+              "name": "alice-laptop",
+              "principal": "alice",
+              "fingerprint": "SHA256:0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefg",
+              "grants": [
+                {
+                  "grant_id": "89abcdef0123456789abcdef01234567",
+                  "mode": "read",
+                  "scope": "label:board=brd_1"
+                },
+                {
+                  "grant_id": "fedcba9876543210fedcba9876543210",
+                  "mode": "write",
+                  "scope": "bench:0123456789abcdef0123456789abcdef"
+                }
+              ]
+            },
+            {
+              "name": "ci",
+              "principal": "ci@example.com",
+              "fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+              "grants": []
+            }
+          ]
+        }
+      },
+      "reload": {
+        "version": "superbench.remote.v1",
+        "operation": "policy_reload",
+        "ok": true,
+        "result": {
+          "keys_enabled": true,
+          "watchers_enabled": true,
+          "coordinators": [
+            {
+              "name": "agentpod",
+              "uid": 990,
+              "ceiling": [
+                "board=*",
+                "team=core"
+              ],
+              "max_grant_hours": 24
+            }
+          ],
+          "keys": [
+            {
+              "name": "alice-laptop",
+              "principal": "alice",
+              "fingerprint": "SHA256:0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefg",
+              "grants": [
+                {
+                  "grant_id": "89abcdef0123456789abcdef01234567",
+                  "mode": "read",
+                  "scope": "label:board=brd_1"
+                },
+                {
+                  "grant_id": "fedcba9876543210fedcba9876543210",
+                  "mode": "write",
+                  "scope": "bench:0123456789abcdef0123456789abcdef"
+                }
+              ]
+            },
+            {
+              "name": "ci",
+              "principal": "ci@example.com",
+              "fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+              "grants": []
+            }
+          ]
+        }
+      },
+      "keys only, watchers off": {
+        "version": "superbench.remote.v1",
+        "operation": "policy_show",
+        "ok": true,
+        "result": {
+          "keys_enabled": true,
+          "watchers_enabled": false,
+          "coordinators": [],
+          "keys": [
+            {
+              "name": "ci",
+              "principal": "ci@example.com",
+              "fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+              "grants": []
+            }
+          ]
+        }
+      },
+      "watchers only, an empty key list": {
+        "version": "superbench.remote.v1",
+        "operation": "policy_show",
+        "ok": true,
+        "result": {
+          "keys_enabled": false,
+          "watchers_enabled": true,
+          "coordinators": [
+            {
+              "name": "agentpod",
+              "uid": 990,
+              "ceiling": [
+                "board=*",
+                "team=core"
+              ],
+              "max_grant_hours": 24
+            }
+          ],
+          "keys": []
+        }
+      },
+      "a coordinator with the largest uid and grant hours": {
+        "version": "superbench.remote.v1",
+        "operation": "policy_show",
+        "ok": true,
+        "result": {
+          "keys_enabled": true,
+          "watchers_enabled": true,
+          "coordinators": [
+            {
+              "name": "agentpod",
+              "uid": 4294967294,
+              "ceiling": [
+                "board=*",
+                "team=core"
+              ],
+              "max_grant_hours": 168
+            }
+          ],
+          "keys": [
+            {
+              "name": "alice-laptop",
+              "principal": "alice",
+              "fingerprint": "SHA256:0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefg",
+              "grants": [
+                {
+                  "grant_id": "89abcdef0123456789abcdef01234567",
+                  "mode": "read",
+                  "scope": "label:board=brd_1"
+                },
+                {
+                  "grant_id": "fedcba9876543210fedcba9876543210",
+                  "mode": "write",
+                  "scope": "bench:0123456789abcdef0123456789abcdef"
+                }
+              ]
+            },
+            {
+              "name": "ci",
+              "principal": "ci@example.com",
+              "fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+              "grants": []
+            }
+          ]
+        }
+      },
+      "policy off before the operation is known": {
+        "version": "superbench.remote.v1",
+        "operation": "",
+        "ok": false,
+        "error": {
+          "code": "policy_off",
+          "message": "remote watchers and keys are off"
+        }
+      },
+      "policy off on show": {
+        "version": "superbench.remote.v1",
+        "operation": "policy_show",
+        "ok": false,
+        "error": {
+          "code": "policy_off",
+          "message": "remote watchers and keys are off"
+        }
+      },
+      "not an operator": {
+        "version": "superbench.remote.v1",
+        "operation": "policy_reload",
+        "ok": false,
+        "error": {
+          "code": "forbidden",
+          "message": "operator authority required"
+        }
+      },
+      "405 on a wrong method": {
+        "version": "superbench.remote.v1",
+        "operation": "",
+        "ok": false,
+        "error": {
+          "code": "invalid_request",
+          "message": "POST required"
+        }
+      },
+      "415 on a wrong media type": {
+        "version": "superbench.remote.v1",
+        "operation": "",
+        "ok": false,
+        "error": {
+          "code": "invalid_request",
+          "message": "application/json required"
+        }
+      },
+      "413 on a body over the limit": {
+        "version": "superbench.remote.v1",
+        "operation": "",
+        "ok": false,
+        "error": {
+          "code": "invalid_request",
+          "message": "request body too large"
+        }
+      },
+      "an unknown operation": {
+        "version": "superbench.remote.v1",
+        "operation": "",
+        "ok": false,
+        "error": {
+          "code": "invalid_request",
+          "message": "invalid remote policy request"
+        }
+      },
+      "a reload the parser refuses": {
+        "version": "superbench.remote.v1",
+        "operation": "policy_reload",
+        "ok": false,
+        "error": {
+          "code": "invalid_policy",
+          "message": "remote policy refused: key name must match ^[a-z][a-z0-9-]{0,31}$"
+        }
+      },
+      "connection limit": {
+        "version": "superbench.remote.v1",
+        "operation": "policy_show",
+        "ok": false,
+        "error": {
+          "code": "unavailable",
+          "message": "connection limit reached"
+        }
+      },
+      "reload unavailable": {
+        "version": "superbench.remote.v1",
+        "operation": "policy_reload",
+        "ok": false,
+        "error": {
+          "code": "unavailable",
+          "message": "remote policy not reloaded"
+        }
+      }
+    },
+    "invalid": [
+      {
+        "name": "a public key line on a key",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": true,
+            "watchers_enabled": true,
+            "coordinators": [
+              {
+                "name": "agentpod",
+                "uid": 990,
+                "ceiling": [
+                  "board=*",
+                  "team=core"
+                ],
+                "max_grant_hours": 24
+              }
+            ],
+            "keys": [
+              {
+                "name": "alice-laptop",
+                "principal": "alice",
+                "fingerprint": "SHA256:0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefg",
+                "grants": [
+                  {
+                    "grant_id": "89abcdef0123456789abcdef01234567",
+                    "mode": "read",
+                    "scope": "label:board=brd_1"
+                  },
+                  {
+                    "grant_id": "fedcba9876543210fedcba9876543210",
+                    "mode": "write",
+                    "scope": "bench:0123456789abcdef0123456789abcdef"
+                  }
+                ],
+                "public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGtleQ"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "fingerprint in MD5 form",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": true,
+            "watchers_enabled": true,
+            "coordinators": [
+              {
+                "name": "agentpod",
+                "uid": 990,
+                "ceiling": [
+                  "board=*",
+                  "team=core"
+                ],
+                "max_grant_hours": 24
+              }
+            ],
+            "keys": [
+              {
+                "name": "alice-laptop",
+                "principal": "alice",
+                "fingerprint": "MD5:01:23:45:67:89:ab:cd:ef:01:23:45:67:89:ab:cd:ef",
+                "grants": [
+                  {
+                    "grant_id": "89abcdef0123456789abcdef01234567",
+                    "mode": "read",
+                    "scope": "label:board=brd_1"
+                  },
+                  {
+                    "grant_id": "fedcba9876543210fedcba9876543210",
+                    "mode": "write",
+                    "scope": "bench:0123456789abcdef0123456789abcdef"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "42-character fingerprint",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": true,
+            "watchers_enabled": true,
+            "coordinators": [
+              {
+                "name": "agentpod",
+                "uid": 990,
+                "ceiling": [
+                  "board=*",
+                  "team=core"
+                ],
+                "max_grant_hours": 24
+              }
+            ],
+            "keys": [
+              {
+                "name": "alice-laptop",
+                "principal": "alice",
+                "fingerprint": "SHA256:0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdef",
+                "grants": [
+                  {
+                    "grant_id": "89abcdef0123456789abcdef01234567",
+                    "mode": "read",
+                    "scope": "label:board=brd_1"
+                  },
+                  {
+                    "grant_id": "fedcba9876543210fedcba9876543210",
+                    "mode": "write",
+                    "scope": "bench:0123456789abcdef0123456789abcdef"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "fingerprint with padding",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": true,
+            "watchers_enabled": true,
+            "coordinators": [
+              {
+                "name": "agentpod",
+                "uid": 990,
+                "ceiling": [
+                  "board=*",
+                  "team=core"
+                ],
+                "max_grant_hours": 24
+              }
+            ],
+            "keys": [
+              {
+                "name": "alice-laptop",
+                "principal": "alice",
+                "fingerprint": "SHA256:0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdef=",
+                "grants": [
+                  {
+                    "grant_id": "89abcdef0123456789abcdef01234567",
+                    "mode": "read",
+                    "scope": "label:board=brd_1"
+                  },
+                  {
+                    "grant_id": "fedcba9876543210fedcba9876543210",
+                    "mode": "write",
+                    "scope": "bench:0123456789abcdef0123456789abcdef"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "key name with an uppercase letter",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": true,
+            "watchers_enabled": true,
+            "coordinators": [
+              {
+                "name": "agentpod",
+                "uid": 990,
+                "ceiling": [
+                  "board=*",
+                  "team=core"
+                ],
+                "max_grant_hours": 24
+              }
+            ],
+            "keys": [
+              {
+                "name": "Alice",
+                "principal": "alice",
+                "fingerprint": "SHA256:0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefg",
+                "grants": [
+                  {
+                    "grant_id": "89abcdef0123456789abcdef01234567",
+                    "mode": "read",
+                    "scope": "label:board=brd_1"
+                  },
+                  {
+                    "grant_id": "fedcba9876543210fedcba9876543210",
+                    "mode": "write",
+                    "scope": "bench:0123456789abcdef0123456789abcdef"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "key principal with a space",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": true,
+            "watchers_enabled": true,
+            "coordinators": [
+              {
+                "name": "agentpod",
+                "uid": 990,
+                "ceiling": [
+                  "board=*",
+                  "team=core"
+                ],
+                "max_grant_hours": 24
+              }
+            ],
+            "keys": [
+              {
+                "name": "alice-laptop",
+                "principal": "alice smith",
+                "fingerprint": "SHA256:0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefg",
+                "grants": [
+                  {
+                    "grant_id": "89abcdef0123456789abcdef01234567",
+                    "mode": "read",
+                    "scope": "label:board=brd_1"
+                  },
+                  {
+                    "grant_id": "fedcba9876543210fedcba9876543210",
+                    "mode": "write",
+                    "scope": "bench:0123456789abcdef0123456789abcdef"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "key without grants",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": true,
+            "watchers_enabled": true,
+            "coordinators": [
+              {
+                "name": "agentpod",
+                "uid": 990,
+                "ceiling": [
+                  "board=*",
+                  "team=core"
+                ],
+                "max_grant_hours": 24
+              }
+            ],
+            "keys": [
+              {
+                "name": "alice-laptop",
+                "principal": "alice",
+                "fingerprint": "SHA256:0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefg"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "key with null grants",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": true,
+            "watchers_enabled": true,
+            "coordinators": [
+              {
+                "name": "agentpod",
+                "uid": 990,
+                "ceiling": [
+                  "board=*",
+                  "team=core"
+                ],
+                "max_grant_hours": 24
+              }
+            ],
+            "keys": [
+              {
+                "name": "alice-laptop",
+                "principal": "alice",
+                "fingerprint": "SHA256:0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefg",
+                "grants": null
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "grant mode admin",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": true,
+            "watchers_enabled": true,
+            "coordinators": [
+              {
+                "name": "agentpod",
+                "uid": 990,
+                "ceiling": [
+                  "board=*",
+                  "team=core"
+                ],
+                "max_grant_hours": 24
+              }
+            ],
+            "keys": [
+              {
+                "name": "alice-laptop",
+                "principal": "alice",
+                "fingerprint": "SHA256:0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefg",
+                "grants": [
+                  {
+                    "grant_id": "89abcdef0123456789abcdef01234567",
+                    "mode": "admin",
+                    "scope": "label:board=brd_1"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "31-hex grant id",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": true,
+            "watchers_enabled": true,
+            "coordinators": [
+              {
+                "name": "agentpod",
+                "uid": 990,
+                "ceiling": [
+                  "board=*",
+                  "team=core"
+                ],
+                "max_grant_hours": 24
+              }
+            ],
+            "keys": [
+              {
+                "name": "alice-laptop",
+                "principal": "alice",
+                "fingerprint": "SHA256:0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefg",
+                "grants": [
+                  {
+                    "grant_id": "89abcdef0123456789abcdef0123456",
+                    "mode": "read",
+                    "scope": "label:board=brd_1"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "grant scope with a wildcard",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": true,
+            "watchers_enabled": true,
+            "coordinators": [
+              {
+                "name": "agentpod",
+                "uid": 990,
+                "ceiling": [
+                  "board=*",
+                  "team=core"
+                ],
+                "max_grant_hours": 24
+              }
+            ],
+            "keys": [
+              {
+                "name": "alice-laptop",
+                "principal": "alice",
+                "fingerprint": "SHA256:0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefg",
+                "grants": [
+                  {
+                    "grant_id": "89abcdef0123456789abcdef01234567",
+                    "mode": "read",
+                    "scope": "label:board=*"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "grant without a scope",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": true,
+            "watchers_enabled": true,
+            "coordinators": [
+              {
+                "name": "agentpod",
+                "uid": 990,
+                "ceiling": [
+                  "board=*",
+                  "team=core"
+                ],
+                "max_grant_hours": 24
+              }
+            ],
+            "keys": [
+              {
+                "name": "alice-laptop",
+                "principal": "alice",
+                "fingerprint": "SHA256:0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefg",
+                "grants": [
+                  {
+                    "grant_id": "89abcdef0123456789abcdef01234567",
+                    "mode": "read"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "grant with a created_by",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": true,
+            "watchers_enabled": true,
+            "coordinators": [
+              {
+                "name": "agentpod",
+                "uid": 990,
+                "ceiling": [
+                  "board=*",
+                  "team=core"
+                ],
+                "max_grant_hours": 24
+              }
+            ],
+            "keys": [
+              {
+                "name": "alice-laptop",
+                "principal": "alice",
+                "fingerprint": "SHA256:0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefg",
+                "grants": [
+                  {
+                    "grant_id": "89abcdef0123456789abcdef01234567",
+                    "mode": "read",
+                    "scope": "label:board=brd_1",
+                    "created_by": "keylist:alice-laptop"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "coordinator uid 0",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": true,
+            "watchers_enabled": true,
+            "coordinators": [
+              {
+                "name": "agentpod",
+                "uid": 0,
+                "ceiling": [
+                  "board=*",
+                  "team=core"
+                ],
+                "max_grant_hours": 24
+              }
+            ],
+            "keys": [
+              {
+                "name": "alice-laptop",
+                "principal": "alice",
+                "fingerprint": "SHA256:0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefg",
+                "grants": [
+                  {
+                    "grant_id": "89abcdef0123456789abcdef01234567",
+                    "mode": "read",
+                    "scope": "label:board=brd_1"
+                  },
+                  {
+                    "grant_id": "fedcba9876543210fedcba9876543210",
+                    "mode": "write",
+                    "scope": "bench:0123456789abcdef0123456789abcdef"
+                  }
+                ]
+              },
+              {
+                "name": "ci",
+                "principal": "ci@example.com",
+                "fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+                "grants": []
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "coordinator uid 4294967295",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": true,
+            "watchers_enabled": true,
+            "coordinators": [
+              {
+                "name": "agentpod",
+                "uid": 4294967295,
+                "ceiling": [
+                  "board=*",
+                  "team=core"
+                ],
+                "max_grant_hours": 24
+              }
+            ],
+            "keys": [
+              {
+                "name": "alice-laptop",
+                "principal": "alice",
+                "fingerprint": "SHA256:0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefg",
+                "grants": [
+                  {
+                    "grant_id": "89abcdef0123456789abcdef01234567",
+                    "mode": "read",
+                    "scope": "label:board=brd_1"
+                  },
+                  {
+                    "grant_id": "fedcba9876543210fedcba9876543210",
+                    "mode": "write",
+                    "scope": "bench:0123456789abcdef0123456789abcdef"
+                  }
+                ]
+              },
+              {
+                "name": "ci",
+                "principal": "ci@example.com",
+                "fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+                "grants": []
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "coordinator max_grant_hours 169",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": true,
+            "watchers_enabled": true,
+            "coordinators": [
+              {
+                "name": "agentpod",
+                "uid": 990,
+                "ceiling": [
+                  "board=*",
+                  "team=core"
+                ],
+                "max_grant_hours": 169
+              }
+            ],
+            "keys": [
+              {
+                "name": "alice-laptop",
+                "principal": "alice",
+                "fingerprint": "SHA256:0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefg",
+                "grants": [
+                  {
+                    "grant_id": "89abcdef0123456789abcdef01234567",
+                    "mode": "read",
+                    "scope": "label:board=brd_1"
+                  },
+                  {
+                    "grant_id": "fedcba9876543210fedcba9876543210",
+                    "mode": "write",
+                    "scope": "bench:0123456789abcdef0123456789abcdef"
+                  }
+                ]
+              },
+              {
+                "name": "ci",
+                "principal": "ci@example.com",
+                "fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+                "grants": []
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "coordinator with an empty ceiling",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": true,
+            "watchers_enabled": true,
+            "coordinators": [
+              {
+                "name": "agentpod",
+                "uid": 990,
+                "ceiling": [],
+                "max_grant_hours": 24
+              }
+            ],
+            "keys": [
+              {
+                "name": "alice-laptop",
+                "principal": "alice",
+                "fingerprint": "SHA256:0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefg",
+                "grants": [
+                  {
+                    "grant_id": "89abcdef0123456789abcdef01234567",
+                    "mode": "read",
+                    "scope": "label:board=brd_1"
+                  },
+                  {
+                    "grant_id": "fedcba9876543210fedcba9876543210",
+                    "mode": "write",
+                    "scope": "bench:0123456789abcdef0123456789abcdef"
+                  }
+                ]
+              },
+              {
+                "name": "ci",
+                "principal": "ci@example.com",
+                "fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+                "grants": []
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "ceiling selector without a value",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": true,
+            "watchers_enabled": true,
+            "coordinators": [
+              {
+                "name": "agentpod",
+                "uid": 990,
+                "ceiling": [
+                  "board"
+                ],
+                "max_grant_hours": 24
+              }
+            ],
+            "keys": [
+              {
+                "name": "alice-laptop",
+                "principal": "alice",
+                "fingerprint": "SHA256:0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefg",
+                "grants": [
+                  {
+                    "grant_id": "89abcdef0123456789abcdef01234567",
+                    "mode": "read",
+                    "scope": "label:board=brd_1"
+                  },
+                  {
+                    "grant_id": "fedcba9876543210fedcba9876543210",
+                    "mode": "write",
+                    "scope": "bench:0123456789abcdef0123456789abcdef"
+                  }
+                ]
+              },
+              {
+                "name": "ci",
+                "principal": "ci@example.com",
+                "fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+                "grants": []
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "coordinator name with an underscore",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": true,
+            "watchers_enabled": true,
+            "coordinators": [
+              {
+                "name": "agent_pod",
+                "uid": 990,
+                "ceiling": [
+                  "board=*",
+                  "team=core"
+                ],
+                "max_grant_hours": 24
+              }
+            ],
+            "keys": [
+              {
+                "name": "alice-laptop",
+                "principal": "alice",
+                "fingerprint": "SHA256:0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefg",
+                "grants": [
+                  {
+                    "grant_id": "89abcdef0123456789abcdef01234567",
+                    "mode": "read",
+                    "scope": "label:board=brd_1"
+                  },
+                  {
+                    "grant_id": "fedcba9876543210fedcba9876543210",
+                    "mode": "write",
+                    "scope": "bench:0123456789abcdef0123456789abcdef"
+                  }
+                ]
+              },
+              {
+                "name": "ci",
+                "principal": "ci@example.com",
+                "fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+                "grants": []
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "missing keys",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": true,
+            "watchers_enabled": true,
+            "coordinators": [
+              {
+                "name": "agentpod",
+                "uid": 990,
+                "ceiling": [
+                  "board=*",
+                  "team=core"
+                ],
+                "max_grant_hours": 24
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "missing keys_enabled",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "watchers_enabled": true,
+            "coordinators": [
+              {
+                "name": "agentpod",
+                "uid": 990,
+                "ceiling": [
+                  "board=*",
+                  "team=core"
+                ],
+                "max_grant_hours": 24
+              }
+            ],
+            "keys": [
+              {
+                "name": "alice-laptop",
+                "principal": "alice",
+                "fingerprint": "SHA256:0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefg",
+                "grants": [
+                  {
+                    "grant_id": "89abcdef0123456789abcdef01234567",
+                    "mode": "read",
+                    "scope": "label:board=brd_1"
+                  },
+                  {
+                    "grant_id": "fedcba9876543210fedcba9876543210",
+                    "mode": "write",
+                    "scope": "bench:0123456789abcdef0123456789abcdef"
+                  }
+                ]
+              },
+              {
+                "name": "ci",
+                "principal": "ci@example.com",
+                "fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+                "grants": []
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "keys_enabled as a string",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": "true",
+            "watchers_enabled": true,
+            "coordinators": [
+              {
+                "name": "agentpod",
+                "uid": 990,
+                "ceiling": [
+                  "board=*",
+                  "team=core"
+                ],
+                "max_grant_hours": 24
+              }
+            ],
+            "keys": [
+              {
+                "name": "alice-laptop",
+                "principal": "alice",
+                "fingerprint": "SHA256:0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefg",
+                "grants": [
+                  {
+                    "grant_id": "89abcdef0123456789abcdef01234567",
+                    "mode": "read",
+                    "scope": "label:board=brd_1"
+                  },
+                  {
+                    "grant_id": "fedcba9876543210fedcba9876543210",
+                    "mode": "write",
+                    "scope": "bench:0123456789abcdef0123456789abcdef"
+                  }
+                ]
+              },
+              {
+                "name": "ci",
+                "principal": "ci@example.com",
+                "fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+                "grants": []
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "an extra summary field",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": true,
+            "watchers_enabled": true,
+            "coordinators": [
+              {
+                "name": "agentpod",
+                "uid": 990,
+                "ceiling": [
+                  "board=*",
+                  "team=core"
+                ],
+                "max_grant_hours": 24
+              }
+            ],
+            "keys": [
+              {
+                "name": "alice-laptop",
+                "principal": "alice",
+                "fingerprint": "SHA256:0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefg",
+                "grants": [
+                  {
+                    "grant_id": "89abcdef0123456789abcdef01234567",
+                    "mode": "read",
+                    "scope": "label:board=brd_1"
+                  },
+                  {
+                    "grant_id": "fedcba9876543210fedcba9876543210",
+                    "mode": "write",
+                    "scope": "bench:0123456789abcdef0123456789abcdef"
+                  }
+                ]
+              },
+              {
+                "name": "ci",
+                "principal": "ci@example.com",
+                "fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+                "grants": []
+              }
+            ],
+            "path": "/etc/superbench/remote-policy.json"
+          }
+        }
+      },
+      {
+        "name": "ok reply with an empty operation",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "",
+          "ok": true,
+          "result": {
+            "keys_enabled": true,
+            "watchers_enabled": true,
+            "coordinators": [
+              {
+                "name": "agentpod",
+                "uid": 990,
+                "ceiling": [
+                  "board=*",
+                  "team=core"
+                ],
+                "max_grant_hours": 24
+              }
+            ],
+            "keys": [
+              {
+                "name": "alice-laptop",
+                "principal": "alice",
+                "fingerprint": "SHA256:0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefg",
+                "grants": [
+                  {
+                    "grant_id": "89abcdef0123456789abcdef01234567",
+                    "mode": "read",
+                    "scope": "label:board=brd_1"
+                  },
+                  {
+                    "grant_id": "fedcba9876543210fedcba9876543210",
+                    "mode": "write",
+                    "scope": "bench:0123456789abcdef0123456789abcdef"
+                  }
+                ]
+              },
+              {
+                "name": "ci",
+                "principal": "ci@example.com",
+                "fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+                "grants": []
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "operation of another route",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "grant_list",
+          "ok": true,
+          "result": {
+            "keys_enabled": true,
+            "watchers_enabled": true,
+            "coordinators": [
+              {
+                "name": "agentpod",
+                "uid": 990,
+                "ceiling": [
+                  "board=*",
+                  "team=core"
+                ],
+                "max_grant_hours": 24
+              }
+            ],
+            "keys": [
+              {
+                "name": "alice-laptop",
+                "principal": "alice",
+                "fingerprint": "SHA256:0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefg",
+                "grants": [
+                  {
+                    "grant_id": "89abcdef0123456789abcdef01234567",
+                    "mode": "read",
+                    "scope": "label:board=brd_1"
+                  },
+                  {
+                    "grant_id": "fedcba9876543210fedcba9876543210",
+                    "mode": "write",
+                    "scope": "bench:0123456789abcdef0123456789abcdef"
+                  }
+                ]
+              },
+              {
+                "name": "ci",
+                "principal": "ci@example.com",
+                "fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+                "grants": []
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "watchers_off is not a policy code",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": false,
+          "error": {
+            "code": "watchers_off",
+            "message": "remote watchers are off"
+          }
+        }
+      },
+      {
+        "name": "invalid_policy without its prefix",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_reload",
+          "ok": false,
+          "error": {
+            "code": "invalid_policy",
+            "message": "key name must match"
+          }
+        }
+      },
+      {
+        "name": "ok reply with an error",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": true,
+            "watchers_enabled": true,
+            "coordinators": [
+              {
+                "name": "agentpod",
+                "uid": 990,
+                "ceiling": [
+                  "board=*",
+                  "team=core"
+                ],
+                "max_grant_hours": 24
+              }
+            ],
+            "keys": [
+              {
+                "name": "alice-laptop",
+                "principal": "alice",
+                "fingerprint": "SHA256:0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefg",
+                "grants": [
+                  {
+                    "grant_id": "89abcdef0123456789abcdef01234567",
+                    "mode": "read",
+                    "scope": "label:board=brd_1"
+                  },
+                  {
+                    "grant_id": "fedcba9876543210fedcba9876543210",
+                    "mode": "write",
+                    "scope": "bench:0123456789abcdef0123456789abcdef"
+                  }
+                ]
+              },
+              {
+                "name": "ci",
+                "principal": "ci@example.com",
+                "fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+                "grants": []
+              }
+            ]
+          },
+          "error": {
+            "code": "forbidden",
+            "message": "operator authority required"
+          }
+        }
+      },
+      {
+        "name": "error reply with a result",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": false,
+          "error": {
+            "code": "forbidden",
+            "message": "operator authority required"
+          },
+          "result": {
+            "keys_enabled": true,
+            "watchers_enabled": true,
+            "coordinators": [
+              {
+                "name": "agentpod",
+                "uid": 990,
+                "ceiling": [
+                  "board=*",
+                  "team=core"
+                ],
+                "max_grant_hours": 24
+              }
+            ],
+            "keys": [
+              {
+                "name": "alice-laptop",
+                "principal": "alice",
+                "fingerprint": "SHA256:0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefg",
+                "grants": [
+                  {
+                    "grant_id": "89abcdef0123456789abcdef01234567",
+                    "mode": "read",
+                    "scope": "label:board=brd_1"
+                  },
+                  {
+                    "grant_id": "fedcba9876543210fedcba9876543210",
+                    "mode": "write",
+                    "scope": "bench:0123456789abcdef0123456789abcdef"
+                  }
+                ]
+              },
+              {
+                "name": "ci",
+                "principal": "ci@example.com",
+                "fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+                "grants": []
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "ok reply without a result",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true
+        }
+      }
+    ]
+  }
+}

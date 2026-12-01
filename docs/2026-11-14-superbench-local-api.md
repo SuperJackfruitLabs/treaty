@@ -193,8 +193,61 @@ or `-`, starting with a letter or digit. An empty or `null` `labels` is refused.
 nothing by itself; a `label:` grant scope matches workspaces by them.
 
 `remote_status` answers `schemas/superbench/remote-status-response.v1.json`. Its result requires
-`features`, the list of what the host supports (today `labels`, and `watchers` while remote watchers
-are on). The list is open: each entry matches `^[a-z][a-z0-9_]{0,31}$`, a client ignores an entry it
+`features`, the list of what the host supports, sorted: `labels`, `keys` while the operator key list
+is on, and `watchers` while remote watchers are on. The list is open: each entry matches `^[a-z][a-z0-9_]{0,31}$`, a client ignores an entry it
 does not know, and a later milestone adds one without a new version. When the request names a
 `key`, the result also carries `workspace`: its `key`, `bench_id`, `labels` (`{}` for none) and
 `labels_by`, the uid that set them. The result allows other properties.
+
+## Key list: the credential door and policy reload (proposed)
+
+An operator can list people's SSH keys in benchd's remote policy file. Each listed key names a
+principal and its grants (`read` or `write`, each on a `bench:` or `label:` scope). A listed key gets
+its own certificates over SSH, with no socket access and no lease token. Both surfaces are
+proposed: SuperBench produces them on its remote-access branch, and no consumer is pinned to them.
+
+**The door.** A listed key connects to the fleet listener as user `credential` and sends one exec
+command, `schemas/superbench/remote-door-command.v1.json`: exactly `read <workspace key>` or
+`write <workspace key>`, one ASCII space, nothing before or after and no newline. SuperBench
+certifies only the key the connection authenticated with, so the command carries no public key.
+Stdout is one envelope, `schemas/superbench/remote-door-response.v1.json`, with operation
+`key_credential`; the exit status is 0 with a certificate and 1 with a refusal, and says nothing the
+envelope does not. Its eleven result fields are all required: `certificate`, `user`, `address`,
+`host_key`, `host_key_fingerprint`, `mode`, `principal`, `grant_id`, `valid_before`,
+`working_directory` and `grant_expires_at`. A `read` certificate is a 15-minute watcher certificate;
+a `write` certificate lasts 30 minutes and needs the workspace's lease held for the key's principal.
+The reply names the grant and principal, never a lease, its token or a public key. Times are RFC
+3339 UTC to whole seconds. A `read` credential issued under an operator socket grant carries that
+grant's expiry in `grant_expires_at`; a credential under a key-list grant, which never expires, and
+every `write` credential carry `""`.
+
+| Code                  | Meaning                                                                    |
+| --------------------- | -------------------------------------------------------------------------- |
+| `invalid_request`     | the command is not `read KEY` or `write KEY`                               |
+| `forbidden`           | the key is not listed, or no grant covers the workspace for it             |
+| `workspace_not_found` | no such workspace                                                          |
+| `conflict`            | the workspace is not watchable (read) or not grantable (write)             |
+| `not_holder`          | write: the workspace's lease is not held for the key's principal           |
+| `watchers_off`        | read while remote watchers are off                                         |
+| `unavailable`         | the state, or the certificate record, is unavailable; no certificate given |
+
+**The policy route.** `POST /v2/remote/policy` on the socket is for operators only: a uid the policy
+names as a coordinator is refused. The request, `schemas/superbench/remote-policy-request.v1.json`,
+is exactly `version` and `operation`, `policy_show` or `policy_reload`. A reload re-reads the whole
+file; if the file is refused, the running policy is kept. The reply,
+`schemas/superbench/remote-policy-response.v1.json`, is the policy in force: `keys_enabled`,
+`watchers_enabled`, the `coordinators` (`name`, `uid`, `ceiling`, `max_grant_hours`) and the `keys`.
+A key is shown by `name`, `principal` and its SHA256 `fingerprint`, never its public key line. Each
+of its `grants` carries the `grant_id` its certificates name. A key-list grant keeps its ID while
+its entry is unchanged and gets a new one when the entry's name, key, principal, mode or scope
+changes.
+
+| Status | Code              | Meaning                                                          |
+| ------ | ----------------- | ---------------------------------------------------------------- |
+| 400    | `invalid_request` | a malformed request; also 405, 413 and 415, with operation `""`  |
+| 400    | `invalid_policy`  | the reloaded file was refused: `remote policy refused: <reason>` |
+| 403    | `forbidden`       | the peer is not an operator, or is a coordinator                 |
+| 404    | `policy_off`      | remote watchers and remote keys are both off                     |
+| 503    | `unavailable`     | the state is unavailable, or the reload could not be applied     |
+
+`fixtures/superbench-api/remote-keys.json` holds the valid and invalid cases for these four schemas.
