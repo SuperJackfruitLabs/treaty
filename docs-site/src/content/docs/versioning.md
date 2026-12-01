@@ -25,7 +25,10 @@ old one:
   catalogue, each with its own `dataschema`. The subject does not change, so a subscriber's filter
   keeps catching both.
 - **Matrix events:** a type string never changes. A breaking change is a new type beside the old
-  one (`.v1` to `.v2`). An additive change bumps `schema_version` inside the content instead.
+  one (`.v1` to `.v2`). An additive change bumps `schema_version` inside the content instead,
+  when a reader that ignores it would draw something wrong. An optional field a reader can ignore
+  without drawing anything wrong, present only when it applies (gate.v2's `checks` or `references`,
+  a card's `deep_link`), is added without a bump, so a card that does not use it is unchanged.
 
 The gate is the worked example. `dev.superpipeline.gate.v2`, the decision envelope, was added
 beside the v1 card rather than in place of it, and both are in the [Matrix catalogue](/matrix/)

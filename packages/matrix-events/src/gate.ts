@@ -14,6 +14,12 @@ import { releaseField, releaseSentence, releaseV2 } from "./release.ts";
 import { checksField, checksSentence, checksV2 } from "./checks.ts";
 import { isHttpsUrl } from "./safe-url.ts";
 import { isSubjectExpiry } from "./expiry.ts";
+import {
+  gateReferencesV2,
+  referenceLine,
+  referencesField,
+  referencesParagraph,
+} from "./references.ts";
 import type { GatePendingDelivery } from "./deliveries.ts";
 
 export const GATE_EVENT_TYPE = "dev.superpipeline.gate.v1";
@@ -113,30 +119,6 @@ export function gateProseBody(d: GatePendingDelivery, link?: string): string {
     return line ? [line] : [];
   });
   return lines.length ? `${body}\n${lines.join("\n")}` : body;
-}
-
-/**
- * One reference as a markdown list item, or null when it has no http(s) link.
- *
- * Titles and URLs come from agents and people, so neither may steer the markdown: the title is
- * one line with `\`, `[` and `]` escaped, and the URL is percent-encoded wherever markdown would
- * read it (`(`, `)`, `[`, `]`, `<`, `>`, whitespace). Only http(s) is linked: a `javascript:` link
- * in a gate message would be one tap away for the person deciding.
- */
-function referenceLine(r: unknown): string | null {
-  if (typeof r !== "object" || r === null) return null;
-  const { title, url } = r as { title?: unknown; url?: unknown };
-  if (typeof url !== "string" || !/^https?:\/\//i.test(url)) return null;
-  const href = url.replace(
-    /[()[\]<>\s]/g,
-    (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase().padStart(2, "0"),
-  );
-  const raw = typeof title === "string" && title.trim() ? title : url;
-  const text = raw
-    .replace(/\s+/g, " ")
-    .trim()
-    .replace(/[\\[\]]/g, (c) => `\\${c}`);
-  return `- [${text}](${href})`;
 }
 
 /**
@@ -556,8 +538,11 @@ function gateV2ProseBodyWithoutRelease(
   if (!subject) return gateProseBody(d, link);
   const head = `Approval needed — "${d.cardTitle}" at stage \`${d.stageKey}\`.`;
   const preview = previewMarkdown(subject.preview);
+  // What the run linked, after the preview and said to be outside it (charter 2026-12-01 §2): the
+  // preview is what is approved, and nothing a link points at is.
+  const refs = referencesParagraph(gateReferencesV2(d.references));
   const tail = link ? `[Open the card](${link})` : "";
-  return [head, preview, tail].filter((part) => part !== "").join("\n\n");
+  return [head, preview, refs, tail].filter((part) => part !== "").join("\n\n");
 }
 
 /**
@@ -600,8 +585,26 @@ export function gateV2Content(
     // checks §7); nothing on a gate whose stage has none, so its gate.v2 is unchanged.
     ...checksField(d.checks),
     ...deadlineField(d.deadline),
+    // The run whose work this gate judges, and what it linked, for reference only (charter
+    // 2026-12-01, a gate carries its run and what it linked). Nothing from a board that sends
+    // neither, so its gate.v2 is unchanged.
+    ...runIdField(d.runId),
+    ...referencesField(d.references),
     ...(deepLink ? { deep_link: deepLink } : {}),
   };
+}
+
+/** The longest run id carried; the board's are `run_` and a short id. */
+const RUN_ID_MAX = 200;
+
+/** `run_id` when the board said which run opened the gate; nothing for a gate no run opened. */
+function runIdField(raw: unknown): { run_id?: string } {
+  return typeof raw === "string" &&
+    raw.length > 0 &&
+    raw.length <= RUN_ID_MAX &&
+    !/\s/.test(raw)
+    ? { run_id: raw }
+    : {};
 }
 
 // ── A choice of variants ─────────────────────────────────────────────────────
@@ -697,8 +700,9 @@ function variantsProseBody(
       .filter((p) => p !== "")
       .join("\n\n");
   });
+  const refs = referencesParagraph(gateReferencesV2(d.references));
   const tail = `To choose, use an updated app or the board.${link ? ` [Open the card](${link})` : ""}`;
-  return [head, ...parts, tail].join("\n\n");
+  return [head, ...parts, refs, tail].filter((p) => p !== "").join("\n\n");
 }
 
 // ── An option that asks for input ────────────────────────────────────────────

@@ -27,9 +27,24 @@ export interface GatePendingDelivery {
   handoffSummary?: string | null;
   /**
    * References linked by the run that opened the gate. Absent on older deliveries; an empty
-   * list means that run linked no artifact.
+   * list means that run linked no artifact. The board sends each as its `ReferenceView`; the fields
+   * past `title` and `url` are read for gate.v2 (`gateReferencesV2`), which checks each before it is
+   * carried, so they are typed `unknown`. `version` is the fixed version the URL names, when it names
+   * one (charter 2026-12-01, a gate carries its run and what it linked).
    */
-  references?: Array<{ title: string | null; url: string }>;
+  references?: Array<{
+    title: string | null;
+    url: string;
+    provider?: unknown;
+    sourceType?: unknown;
+    externalId?: unknown;
+    version?: unknown;
+  }>;
+  /**
+   * The run whose work the gate judges (the gate's `run_id`); null for a gate no run opened, and
+   * absent from a board that predates it. `unknown`: checked before it is carried as `run_id`.
+   */
+  runId?: unknown;
   /**
    * What the board is CALLED, which this hub has no other way to learn — the board's
    * metadata route resolves a user session, the same wall that makes `humansFor` an

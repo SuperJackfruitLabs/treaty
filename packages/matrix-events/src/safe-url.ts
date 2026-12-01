@@ -14,3 +14,17 @@ export function isHttpsUrl(v: string): boolean {
     return false;
   }
 }
+
+/** The longest link carried as a `deep_link`. Longer is left out, never cut. */
+export const DEEP_LINK_MAX = 2_048;
+
+/**
+ * `{ deep_link }` when `v` is an `https://` address with a host, no longer than `DEEP_LINK_MAX`;
+ * nothing otherwise. A link that fails is left out rather than cut or rewritten: a shortened URL is
+ * a different address, and an `http:` or script link must never reach a button.
+ */
+export function deepLinkField(v: unknown): { deep_link?: string } {
+  return typeof v === "string" && v.length <= DEEP_LINK_MAX && isHttpsUrl(v)
+    ? { deep_link: v }
+    : {};
+}

@@ -86,6 +86,12 @@
           }
         }
       ]
+    },
+    "deep_link": {
+      "type": "string",
+      "maxLength": 2048,
+      "pattern": "^https://[^\\s<>]+$",
+      "description": "The session in the AgentPod console, where the person can see what the agent is doing and answer the request there: the place a client sends someone it withholds an approving option from. An absolute https address with a host, never cut; absent when the hub has no console address. A client opens it in a browser and never sends an answer through it."
     }
   },
   "x-uniqueBy": ["options[].id"],

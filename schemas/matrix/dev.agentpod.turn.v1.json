@@ -12,7 +12,7 @@
     "schema_version": {
       "type": "integer",
       "minimum": 1,
-      "description": "The content's minor version. AgentPod sends 1. Additive changes raise it; a reader draws a higher version best-effort, never drops it."
+      "description": "The content's minor version. AgentPod sends 1. An addition a reader would misdraw by ignoring it raises it; an optional field a reader may ignore without drawing anything wrong (deep_link) does not. A reader draws a higher version best-effort, never drops it."
     },
     "session_id": {
       "type": "string",
@@ -92,6 +92,12 @@
           "description": "How many are not in `tools` because of the cap."
         }
       }
+    },
+    "deep_link": {
+      "type": "string",
+      "maxLength": 2048,
+      "pattern": "^https://[^\\s<>]+$",
+      "description": "The session's transcript in the AgentPod console, where this turn's tool calls can be read in full. An absolute https address with a host, never cut; absent when the producer has no console address, or the console has no page for the session yet. Adding it does not raise schema_version: a reader that ignores it draws the turn exactly as before."
     }
   }
 }

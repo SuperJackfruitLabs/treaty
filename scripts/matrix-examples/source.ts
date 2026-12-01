@@ -13,6 +13,7 @@ const UNIQUE: ReadonlySet<string> = new Set([
   "two variants sharing an id. A choice is made by variant; two with one id are an ambiguous answer.",
   "the same person counted twice",
   "two checks of one name",
+  "the same reference twice",
 ]);
 const RECORDED: ReadonlySet<string> = new Set([
   "an answer to a subject-bound gate with no subject binding",

@@ -31,6 +31,7 @@ import {
   delivery,
   attention,
   permissionSubject,
+  references,
 } from "./inputs.ts";
 import type { Examples } from "./types.ts";
 
@@ -117,6 +118,28 @@ export function built(out: Examples): void {
           remindAt: "2030-01-01T12:00:00Z",
           escalateAt: "2030-01-02T09:00:00Z",
         },
+      }),
+      LINK,
+    ),
+  );
+
+  add(
+    "dev.superpipeline.gate.v2",
+    "a gate carrying its run and what the run linked",
+    gateV2Content(gate({ runId: "run_12", references }), LINK),
+  );
+  add(
+    "dev.superpipeline.gate.v2",
+    "a publishing gate whose run linked a page: for reference, not approved",
+    gateV2Content(
+      gate({
+        options: publishing,
+        approvalSubject: post,
+        runId: "run_12",
+        references: [
+          ...references.slice(1),
+          { title: "Draft notes", url: "http://intranet.example/notes" },
+        ],
       }),
       LINK,
     ),
@@ -386,6 +409,33 @@ export function built(out: Examples): void {
       expiresAt: new Date("2030-01-01T09:30:00.000Z"),
     }),
   });
+  add(
+    "dev.agentpod.permission.v2",
+    "a request linking its session in the console",
+    {
+      msgtype: "m.text",
+      body: "The agent wants to run a command.",
+      ...permissionV2Content({
+        requestId: "acps_1:4",
+        sessionId: "acps_1",
+        requestSeq: 4,
+        title: "Run bun test",
+        toolKind: "execute",
+        options: [
+          {
+            id: "allow",
+            label: "Allow once",
+            meaning: "approve",
+            scope: "once",
+          },
+          { id: "reject", label: "Reject", meaning: "reject", scope: "once" },
+        ],
+        subject: permissionSubject,
+        expiresAt: new Date("2030-01-01T09:30:00.000Z"),
+        deepLink: "https://console.agentpod.dev/sessions/ses_7c1f",
+      }),
+    },
+  );
   add(
     "dev.agentpod.permission.outcome.v1",
     "an option selected",

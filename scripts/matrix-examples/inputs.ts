@@ -34,6 +34,25 @@ export const gate = (
   ...over,
 });
 
+/** What a run linked: a pull request and a SuperLibrary item at a fixed version. */
+export const references = [
+  {
+    title: "Release notes for 0.4",
+    url: "https://forge.superjackfruit.com/acme/app/pulls/42",
+    provider: "forge",
+    sourceType: "pull_request",
+    externalId: "acme/app#42",
+  },
+  {
+    title: "Release evidence",
+    url: "https://app.superlibrary.dev/a/itm_0123456789abcdef/v/3",
+    provider: "superlibrary",
+    sourceType: "artifact",
+    externalId: "itm_0123456789abcdef",
+    version: "3",
+  },
+];
+
 export const post = {
   id: "sub_post_1",
   digest: "sha256:9a1e",

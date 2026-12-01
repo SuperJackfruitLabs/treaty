@@ -3,7 +3,7 @@
   "version": 1,
   "generatedBy": "scripts/matrix-examples.ts; do not edit by hand",
   "sources": [
-    "fixtures/ecosystem-identity/matrix_gate_events.json (version 11): every accept and reject case",
+    "fixtures/ecosystem-identity/matrix_gate_events.json (version 12): every accept and reject case",
     "content built by @superjackfruitlabs/treaty-matrix-events from bodies SuperPipeline sends (labels starting `built:`)",
     "AgentPod's chat activity, written from its producers' code: the hub's builders (labels starting `hub:`), the Hermes plugin (`hermes:`), and what a reader must still draw (`reader:`)"
   ],
@@ -1094,6 +1094,47 @@
             ]
           }
         },
+        "console-link: a request linking its session in the console": {
+          "msgtype": "m.text",
+          "body": "The agent wants to run a command.",
+          "suite_event_type": "dev.agentpod.permission.v2",
+          "schema_version": 1,
+          "request_id": "acps_1:4",
+          "session_id": "acps_1",
+          "request_seq": 4,
+          "title": "Run bun test",
+          "tool_kind": "execute",
+          "options": [
+            {
+              "id": "allow",
+              "label": "Allow once",
+              "meaning": "approve",
+              "scope": "once"
+            },
+            {
+              "id": "reject",
+              "label": "Reject",
+              "meaning": "reject",
+              "scope": "once"
+            }
+          ],
+          "subject": {
+            "id": "acps_1:4",
+            "digest": "c0ffee",
+            "schema": "harness-permission/v1",
+            "revision": 1,
+            "expires_at": "2030-01-01T09:30:00.000Z",
+            "preview": [
+              {
+                "type": "text",
+                "label": "Command",
+                "text": "bun test"
+              }
+            ],
+            "preview_complete": true
+          },
+          "deep_link": "https://console.agentpod.dev/sessions/ses_7c1f"
+        },
         "built: a harness asks to run a command": {
           "msgtype": "m.text",
           "body": "The agent wants to run a command.",
@@ -1133,6 +1174,47 @@
             ],
             "preview_complete": true
           }
+        },
+        "built: a request linking its session in the console": {
+          "msgtype": "m.text",
+          "body": "The agent wants to run a command.",
+          "suite_event_type": "dev.agentpod.permission.v2",
+          "schema_version": 1,
+          "request_id": "acps_1:4",
+          "session_id": "acps_1",
+          "request_seq": 4,
+          "title": "Run bun test",
+          "tool_kind": "execute",
+          "options": [
+            {
+              "id": "allow",
+              "label": "Allow once",
+              "meaning": "approve",
+              "scope": "once"
+            },
+            {
+              "id": "reject",
+              "label": "Reject",
+              "meaning": "reject",
+              "scope": "once"
+            }
+          ],
+          "subject": {
+            "id": "acps_1:4",
+            "digest": "c0ffee",
+            "schema": "harness-permission/v1",
+            "revision": 1,
+            "expires_at": "2030-01-01T09:30:00.000Z",
+            "preview": [
+              {
+                "type": "text",
+                "label": "Command",
+                "text": "bun test"
+              }
+            ],
+            "preview_complete": true
+          },
+          "deep_link": "https://console.agentpod.dev/sessions/ses_7c1f"
         }
       },
       "invalid": [
@@ -1417,6 +1499,96 @@
                 }
               ]
             }
+          }
+        },
+        {
+          "why": "console-link: a console link that is not https",
+          "refusedBy": "schema",
+          "body": {
+            "msgtype": "m.text",
+            "body": "The agent wants to run a command.",
+            "suite_event_type": "dev.agentpod.permission.v2",
+            "schema_version": 1,
+            "request_id": "acps_1:4",
+            "session_id": "acps_1",
+            "request_seq": 4,
+            "title": "Run bun test",
+            "tool_kind": "execute",
+            "options": [
+              {
+                "id": "allow",
+                "label": "Allow once",
+                "meaning": "approve",
+                "scope": "once"
+              },
+              {
+                "id": "reject",
+                "label": "Reject",
+                "meaning": "reject",
+                "scope": "once"
+              }
+            ],
+            "subject": {
+              "id": "acps_1:4",
+              "digest": "c0ffee",
+              "schema": "harness-permission/v1",
+              "revision": 1,
+              "expires_at": "2030-01-01T09:30:00.000Z",
+              "preview": [
+                {
+                  "type": "text",
+                  "label": "Command",
+                  "text": "bun test"
+                }
+              ],
+              "preview_complete": true
+            },
+            "deep_link": "http://console.agentpod.dev/sessions/ses_7c1f"
+          }
+        },
+        {
+          "why": "console-link: a console link that is a script",
+          "refusedBy": "schema",
+          "body": {
+            "msgtype": "m.text",
+            "body": "The agent wants to run a command.",
+            "suite_event_type": "dev.agentpod.permission.v2",
+            "schema_version": 1,
+            "request_id": "acps_1:4",
+            "session_id": "acps_1",
+            "request_seq": 4,
+            "title": "Run bun test",
+            "tool_kind": "execute",
+            "options": [
+              {
+                "id": "allow",
+                "label": "Allow once",
+                "meaning": "approve",
+                "scope": "once"
+              },
+              {
+                "id": "reject",
+                "label": "Reject",
+                "meaning": "reject",
+                "scope": "once"
+              }
+            ],
+            "subject": {
+              "id": "acps_1:4",
+              "digest": "c0ffee",
+              "schema": "harness-permission/v1",
+              "revision": 1,
+              "expires_at": "2030-01-01T09:30:00.000Z",
+              "preview": [
+                {
+                  "type": "text",
+                  "label": "Command",
+                  "text": "bun test"
+                }
+              ],
+              "preview_complete": true
+            },
+            "deep_link": "javascript:alert(1)"
           }
         },
         {
@@ -2342,6 +2514,96 @@
                 }
               ]
             }
+          }
+        },
+        {
+          "why": "a console link that is not https",
+          "refusedBy": "schema",
+          "body": {
+            "msgtype": "m.text",
+            "body": "The agent wants to run a command.",
+            "suite_event_type": "dev.agentpod.permission.v2",
+            "schema_version": 1,
+            "request_id": "acps_1:4",
+            "session_id": "acps_1",
+            "request_seq": 4,
+            "title": "Run bun test",
+            "tool_kind": "execute",
+            "options": [
+              {
+                "id": "allow",
+                "label": "Allow once",
+                "meaning": "approve",
+                "scope": "once"
+              },
+              {
+                "id": "reject",
+                "label": "Reject",
+                "meaning": "reject",
+                "scope": "once"
+              }
+            ],
+            "subject": {
+              "id": "acps_1:4",
+              "digest": "c0ffee",
+              "schema": "harness-permission/v1",
+              "revision": 1,
+              "expires_at": "2030-01-01T09:30:00.000Z",
+              "preview": [
+                {
+                  "type": "text",
+                  "label": "Command",
+                  "text": "bun test"
+                }
+              ],
+              "preview_complete": true
+            },
+            "deep_link": "http://console.agentpod.dev/sessions/ses_7c1f"
+          }
+        },
+        {
+          "why": "a console link that is a script",
+          "refusedBy": "schema",
+          "body": {
+            "msgtype": "m.text",
+            "body": "The agent wants to run a command.",
+            "suite_event_type": "dev.agentpod.permission.v2",
+            "schema_version": 1,
+            "request_id": "acps_1:4",
+            "session_id": "acps_1",
+            "request_seq": 4,
+            "title": "Run bun test",
+            "tool_kind": "execute",
+            "options": [
+              {
+                "id": "allow",
+                "label": "Allow once",
+                "meaning": "approve",
+                "scope": "once"
+              },
+              {
+                "id": "reject",
+                "label": "Reject",
+                "meaning": "reject",
+                "scope": "once"
+              }
+            ],
+            "subject": {
+              "id": "acps_1:4",
+              "digest": "c0ffee",
+              "schema": "harness-permission/v1",
+              "revision": 1,
+              "expires_at": "2030-01-01T09:30:00.000Z",
+              "preview": [
+                {
+                  "type": "text",
+                  "label": "Command",
+                  "text": "bun test"
+                }
+              ],
+              "preview_complete": true
+            },
+            "deep_link": "javascript:alert(1)"
           }
         },
         {
@@ -3472,6 +3734,34 @@
             "omitted": 0
           }
         },
+        "hub: a turn linking its transcript in the console": {
+          "schema_version": 1,
+          "session_id": "sess_1",
+          "tools": [
+            {
+              "id": "call_01",
+              "title": "Read src/main.ts",
+              "kind": "read",
+              "status": "completed",
+              "locations": [
+                "src/main.ts"
+              ]
+            },
+            {
+              "id": "call_02",
+              "title": "bash -lc 'cargo test'",
+              "kind": "execute",
+              "status": "failed",
+              "locations": []
+            }
+          ],
+          "counts": {
+            "total": 2,
+            "failed": 1,
+            "omitted": 0
+          },
+          "deep_link": "https://console.agentpod.dev/sessions/ses_7c1f/transcript"
+        },
         "the wire allows a turn with no tools": {
           "schema_version": 1,
           "session_id": "sess_4",
@@ -3888,6 +4178,102 @@
               "failed": 1,
               "omitted": 0
             }
+          }
+        },
+        {
+          "why": "a transcript link that is not https",
+          "refusedBy": "schema",
+          "body": {
+            "schema_version": 1,
+            "session_id": "sess_1",
+            "tools": [
+              {
+                "id": "call_01",
+                "title": "Read src/main.ts",
+                "kind": "read",
+                "status": "completed",
+                "locations": [
+                  "src/main.ts"
+                ]
+              },
+              {
+                "id": "call_02",
+                "title": "bash -lc 'cargo test'",
+                "kind": "execute",
+                "status": "failed",
+                "locations": []
+              }
+            ],
+            "counts": {
+              "total": 2,
+              "failed": 1,
+              "omitted": 0
+            },
+            "deep_link": "http://console.agentpod.dev/sessions/ses_7c1f"
+          }
+        },
+        {
+          "why": "a transcript link that is a script",
+          "refusedBy": "schema",
+          "body": {
+            "schema_version": 1,
+            "session_id": "sess_1",
+            "tools": [
+              {
+                "id": "call_01",
+                "title": "Read src/main.ts",
+                "kind": "read",
+                "status": "completed",
+                "locations": [
+                  "src/main.ts"
+                ]
+              },
+              {
+                "id": "call_02",
+                "title": "bash -lc 'cargo test'",
+                "kind": "execute",
+                "status": "failed",
+                "locations": []
+              }
+            ],
+            "counts": {
+              "total": 2,
+              "failed": 1,
+              "omitted": 0
+            },
+            "deep_link": "javascript:alert(1)"
+          }
+        },
+        {
+          "why": "a transcript link longer than 2048 characters",
+          "refusedBy": "schema",
+          "body": {
+            "schema_version": 1,
+            "session_id": "sess_1",
+            "tools": [
+              {
+                "id": "call_01",
+                "title": "Read src/main.ts",
+                "kind": "read",
+                "status": "completed",
+                "locations": [
+                  "src/main.ts"
+                ]
+              },
+              {
+                "id": "call_02",
+                "title": "bash -lc 'cargo test'",
+                "kind": "execute",
+                "status": "failed",
+                "locations": []
+              }
+            ],
+            "counts": {
+              "total": 2,
+              "failed": 1,
+              "omitted": 0
+            },
+            "deep_link": "https://console.agentpod.dev/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
           }
         },
         {
@@ -8640,6 +9026,227 @@
           ],
           "deep_link": "https://superpipeline.dev/b/brd_7c1f/c/crd_8a40"
         },
+        "references: a gate carrying its run and the pull request and SuperLibrary item the run linked": {
+          "msgtype": "m.text",
+          "body": "Approval needed — \"Ship the release notes\" at stage `review`. Approve, request changes, or reject. [Open the card](https://superpipeline.dev/b/brd_7c1f/c/crd_6b40)\n- [Release notes for 0.4](https://forge.superjackfruit.com/acme/app/pulls/42)\n- [Release evidence](https://app.superlibrary.dev/a/itm_0123456789abcdef/v/3)",
+          "suite_event_type": "dev.superpipeline.gate.v2",
+          "schema_version": 1,
+          "board_id": "brd_7c1f",
+          "card_id": "crd_6b40",
+          "gate_id": "gate_8f3a",
+          "stage_key": "review",
+          "return_stage_key": "draft",
+          "card_title": "Ship the release notes",
+          "produced_by": "agt_31d0",
+          "prompt": "Approve \"Ship the release notes\"?",
+          "handoff_summary": "Release notes for 0.4, three sections.",
+          "options": [
+            {
+              "id": "approve",
+              "label": "Approve",
+              "meaning": "approve",
+              "needs_comment": false
+            },
+            {
+              "id": "request_changes",
+              "label": "Request changes",
+              "meaning": "revise",
+              "needs_comment": true
+            },
+            {
+              "id": "reject",
+              "label": "Reject",
+              "meaning": "reject",
+              "needs_comment": false
+            }
+          ],
+          "run_id": "run_12",
+          "references": [
+            {
+              "url": "https://forge.superjackfruit.com/acme/app/pulls/42",
+              "label": "Release notes for 0.4",
+              "provider": "forge",
+              "kind": "pull_request",
+              "external_id": "acme/app#42"
+            },
+            {
+              "url": "https://app.superlibrary.dev/a/itm_0123456789abcdef/v/3",
+              "label": "Release evidence",
+              "provider": "superlibrary",
+              "kind": "artifact",
+              "external_id": "itm_0123456789abcdef",
+              "version": "3"
+            }
+          ],
+          "deep_link": "https://superpipeline.dev/b/brd_7c1f/c/crd_6b40"
+        },
+        "references: a subject-bound gate whose run linked pages: for reference, outside the approved preview": {
+          "msgtype": "m.text",
+          "body": "Approval needed — \"Ship the release notes\" at stage `review`.\n\nPost:\n```\nOur next release ships today.\n```\n\nAccount: @fixture_account on X\n\nFor reference — not part of what is approved:\n- [Release notes for 0.4](https://forge.superjackfruit.com/acme/app/pulls/42)\n- [Release evidence](https://app.superlibrary.dev/a/itm_0123456789abcdef/v/3)\n\n[Open the card](https://superpipeline.dev/b/brd_7c1f/c/crd_6b40)",
+          "suite_event_type": "dev.superpipeline.gate.v2",
+          "schema_version": 1,
+          "board_id": "brd_7c1f",
+          "card_id": "crd_6b40",
+          "gate_id": "gate_8f3a",
+          "stage_key": "review",
+          "return_stage_key": "draft",
+          "card_title": "Ship the release notes",
+          "produced_by": "agt_31d0",
+          "prompt": "Approve \"Ship the release notes\"?",
+          "handoff_summary": "Release notes for 0.4, three sections.",
+          "options": [
+            {
+              "id": "approve_manual",
+              "label": "Approve — I'll post it myself",
+              "meaning": "approve",
+              "needs_comment": false,
+              "delivery": "manual"
+            },
+            {
+              "id": "approve_automatic",
+              "label": "Approve — post automatically",
+              "meaning": "approve",
+              "needs_comment": false,
+              "delivery": "automatic"
+            },
+            {
+              "id": "request_changes",
+              "label": "Request changes",
+              "meaning": "revise",
+              "needs_comment": true
+            },
+            {
+              "id": "reject",
+              "label": "Reject",
+              "meaning": "reject",
+              "needs_comment": false
+            }
+          ],
+          "subject": {
+            "id": "sub_post_1",
+            "digest": "sha256:9a1e",
+            "schema": "x-post/v1",
+            "revision": 1,
+            "expires_at": "2030-01-02T03:04:05Z",
+            "preview": [
+              {
+                "type": "text",
+                "label": "Post",
+                "text": "Our next release ships today."
+              },
+              {
+                "type": "field",
+                "label": "Account",
+                "value": "@fixture_account on X"
+              }
+            ],
+            "preview_complete": true
+          },
+          "run_id": "run_12",
+          "references": [
+            {
+              "url": "https://forge.superjackfruit.com/acme/app/pulls/42",
+              "label": "Release notes for 0.4",
+              "provider": "forge",
+              "kind": "pull_request",
+              "external_id": "acme/app#42"
+            },
+            {
+              "url": "https://app.superlibrary.dev/a/itm_0123456789abcdef/v/3",
+              "label": "Release evidence",
+              "provider": "superlibrary",
+              "kind": "artifact",
+              "external_id": "itm_0123456789abcdef",
+              "version": "3"
+            }
+          ],
+          "deep_link": "https://superpipeline.dev/b/brd_7c1f/c/crd_6b40"
+        },
+        "references: a run that linked nothing": {
+          "msgtype": "m.text",
+          "body": "Approval needed — \"Ship the release notes\" at stage `review`. Approve, request changes, or reject. [Open the card](https://superpipeline.dev/b/brd_7c1f/c/crd_6b40)\nThis run linked no artifact",
+          "suite_event_type": "dev.superpipeline.gate.v2",
+          "schema_version": 1,
+          "board_id": "brd_7c1f",
+          "card_id": "crd_6b40",
+          "gate_id": "gate_8f3a",
+          "stage_key": "review",
+          "return_stage_key": "draft",
+          "card_title": "Ship the release notes",
+          "produced_by": "agt_31d0",
+          "prompt": "Approve \"Ship the release notes\"?",
+          "handoff_summary": "Release notes for 0.4, three sections.",
+          "options": [
+            {
+              "id": "approve",
+              "label": "Approve",
+              "meaning": "approve",
+              "needs_comment": false
+            },
+            {
+              "id": "request_changes",
+              "label": "Request changes",
+              "meaning": "revise",
+              "needs_comment": true
+            },
+            {
+              "id": "reject",
+              "label": "Reject",
+              "meaning": "reject",
+              "needs_comment": false
+            }
+          ],
+          "run_id": "run_12",
+          "references": [],
+          "deep_link": "https://superpipeline.dev/b/brd_7c1f/c/crd_6b40"
+        },
+        "references: one reference left out because it was not https": {
+          "msgtype": "m.text",
+          "body": "Approval needed — \"Ship the release notes\" at stage `review`. Approve, request changes, or reject. [Open the card](https://superpipeline.dev/b/brd_7c1f/c/crd_6b40)\n- [Notes](http://intranet.example/notes)\n- [Release notes for 0.4](https://forge.superjackfruit.com/acme/app/pulls/42)",
+          "suite_event_type": "dev.superpipeline.gate.v2",
+          "schema_version": 1,
+          "board_id": "brd_7c1f",
+          "card_id": "crd_6b40",
+          "gate_id": "gate_8f3a",
+          "stage_key": "review",
+          "return_stage_key": "draft",
+          "card_title": "Ship the release notes",
+          "produced_by": "agt_31d0",
+          "prompt": "Approve \"Ship the release notes\"?",
+          "handoff_summary": "Release notes for 0.4, three sections.",
+          "options": [
+            {
+              "id": "approve",
+              "label": "Approve",
+              "meaning": "approve",
+              "needs_comment": false
+            },
+            {
+              "id": "request_changes",
+              "label": "Request changes",
+              "meaning": "revise",
+              "needs_comment": true
+            },
+            {
+              "id": "reject",
+              "label": "Reject",
+              "meaning": "reject",
+              "needs_comment": false
+            }
+          ],
+          "run_id": "run_12",
+          "references": [
+            {
+              "url": "https://forge.superjackfruit.com/acme/app/pulls/42",
+              "label": "Release notes for 0.4",
+              "provider": "forge",
+              "kind": "pull_request",
+              "external_id": "acme/app#42"
+            }
+          ],
+          "references_omitted": 1,
+          "deep_link": "https://superpipeline.dev/b/brd_7c1f/c/crd_6b40"
+        },
         "built: a gate bound to no subject": {
           "msgtype": "m.text",
           "body": "Approval needed — \"Ship the release notes\" at stage `review`. Approve, request changes, or reject. [Open the card](https://superpipeline.dev/b/brd_7c1f/c/crd_6b40)",
@@ -8964,6 +9571,136 @@
             "remind_at": "2030-01-01T12:00:00Z",
             "escalate_at": "2030-01-02T09:00:00Z"
           },
+          "deep_link": "https://superpipeline.dev/b/brd_7c1f/c/crd_6b40"
+        },
+        "built: a gate carrying its run and what the run linked": {
+          "msgtype": "m.text",
+          "body": "Approval needed — \"Ship the release notes\" at stage `review`. Approve, request changes, or reject. [Open the card](https://superpipeline.dev/b/brd_7c1f/c/crd_6b40)\n- [Release notes for 0.4](https://forge.superjackfruit.com/acme/app/pulls/42)\n- [Release evidence](https://app.superlibrary.dev/a/itm_0123456789abcdef/v/3)",
+          "suite_event_type": "dev.superpipeline.gate.v2",
+          "schema_version": 1,
+          "board_id": "brd_7c1f",
+          "card_id": "crd_6b40",
+          "gate_id": "gate_8f3a",
+          "stage_key": "review",
+          "return_stage_key": "draft",
+          "card_title": "Ship the release notes",
+          "produced_by": "agt_31d0",
+          "prompt": "Approve \"Ship the release notes\"?",
+          "handoff_summary": "Release notes for 0.4, three sections.",
+          "options": [
+            {
+              "id": "approve",
+              "label": "Approve",
+              "meaning": "approve",
+              "needs_comment": false
+            },
+            {
+              "id": "request_changes",
+              "label": "Request changes",
+              "meaning": "revise",
+              "needs_comment": true
+            },
+            {
+              "id": "reject",
+              "label": "Reject",
+              "meaning": "reject",
+              "needs_comment": false
+            }
+          ],
+          "run_id": "run_12",
+          "references": [
+            {
+              "url": "https://forge.superjackfruit.com/acme/app/pulls/42",
+              "label": "Release notes for 0.4",
+              "provider": "forge",
+              "kind": "pull_request",
+              "external_id": "acme/app#42"
+            },
+            {
+              "url": "https://app.superlibrary.dev/a/itm_0123456789abcdef/v/3",
+              "label": "Release evidence",
+              "provider": "superlibrary",
+              "kind": "artifact",
+              "external_id": "itm_0123456789abcdef",
+              "version": "3"
+            }
+          ],
+          "deep_link": "https://superpipeline.dev/b/brd_7c1f/c/crd_6b40"
+        },
+        "built: a publishing gate whose run linked a page: for reference, not approved": {
+          "msgtype": "m.text",
+          "body": "Approval needed — \"Ship the release notes\" at stage `review`.\n\nPost:\n```\nOur next release ships today.\n```\n\nAccount: @fixture_account on X\n\nFor reference — not part of what is approved:\n- [Release evidence](https://app.superlibrary.dev/a/itm_0123456789abcdef/v/3)\n- and 1 more on the card\n\n[Open the card](https://superpipeline.dev/b/brd_7c1f/c/crd_6b40)",
+          "suite_event_type": "dev.superpipeline.gate.v2",
+          "schema_version": 1,
+          "board_id": "brd_7c1f",
+          "card_id": "crd_6b40",
+          "gate_id": "gate_8f3a",
+          "stage_key": "review",
+          "return_stage_key": "draft",
+          "card_title": "Ship the release notes",
+          "produced_by": "agt_31d0",
+          "prompt": "Approve \"Ship the release notes\"?",
+          "handoff_summary": "Release notes for 0.4, three sections.",
+          "options": [
+            {
+              "id": "approve_manual",
+              "label": "Approve — I'll post it myself",
+              "meaning": "approve",
+              "needs_comment": false,
+              "delivery": "manual"
+            },
+            {
+              "id": "approve_automatic",
+              "label": "Approve — post automatically",
+              "meaning": "approve",
+              "needs_comment": false,
+              "delivery": "automatic"
+            },
+            {
+              "id": "request_changes",
+              "label": "Request changes",
+              "meaning": "revise",
+              "needs_comment": true
+            },
+            {
+              "id": "reject",
+              "label": "Reject",
+              "meaning": "reject",
+              "needs_comment": false
+            }
+          ],
+          "subject": {
+            "id": "sub_post_1",
+            "digest": "sha256:9a1e",
+            "schema": "x-post/v1",
+            "revision": 1,
+            "expires_at": "2030-01-02T03:04:05Z",
+            "preview": [
+              {
+                "type": "text",
+                "label": "Post",
+                "text": "Our next release ships today."
+              },
+              {
+                "type": "field",
+                "label": "Account",
+                "value": "@fixture_account on X"
+              }
+            ],
+            "preview_complete": true
+          },
+          "run_id": "run_12",
+          "references": [
+            {
+              "url": "https://app.superlibrary.dev/a/itm_0123456789abcdef/v/3",
+              "label": "Release evidence",
+              "provider": "superlibrary",
+              "kind": "artifact",
+              "external_id": "itm_0123456789abcdef",
+              "version": "3"
+            }
+          ],
+          "references_omitted": 1,
           "deep_link": "https://superpipeline.dev/b/brd_7c1f/c/crd_6b40"
         }
       },
@@ -10676,6 +11413,342 @@
           }
         },
         {
+          "why": "references: a reference that is not https",
+          "refusedBy": "schema",
+          "body": {
+            "msgtype": "m.text",
+            "body": "Approval needed — \"Ship the release notes\" at stage `review`. Approve, request changes, or reject. [Open the card](https://superpipeline.dev/b/brd_7c1f/c/crd_6b40)\n- [Release notes for 0.4](https://forge.superjackfruit.com/acme/app/pulls/42)\n- [Release evidence](https://app.superlibrary.dev/a/itm_0123456789abcdef/v/3)",
+            "suite_event_type": "dev.superpipeline.gate.v2",
+            "schema_version": 1,
+            "board_id": "brd_7c1f",
+            "card_id": "crd_6b40",
+            "gate_id": "gate_8f3a",
+            "stage_key": "review",
+            "return_stage_key": "draft",
+            "card_title": "Ship the release notes",
+            "produced_by": "agt_31d0",
+            "prompt": "Approve \"Ship the release notes\"?",
+            "handoff_summary": "Release notes for 0.4, three sections.",
+            "options": [
+              {
+                "id": "approve",
+                "label": "Approve",
+                "meaning": "approve",
+                "needs_comment": false
+              },
+              {
+                "id": "request_changes",
+                "label": "Request changes",
+                "meaning": "revise",
+                "needs_comment": true
+              },
+              {
+                "id": "reject",
+                "label": "Reject",
+                "meaning": "reject",
+                "needs_comment": false
+              }
+            ],
+            "run_id": "run_12",
+            "references": [
+              {
+                "url": "http://forge.example/acme/app/pulls/42",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              }
+            ],
+            "deep_link": "https://superpipeline.dev/b/brd_7c1f/c/crd_6b40"
+          }
+        },
+        {
+          "why": "references: a reference with no label",
+          "refusedBy": "schema",
+          "body": {
+            "msgtype": "m.text",
+            "body": "Approval needed — \"Ship the release notes\" at stage `review`. Approve, request changes, or reject. [Open the card](https://superpipeline.dev/b/brd_7c1f/c/crd_6b40)\n- [Release notes for 0.4](https://forge.superjackfruit.com/acme/app/pulls/42)\n- [Release evidence](https://app.superlibrary.dev/a/itm_0123456789abcdef/v/3)",
+            "suite_event_type": "dev.superpipeline.gate.v2",
+            "schema_version": 1,
+            "board_id": "brd_7c1f",
+            "card_id": "crd_6b40",
+            "gate_id": "gate_8f3a",
+            "stage_key": "review",
+            "return_stage_key": "draft",
+            "card_title": "Ship the release notes",
+            "produced_by": "agt_31d0",
+            "prompt": "Approve \"Ship the release notes\"?",
+            "handoff_summary": "Release notes for 0.4, three sections.",
+            "options": [
+              {
+                "id": "approve",
+                "label": "Approve",
+                "meaning": "approve",
+                "needs_comment": false
+              },
+              {
+                "id": "request_changes",
+                "label": "Request changes",
+                "meaning": "revise",
+                "needs_comment": true
+              },
+              {
+                "id": "reject",
+                "label": "Reject",
+                "meaning": "reject",
+                "needs_comment": false
+              }
+            ],
+            "run_id": "run_12",
+            "references": [
+              {
+                "url": "https://forge.superjackfruit.com/acme/app/pulls/42",
+                "label": "",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              }
+            ],
+            "deep_link": "https://superpipeline.dev/b/brd_7c1f/c/crd_6b40"
+          }
+        },
+        {
+          "why": "references: eleven references, over the cap of ten",
+          "refusedBy": "schema",
+          "body": {
+            "msgtype": "m.text",
+            "body": "Approval needed — \"Ship the release notes\" at stage `review`. Approve, request changes, or reject. [Open the card](https://superpipeline.dev/b/brd_7c1f/c/crd_6b40)\n- [Release notes for 0.4](https://forge.superjackfruit.com/acme/app/pulls/42)\n- [Release evidence](https://app.superlibrary.dev/a/itm_0123456789abcdef/v/3)",
+            "suite_event_type": "dev.superpipeline.gate.v2",
+            "schema_version": 1,
+            "board_id": "brd_7c1f",
+            "card_id": "crd_6b40",
+            "gate_id": "gate_8f3a",
+            "stage_key": "review",
+            "return_stage_key": "draft",
+            "card_title": "Ship the release notes",
+            "produced_by": "agt_31d0",
+            "prompt": "Approve \"Ship the release notes\"?",
+            "handoff_summary": "Release notes for 0.4, three sections.",
+            "options": [
+              {
+                "id": "approve",
+                "label": "Approve",
+                "meaning": "approve",
+                "needs_comment": false
+              },
+              {
+                "id": "request_changes",
+                "label": "Request changes",
+                "meaning": "revise",
+                "needs_comment": true
+              },
+              {
+                "id": "reject",
+                "label": "Reject",
+                "meaning": "reject",
+                "needs_comment": false
+              }
+            ],
+            "run_id": "run_12",
+            "references": [
+              {
+                "url": "https://forge.example/acme/app/pulls/0",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              },
+              {
+                "url": "https://forge.example/acme/app/pulls/1",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              },
+              {
+                "url": "https://forge.example/acme/app/pulls/2",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              },
+              {
+                "url": "https://forge.example/acme/app/pulls/3",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              },
+              {
+                "url": "https://forge.example/acme/app/pulls/4",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              },
+              {
+                "url": "https://forge.example/acme/app/pulls/5",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              },
+              {
+                "url": "https://forge.example/acme/app/pulls/6",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              },
+              {
+                "url": "https://forge.example/acme/app/pulls/7",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              },
+              {
+                "url": "https://forge.example/acme/app/pulls/8",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              },
+              {
+                "url": "https://forge.example/acme/app/pulls/9",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              },
+              {
+                "url": "https://forge.example/acme/app/pulls/10",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              }
+            ],
+            "deep_link": "https://superpipeline.dev/b/brd_7c1f/c/crd_6b40"
+          }
+        },
+        {
+          "why": "references: references_omitted of 0: it is absent when nothing was left out",
+          "refusedBy": "schema",
+          "body": {
+            "msgtype": "m.text",
+            "body": "Approval needed — \"Ship the release notes\" at stage `review`. Approve, request changes, or reject. [Open the card](https://superpipeline.dev/b/brd_7c1f/c/crd_6b40)\n- [Release notes for 0.4](https://forge.superjackfruit.com/acme/app/pulls/42)\n- [Release evidence](https://app.superlibrary.dev/a/itm_0123456789abcdef/v/3)",
+            "suite_event_type": "dev.superpipeline.gate.v2",
+            "schema_version": 1,
+            "board_id": "brd_7c1f",
+            "card_id": "crd_6b40",
+            "gate_id": "gate_8f3a",
+            "stage_key": "review",
+            "return_stage_key": "draft",
+            "card_title": "Ship the release notes",
+            "produced_by": "agt_31d0",
+            "prompt": "Approve \"Ship the release notes\"?",
+            "handoff_summary": "Release notes for 0.4, three sections.",
+            "options": [
+              {
+                "id": "approve",
+                "label": "Approve",
+                "meaning": "approve",
+                "needs_comment": false
+              },
+              {
+                "id": "request_changes",
+                "label": "Request changes",
+                "meaning": "revise",
+                "needs_comment": true
+              },
+              {
+                "id": "reject",
+                "label": "Reject",
+                "meaning": "reject",
+                "needs_comment": false
+              }
+            ],
+            "run_id": "run_12",
+            "references": [
+              {
+                "url": "https://forge.superjackfruit.com/acme/app/pulls/42",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              },
+              {
+                "url": "https://app.superlibrary.dev/a/itm_0123456789abcdef/v/3",
+                "label": "Release evidence",
+                "provider": "superlibrary",
+                "kind": "artifact",
+                "external_id": "itm_0123456789abcdef",
+                "version": "3"
+              }
+            ],
+            "deep_link": "https://superpipeline.dev/b/brd_7c1f/c/crd_6b40",
+            "references_omitted": 0
+          }
+        },
+        {
+          "why": "references: the same reference twice",
+          "refusedBy": "unique",
+          "body": {
+            "msgtype": "m.text",
+            "body": "Approval needed — \"Ship the release notes\" at stage `review`. Approve, request changes, or reject. [Open the card](https://superpipeline.dev/b/brd_7c1f/c/crd_6b40)\n- [Release notes for 0.4](https://forge.superjackfruit.com/acme/app/pulls/42)\n- [Release evidence](https://app.superlibrary.dev/a/itm_0123456789abcdef/v/3)",
+            "suite_event_type": "dev.superpipeline.gate.v2",
+            "schema_version": 1,
+            "board_id": "brd_7c1f",
+            "card_id": "crd_6b40",
+            "gate_id": "gate_8f3a",
+            "stage_key": "review",
+            "return_stage_key": "draft",
+            "card_title": "Ship the release notes",
+            "produced_by": "agt_31d0",
+            "prompt": "Approve \"Ship the release notes\"?",
+            "handoff_summary": "Release notes for 0.4, three sections.",
+            "options": [
+              {
+                "id": "approve",
+                "label": "Approve",
+                "meaning": "approve",
+                "needs_comment": false
+              },
+              {
+                "id": "request_changes",
+                "label": "Request changes",
+                "meaning": "revise",
+                "needs_comment": true
+              },
+              {
+                "id": "reject",
+                "label": "Reject",
+                "meaning": "reject",
+                "needs_comment": false
+              }
+            ],
+            "run_id": "run_12",
+            "references": [
+              {
+                "url": "https://forge.superjackfruit.com/acme/app/pulls/42",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              },
+              {
+                "url": "https://forge.superjackfruit.com/acme/app/pulls/42",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              }
+            ],
+            "deep_link": "https://superpipeline.dev/b/brd_7c1f/c/crd_6b40"
+          }
+        },
+        {
           "why": "a subject revision that is not a whole number",
           "refusedBy": "schema",
           "body": {
@@ -11375,6 +12448,698 @@
               ],
               "preview_complete": true
             },
+            "deep_link": "https://superpipeline.dev/b/brd_7c1f/c/crd_6b40"
+          }
+        },
+        {
+          "why": "a reference that is not https",
+          "refusedBy": "schema",
+          "body": {
+            "msgtype": "m.text",
+            "body": "Approval needed — \"Ship the release notes\" at stage `review`. Approve, request changes, or reject. [Open the card](https://superpipeline.dev/b/brd_7c1f/c/crd_6b40)\n- [Release notes for 0.4](https://forge.superjackfruit.com/acme/app/pulls/42)\n- [Release evidence](https://app.superlibrary.dev/a/itm_0123456789abcdef/v/3)",
+            "suite_event_type": "dev.superpipeline.gate.v2",
+            "schema_version": 1,
+            "board_id": "brd_7c1f",
+            "card_id": "crd_6b40",
+            "gate_id": "gate_8f3a",
+            "stage_key": "review",
+            "return_stage_key": "draft",
+            "card_title": "Ship the release notes",
+            "produced_by": "agt_31d0",
+            "prompt": "Approve \"Ship the release notes\"?",
+            "handoff_summary": "Release notes for 0.4, three sections.",
+            "options": [
+              {
+                "id": "approve",
+                "label": "Approve",
+                "meaning": "approve",
+                "needs_comment": false
+              },
+              {
+                "id": "request_changes",
+                "label": "Request changes",
+                "meaning": "revise",
+                "needs_comment": true
+              },
+              {
+                "id": "reject",
+                "label": "Reject",
+                "meaning": "reject",
+                "needs_comment": false
+              }
+            ],
+            "run_id": "run_12",
+            "references": [
+              {
+                "url": "http://a.example/x",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              }
+            ],
+            "deep_link": "https://superpipeline.dev/b/brd_7c1f/c/crd_6b40"
+          }
+        },
+        {
+          "why": "a reference that is a script",
+          "refusedBy": "schema",
+          "body": {
+            "msgtype": "m.text",
+            "body": "Approval needed — \"Ship the release notes\" at stage `review`. Approve, request changes, or reject. [Open the card](https://superpipeline.dev/b/brd_7c1f/c/crd_6b40)\n- [Release notes for 0.4](https://forge.superjackfruit.com/acme/app/pulls/42)\n- [Release evidence](https://app.superlibrary.dev/a/itm_0123456789abcdef/v/3)",
+            "suite_event_type": "dev.superpipeline.gate.v2",
+            "schema_version": 1,
+            "board_id": "brd_7c1f",
+            "card_id": "crd_6b40",
+            "gate_id": "gate_8f3a",
+            "stage_key": "review",
+            "return_stage_key": "draft",
+            "card_title": "Ship the release notes",
+            "produced_by": "agt_31d0",
+            "prompt": "Approve \"Ship the release notes\"?",
+            "handoff_summary": "Release notes for 0.4, three sections.",
+            "options": [
+              {
+                "id": "approve",
+                "label": "Approve",
+                "meaning": "approve",
+                "needs_comment": false
+              },
+              {
+                "id": "request_changes",
+                "label": "Request changes",
+                "meaning": "revise",
+                "needs_comment": true
+              },
+              {
+                "id": "reject",
+                "label": "Reject",
+                "meaning": "reject",
+                "needs_comment": false
+              }
+            ],
+            "run_id": "run_12",
+            "references": [
+              {
+                "url": "javascript:alert(1)",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              }
+            ],
+            "deep_link": "https://superpipeline.dev/b/brd_7c1f/c/crd_6b40"
+          }
+        },
+        {
+          "why": "a reference longer than 2048 characters",
+          "refusedBy": "schema",
+          "body": {
+            "msgtype": "m.text",
+            "body": "Approval needed — \"Ship the release notes\" at stage `review`. Approve, request changes, or reject. [Open the card](https://superpipeline.dev/b/brd_7c1f/c/crd_6b40)\n- [Release notes for 0.4](https://forge.superjackfruit.com/acme/app/pulls/42)\n- [Release evidence](https://app.superlibrary.dev/a/itm_0123456789abcdef/v/3)",
+            "suite_event_type": "dev.superpipeline.gate.v2",
+            "schema_version": 1,
+            "board_id": "brd_7c1f",
+            "card_id": "crd_6b40",
+            "gate_id": "gate_8f3a",
+            "stage_key": "review",
+            "return_stage_key": "draft",
+            "card_title": "Ship the release notes",
+            "produced_by": "agt_31d0",
+            "prompt": "Approve \"Ship the release notes\"?",
+            "handoff_summary": "Release notes for 0.4, three sections.",
+            "options": [
+              {
+                "id": "approve",
+                "label": "Approve",
+                "meaning": "approve",
+                "needs_comment": false
+              },
+              {
+                "id": "request_changes",
+                "label": "Request changes",
+                "meaning": "revise",
+                "needs_comment": true
+              },
+              {
+                "id": "reject",
+                "label": "Reject",
+                "meaning": "reject",
+                "needs_comment": false
+              }
+            ],
+            "run_id": "run_12",
+            "references": [
+              {
+                "url": "https://a.example/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              }
+            ],
+            "deep_link": "https://superpipeline.dev/b/brd_7c1f/c/crd_6b40"
+          }
+        },
+        {
+          "why": "a reference with no label",
+          "refusedBy": "schema",
+          "body": {
+            "msgtype": "m.text",
+            "body": "Approval needed — \"Ship the release notes\" at stage `review`. Approve, request changes, or reject. [Open the card](https://superpipeline.dev/b/brd_7c1f/c/crd_6b40)\n- [Release notes for 0.4](https://forge.superjackfruit.com/acme/app/pulls/42)\n- [Release evidence](https://app.superlibrary.dev/a/itm_0123456789abcdef/v/3)",
+            "suite_event_type": "dev.superpipeline.gate.v2",
+            "schema_version": 1,
+            "board_id": "brd_7c1f",
+            "card_id": "crd_6b40",
+            "gate_id": "gate_8f3a",
+            "stage_key": "review",
+            "return_stage_key": "draft",
+            "card_title": "Ship the release notes",
+            "produced_by": "agt_31d0",
+            "prompt": "Approve \"Ship the release notes\"?",
+            "handoff_summary": "Release notes for 0.4, three sections.",
+            "options": [
+              {
+                "id": "approve",
+                "label": "Approve",
+                "meaning": "approve",
+                "needs_comment": false
+              },
+              {
+                "id": "request_changes",
+                "label": "Request changes",
+                "meaning": "revise",
+                "needs_comment": true
+              },
+              {
+                "id": "reject",
+                "label": "Reject",
+                "meaning": "reject",
+                "needs_comment": false
+              }
+            ],
+            "run_id": "run_12",
+            "references": [
+              {
+                "url": "https://forge.superjackfruit.com/acme/app/pulls/42",
+                "label": "",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              }
+            ],
+            "deep_link": "https://superpipeline.dev/b/brd_7c1f/c/crd_6b40"
+          }
+        },
+        {
+          "why": "a reference whose provider is not a key",
+          "refusedBy": "schema",
+          "body": {
+            "msgtype": "m.text",
+            "body": "Approval needed — \"Ship the release notes\" at stage `review`. Approve, request changes, or reject. [Open the card](https://superpipeline.dev/b/brd_7c1f/c/crd_6b40)\n- [Release notes for 0.4](https://forge.superjackfruit.com/acme/app/pulls/42)\n- [Release evidence](https://app.superlibrary.dev/a/itm_0123456789abcdef/v/3)",
+            "suite_event_type": "dev.superpipeline.gate.v2",
+            "schema_version": 1,
+            "board_id": "brd_7c1f",
+            "card_id": "crd_6b40",
+            "gate_id": "gate_8f3a",
+            "stage_key": "review",
+            "return_stage_key": "draft",
+            "card_title": "Ship the release notes",
+            "produced_by": "agt_31d0",
+            "prompt": "Approve \"Ship the release notes\"?",
+            "handoff_summary": "Release notes for 0.4, three sections.",
+            "options": [
+              {
+                "id": "approve",
+                "label": "Approve",
+                "meaning": "approve",
+                "needs_comment": false
+              },
+              {
+                "id": "request_changes",
+                "label": "Request changes",
+                "meaning": "revise",
+                "needs_comment": true
+              },
+              {
+                "id": "reject",
+                "label": "Reject",
+                "meaning": "reject",
+                "needs_comment": false
+              }
+            ],
+            "run_id": "run_12",
+            "references": [
+              {
+                "url": "https://forge.superjackfruit.com/acme/app/pulls/42",
+                "label": "Release notes for 0.4",
+                "provider": "Forge Server",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              }
+            ],
+            "deep_link": "https://superpipeline.dev/b/brd_7c1f/c/crd_6b40"
+          }
+        },
+        {
+          "why": "a reference with no kind",
+          "refusedBy": "schema",
+          "body": {
+            "msgtype": "m.text",
+            "body": "Approval needed — \"Ship the release notes\" at stage `review`. Approve, request changes, or reject. [Open the card](https://superpipeline.dev/b/brd_7c1f/c/crd_6b40)\n- [Release notes for 0.4](https://forge.superjackfruit.com/acme/app/pulls/42)\n- [Release evidence](https://app.superlibrary.dev/a/itm_0123456789abcdef/v/3)",
+            "suite_event_type": "dev.superpipeline.gate.v2",
+            "schema_version": 1,
+            "board_id": "brd_7c1f",
+            "card_id": "crd_6b40",
+            "gate_id": "gate_8f3a",
+            "stage_key": "review",
+            "return_stage_key": "draft",
+            "card_title": "Ship the release notes",
+            "produced_by": "agt_31d0",
+            "prompt": "Approve \"Ship the release notes\"?",
+            "handoff_summary": "Release notes for 0.4, three sections.",
+            "options": [
+              {
+                "id": "approve",
+                "label": "Approve",
+                "meaning": "approve",
+                "needs_comment": false
+              },
+              {
+                "id": "request_changes",
+                "label": "Request changes",
+                "meaning": "revise",
+                "needs_comment": true
+              },
+              {
+                "id": "reject",
+                "label": "Reject",
+                "meaning": "reject",
+                "needs_comment": false
+              }
+            ],
+            "run_id": "run_12",
+            "references": [
+              {
+                "url": "https://forge.superjackfruit.com/acme/app/pulls/42",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "external_id": "acme/app#42"
+              }
+            ],
+            "deep_link": "https://superpipeline.dev/b/brd_7c1f/c/crd_6b40"
+          }
+        },
+        {
+          "why": "a version with a space in it",
+          "refusedBy": "schema",
+          "body": {
+            "msgtype": "m.text",
+            "body": "Approval needed — \"Ship the release notes\" at stage `review`. Approve, request changes, or reject. [Open the card](https://superpipeline.dev/b/brd_7c1f/c/crd_6b40)\n- [Release notes for 0.4](https://forge.superjackfruit.com/acme/app/pulls/42)\n- [Release evidence](https://app.superlibrary.dev/a/itm_0123456789abcdef/v/3)",
+            "suite_event_type": "dev.superpipeline.gate.v2",
+            "schema_version": 1,
+            "board_id": "brd_7c1f",
+            "card_id": "crd_6b40",
+            "gate_id": "gate_8f3a",
+            "stage_key": "review",
+            "return_stage_key": "draft",
+            "card_title": "Ship the release notes",
+            "produced_by": "agt_31d0",
+            "prompt": "Approve \"Ship the release notes\"?",
+            "handoff_summary": "Release notes for 0.4, three sections.",
+            "options": [
+              {
+                "id": "approve",
+                "label": "Approve",
+                "meaning": "approve",
+                "needs_comment": false
+              },
+              {
+                "id": "request_changes",
+                "label": "Request changes",
+                "meaning": "revise",
+                "needs_comment": true
+              },
+              {
+                "id": "reject",
+                "label": "Reject",
+                "meaning": "reject",
+                "needs_comment": false
+              }
+            ],
+            "run_id": "run_12",
+            "references": [
+              {
+                "url": "https://forge.superjackfruit.com/acme/app/pulls/42",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42",
+                "version": "v 3"
+              }
+            ],
+            "deep_link": "https://superpipeline.dev/b/brd_7c1f/c/crd_6b40"
+          }
+        },
+        {
+          "why": "eleven references, over the cap of ten",
+          "refusedBy": "schema",
+          "body": {
+            "msgtype": "m.text",
+            "body": "Approval needed — \"Ship the release notes\" at stage `review`. Approve, request changes, or reject. [Open the card](https://superpipeline.dev/b/brd_7c1f/c/crd_6b40)\n- [Release notes for 0.4](https://forge.superjackfruit.com/acme/app/pulls/42)\n- [Release evidence](https://app.superlibrary.dev/a/itm_0123456789abcdef/v/3)",
+            "suite_event_type": "dev.superpipeline.gate.v2",
+            "schema_version": 1,
+            "board_id": "brd_7c1f",
+            "card_id": "crd_6b40",
+            "gate_id": "gate_8f3a",
+            "stage_key": "review",
+            "return_stage_key": "draft",
+            "card_title": "Ship the release notes",
+            "produced_by": "agt_31d0",
+            "prompt": "Approve \"Ship the release notes\"?",
+            "handoff_summary": "Release notes for 0.4, three sections.",
+            "options": [
+              {
+                "id": "approve",
+                "label": "Approve",
+                "meaning": "approve",
+                "needs_comment": false
+              },
+              {
+                "id": "request_changes",
+                "label": "Request changes",
+                "meaning": "revise",
+                "needs_comment": true
+              },
+              {
+                "id": "reject",
+                "label": "Reject",
+                "meaning": "reject",
+                "needs_comment": false
+              }
+            ],
+            "run_id": "run_12",
+            "references": [
+              {
+                "url": "https://a.example/0",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              },
+              {
+                "url": "https://a.example/1",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              },
+              {
+                "url": "https://a.example/2",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              },
+              {
+                "url": "https://a.example/3",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              },
+              {
+                "url": "https://a.example/4",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              },
+              {
+                "url": "https://a.example/5",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              },
+              {
+                "url": "https://a.example/6",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              },
+              {
+                "url": "https://a.example/7",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              },
+              {
+                "url": "https://a.example/8",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              },
+              {
+                "url": "https://a.example/9",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              },
+              {
+                "url": "https://a.example/10",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              }
+            ],
+            "deep_link": "https://superpipeline.dev/b/brd_7c1f/c/crd_6b40"
+          }
+        },
+        {
+          "why": "references that are not a list",
+          "refusedBy": "schema",
+          "body": {
+            "msgtype": "m.text",
+            "body": "Approval needed — \"Ship the release notes\" at stage `review`. Approve, request changes, or reject. [Open the card](https://superpipeline.dev/b/brd_7c1f/c/crd_6b40)\n- [Release notes for 0.4](https://forge.superjackfruit.com/acme/app/pulls/42)\n- [Release evidence](https://app.superlibrary.dev/a/itm_0123456789abcdef/v/3)",
+            "suite_event_type": "dev.superpipeline.gate.v2",
+            "schema_version": 1,
+            "board_id": "brd_7c1f",
+            "card_id": "crd_6b40",
+            "gate_id": "gate_8f3a",
+            "stage_key": "review",
+            "return_stage_key": "draft",
+            "card_title": "Ship the release notes",
+            "produced_by": "agt_31d0",
+            "prompt": "Approve \"Ship the release notes\"?",
+            "handoff_summary": "Release notes for 0.4, three sections.",
+            "options": [
+              {
+                "id": "approve",
+                "label": "Approve",
+                "meaning": "approve",
+                "needs_comment": false
+              },
+              {
+                "id": "request_changes",
+                "label": "Request changes",
+                "meaning": "revise",
+                "needs_comment": true
+              },
+              {
+                "id": "reject",
+                "label": "Reject",
+                "meaning": "reject",
+                "needs_comment": false
+              }
+            ],
+            "run_id": "run_12",
+            "references": {
+              "url": "https://forge.superjackfruit.com/acme/app/pulls/42",
+              "label": "Release notes for 0.4",
+              "provider": "forge",
+              "kind": "pull_request",
+              "external_id": "acme/app#42"
+            },
+            "deep_link": "https://superpipeline.dev/b/brd_7c1f/c/crd_6b40"
+          }
+        },
+        {
+          "why": "references_omitted of 0: absent when none were",
+          "refusedBy": "schema",
+          "body": {
+            "msgtype": "m.text",
+            "body": "Approval needed — \"Ship the release notes\" at stage `review`. Approve, request changes, or reject. [Open the card](https://superpipeline.dev/b/brd_7c1f/c/crd_6b40)\n- [Release notes for 0.4](https://forge.superjackfruit.com/acme/app/pulls/42)\n- [Release evidence](https://app.superlibrary.dev/a/itm_0123456789abcdef/v/3)",
+            "suite_event_type": "dev.superpipeline.gate.v2",
+            "schema_version": 1,
+            "board_id": "brd_7c1f",
+            "card_id": "crd_6b40",
+            "gate_id": "gate_8f3a",
+            "stage_key": "review",
+            "return_stage_key": "draft",
+            "card_title": "Ship the release notes",
+            "produced_by": "agt_31d0",
+            "prompt": "Approve \"Ship the release notes\"?",
+            "handoff_summary": "Release notes for 0.4, three sections.",
+            "options": [
+              {
+                "id": "approve",
+                "label": "Approve",
+                "meaning": "approve",
+                "needs_comment": false
+              },
+              {
+                "id": "request_changes",
+                "label": "Request changes",
+                "meaning": "revise",
+                "needs_comment": true
+              },
+              {
+                "id": "reject",
+                "label": "Reject",
+                "meaning": "reject",
+                "needs_comment": false
+              }
+            ],
+            "run_id": "run_12",
+            "references": [
+              {
+                "url": "https://forge.superjackfruit.com/acme/app/pulls/42",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              },
+              {
+                "url": "https://app.superlibrary.dev/a/itm_0123456789abcdef/v/3",
+                "label": "Release evidence",
+                "provider": "superlibrary",
+                "kind": "artifact",
+                "external_id": "itm_0123456789abcdef",
+                "version": "3"
+              }
+            ],
+            "deep_link": "https://superpipeline.dev/b/brd_7c1f/c/crd_6b40",
+            "references_omitted": 0
+          }
+        },
+        {
+          "why": "a run id that is blank",
+          "refusedBy": "schema",
+          "body": {
+            "msgtype": "m.text",
+            "body": "Approval needed — \"Ship the release notes\" at stage `review`. Approve, request changes, or reject. [Open the card](https://superpipeline.dev/b/brd_7c1f/c/crd_6b40)\n- [Release notes for 0.4](https://forge.superjackfruit.com/acme/app/pulls/42)\n- [Release evidence](https://app.superlibrary.dev/a/itm_0123456789abcdef/v/3)",
+            "suite_event_type": "dev.superpipeline.gate.v2",
+            "schema_version": 1,
+            "board_id": "brd_7c1f",
+            "card_id": "crd_6b40",
+            "gate_id": "gate_8f3a",
+            "stage_key": "review",
+            "return_stage_key": "draft",
+            "card_title": "Ship the release notes",
+            "produced_by": "agt_31d0",
+            "prompt": "Approve \"Ship the release notes\"?",
+            "handoff_summary": "Release notes for 0.4, three sections.",
+            "options": [
+              {
+                "id": "approve",
+                "label": "Approve",
+                "meaning": "approve",
+                "needs_comment": false
+              },
+              {
+                "id": "request_changes",
+                "label": "Request changes",
+                "meaning": "revise",
+                "needs_comment": true
+              },
+              {
+                "id": "reject",
+                "label": "Reject",
+                "meaning": "reject",
+                "needs_comment": false
+              }
+            ],
+            "run_id": "",
+            "references": [
+              {
+                "url": "https://forge.superjackfruit.com/acme/app/pulls/42",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              },
+              {
+                "url": "https://app.superlibrary.dev/a/itm_0123456789abcdef/v/3",
+                "label": "Release evidence",
+                "provider": "superlibrary",
+                "kind": "artifact",
+                "external_id": "itm_0123456789abcdef",
+                "version": "3"
+              }
+            ],
+            "deep_link": "https://superpipeline.dev/b/brd_7c1f/c/crd_6b40"
+          }
+        },
+        {
+          "why": "the same reference twice",
+          "refusedBy": "unique",
+          "body": {
+            "msgtype": "m.text",
+            "body": "Approval needed — \"Ship the release notes\" at stage `review`. Approve, request changes, or reject. [Open the card](https://superpipeline.dev/b/brd_7c1f/c/crd_6b40)\n- [Release notes for 0.4](https://forge.superjackfruit.com/acme/app/pulls/42)\n- [Release evidence](https://app.superlibrary.dev/a/itm_0123456789abcdef/v/3)",
+            "suite_event_type": "dev.superpipeline.gate.v2",
+            "schema_version": 1,
+            "board_id": "brd_7c1f",
+            "card_id": "crd_6b40",
+            "gate_id": "gate_8f3a",
+            "stage_key": "review",
+            "return_stage_key": "draft",
+            "card_title": "Ship the release notes",
+            "produced_by": "agt_31d0",
+            "prompt": "Approve \"Ship the release notes\"?",
+            "handoff_summary": "Release notes for 0.4, three sections.",
+            "options": [
+              {
+                "id": "approve",
+                "label": "Approve",
+                "meaning": "approve",
+                "needs_comment": false
+              },
+              {
+                "id": "request_changes",
+                "label": "Request changes",
+                "meaning": "revise",
+                "needs_comment": true
+              },
+              {
+                "id": "reject",
+                "label": "Reject",
+                "meaning": "reject",
+                "needs_comment": false
+              }
+            ],
+            "run_id": "run_12",
+            "references": [
+              {
+                "url": "https://forge.superjackfruit.com/acme/app/pulls/42",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              },
+              {
+                "url": "https://forge.superjackfruit.com/acme/app/pulls/42",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              }
+            ],
             "deep_link": "https://superpipeline.dev/b/brd_7c1f/c/crd_6b40"
           }
         }

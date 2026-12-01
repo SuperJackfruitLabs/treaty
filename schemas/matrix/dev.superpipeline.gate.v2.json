@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/SuperJackfruitLabs/treaty/main/schemas/matrix/dev.superpipeline.gate.v2.json",
   "title": "dev.superpipeline.gate.v2",
-  "description": "A gate in the decision envelope: an m.room.message with a real body and the suite_event_type marker, beside the v1 card. Options are carried as the gate offers them; a client draws by meaning, never by id. A subject-bound gate carries its subject, a variant gate carries subject.variants with no identity of its own, and a quorum, release, checks or deadline only when they apply. Readers ignore properties they do not know. x-uniqueBy lists paths whose values must not repeat (JSON Schema cannot say so): `a[].b` is field b of each item of list a.",
+  "description": "A gate in the decision envelope: an m.room.message with a real body and the suite_event_type marker, beside the v1 card. Options are carried as the gate offers them; a client draws by meaning, never by id. A subject-bound gate carries its subject, a variant gate carries subject.variants with no identity of its own, and a quorum, release, checks or deadline only when they apply. A gate carries the run that opened it and what that run linked (`run_id`, `references`) when the board says; references are for reference only and are never part of what an approving answer approves. Readers ignore properties they do not know. x-uniqueBy lists paths whose values must not repeat (JSON Schema cannot say so): `a[].b` is field b of each item of list a.",
   "type": "object",
   "required": [
     "msgtype",
@@ -112,6 +112,26 @@
     "deadline": {
       "$ref": "#/$defs/deadline"
     },
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^\\S+$",
+      "description": "The SuperPipeline run whose work the gate judges, the same id question.v2 carries. Absent when no run opened the gate (a person moved the card) and from a board that predates it."
+    },
+    "references": {
+      "type": "array",
+      "maxItems": 10,
+      "description": "What the run that opened the gate linked, in the board's order: pull requests, SuperLibrary items, other pages. For reference only: an approving answer approves the gate's stage, or its subject's digest, never what a link points at, so a client shows these apart from the subject and never lets them decide whether an approving option is offered. An empty list means the run linked nothing; absent means the board did not say.",
+      "items": {
+        "$ref": "#/$defs/reference"
+      }
+    },
+    "references_omitted": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "How many references the board sent that the carrier left out: not an https address with a host, longer than 2048 characters, malformed, or past the bounds (10, or the list's byte budget). Absent when none were. A client says there are more on the card rather than presenting `references` as the whole list."
+    },
     "deep_link": {
       "type": "string"
     }
@@ -121,7 +141,8 @@
     "subject.variants[].id",
     "subject.variants[].subject.id",
     "quorum.approvals[].principal_id",
-    "checks[].name"
+    "checks[].name",
+    "references[].url"
   ],
   "$defs": {
     "previewBlock": {
@@ -390,6 +411,65 @@
         },
         "subject": {
           "$ref": "#/$defs/subject"
+        }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "description": "One link the run attached to its card. Never cut: a reference that cannot be carried whole is left out and counted in references_omitted.",
+      "required": ["url", "label", "provider", "kind"],
+      "properties": {
+        "url": {
+          "type": "string",
+          "maxLength": 2048,
+          "pattern": "^https://[^\\s<>]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Display text, one line: the reference's title, or its URL when it has none."
+        },
+        "provider": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,39}$",
+          "description": "Where it lives: SuperPipeline's provider key. A client recognises the values it knows and draws any other as a plain link.",
+          "x-treaty-known-values": [
+            "superlibrary",
+            "github",
+            "gitlab",
+            "forge",
+            "docs",
+            "url"
+          ]
+        },
+        "kind": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,39}$",
+          "description": "What it is there: SuperPipeline's source type. Open, as provider is.",
+          "x-treaty-known-values": [
+            "pull_request",
+            "issue",
+            "commit",
+            "branch",
+            "repo",
+            "artifact",
+            "url"
+          ]
+        },
+        "external_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^\\S+$",
+          "description": "The provider's id for it (acme/app#42, acme/app@<sha>, itm_…), when the board knows one."
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^\\S+$",
+          "description": "The fixed version the URL names (a SuperLibrary item's /v/<n>, a commit's sha), when it names one. Absent means the target may change after the gate is answered. Present or absent, the reference is not approved."
         }
       }
     }
