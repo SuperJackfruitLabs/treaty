@@ -6,6 +6,7 @@
  */
 
 import { type GateRequestCard } from "./cards.ts";
+import { cutText } from "./cut.ts";
 import { z, type Infer } from "./check.ts";
 import { deadlineField } from "./decision-timeout.ts";
 import { quorumField } from "./quorum.ts";
@@ -298,9 +299,8 @@ function blockBytes(b: GatePreviewBlock): number {
   return jsonBytes(b.label) + jsonBytes(b.url);
 }
 
-/** A transform that cuts a string to `max` characters, marking the cut. */
-export const cut = (max: number) => (v: string) =>
-  v.length > max ? `${v.slice(0, max - 1)}…` : v;
+/** A transform that cuts a string to `max` characters, marking the cut; never splits a surrogate pair. */
+export const cut = (max: number) => (v: string) => cutText(v, max);
 
 /** A preview block, re-validated: unknown keys stripped, strings cut, links http(s) only. */
 const PreviewBlock = z.discriminatedUnion("type", [

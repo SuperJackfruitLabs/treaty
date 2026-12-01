@@ -5,6 +5,10 @@ deploys the event relay to production.
 
 ## Unreleased
 
+### Fixed
+
+- **A display cut no longer splits a surrogate pair** (`@superjackfruitlabs/treaty-matrix-events`). Every cut of display text to a character bound (gate, question, delivery, attention and permission option labels, a preview block's label and text, a variant's label, check card titles, details and comments, a blocked release's reason, a pull-back's comment, and the card title and stage in a reminder or escalation) went through `slice(0, max - 1)`, which could end on the first half of an emoji. That leaves a lone surrogate, which a strict JSON encoder or a Rust `String` refuses and a renderer draws as a replacement character. They now share `cutText`, which steps back one code unit rather than split a pair. Text that does not end in a split pair is cut exactly as before.
+
 ## v0.0.26 — 2026-12-02
 
 ### Added

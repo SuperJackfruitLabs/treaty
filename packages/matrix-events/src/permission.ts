@@ -17,6 +17,7 @@ import { z } from "./check.ts";
 import type { GateOptionMeaning, GateSubjectV2 } from "./gate.ts";
 import type { OptionScope } from "./question.ts";
 import { bindingOf, referenceOf } from "./answers.ts";
+import { cutText } from "./cut.ts";
 
 export const PERMISSION_V2_SUITE_TYPE = "dev.agentpod.permission.v2";
 export const PERMISSION_ANSWER_V2_SUITE_TYPE =
@@ -89,7 +90,7 @@ export function permissionOptionsV2(rawOptions: unknown): PermissionOptionV2[] {
     const mapped = permissionKindMeaning(o.kind);
     out.push({
       id: o.optionId,
-      label: o.name.length > 200 ? `${o.name.slice(0, 199)}…` : o.name,
+      label: cutText(o.name, 200),
       meaning: mapped.meaning,
       ...(mapped.scope ? { scope: mapped.scope } : {}),
     });
