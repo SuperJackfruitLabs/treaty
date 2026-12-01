@@ -1,0 +1,1486 @@
+{
+  "version": "superbench.remote-oidc-fixtures.v1",
+  "status": "proposed; structural conformance is not runtime evidence",
+  "door-command": {
+    "valid": {
+      "oidc read": "oidc read card-1",
+      "oidc write": "oidc write card-1",
+      "oidc read a max-length key": "oidc read aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "invalid": [
+      {
+        "name": "oidc with no mode",
+        "body": "oidc card-1"
+      },
+      {
+        "name": "oidc with two spaces",
+        "body": "oidc  read card-1"
+      },
+      {
+        "name": "uppercase oidc",
+        "body": "OIDC read card-1"
+      },
+      {
+        "name": "oidc twice",
+        "body": "oidc oidc read card-1"
+      },
+      {
+        "name": "oidc with a trailing newline",
+        "body": "oidc read card-1\n"
+      },
+      {
+        "name": "a token in the command",
+        "body": "oidc read card-1 eyJhbGciOiJFZERTQSJ9.e30.c2ln"
+      },
+      {
+        "name": "token before the mode",
+        "body": "oidc eyJhbGciOiJFZERTQSJ9.e30.c2ln read card-1"
+      },
+      {
+        "name": "oidc key over 80 characters",
+        "body": "oidc read aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ]
+  },
+  "door-response": {
+    "valid": {
+      "oidc read": {
+        "version": "superbench.remote.v1",
+        "operation": "oidc_credential",
+        "ok": true,
+        "result": {
+          "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+          "user": "b-0123456789abcdef0123456789abcdef",
+          "address": "10.0.0.5:2222",
+          "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+          "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+          "mode": "read",
+          "principal": "accounts:prn_abc",
+          "grant_id": "0123456789abcdef0123456789abcdef",
+          "valid_before": "2026-11-30T12:15:00Z",
+          "working_directory": "/bounded/benches/card-1",
+          "grant_expires_at": ""
+        }
+      },
+      "oidc write": {
+        "version": "superbench.remote.v1",
+        "operation": "oidc_credential",
+        "ok": true,
+        "result": {
+          "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+          "user": "b-0123456789abcdef0123456789abcdef",
+          "address": "10.0.0.5:2222",
+          "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+          "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+          "mode": "write",
+          "principal": "accounts:prn_abc",
+          "grant_id": "0123456789abcdef0123456789abcdef",
+          "valid_before": "2026-11-30T12:30:00Z",
+          "working_directory": "/bounded/benches/card-1",
+          "grant_expires_at": ""
+        }
+      },
+      "invalid_token refusal": {
+        "version": "superbench.remote.v1",
+        "operation": "oidc_credential",
+        "ok": false,
+        "error": {
+          "code": "invalid_token",
+          "message": "token not accepted"
+        }
+      },
+      "oidc_off refusal": {
+        "version": "superbench.remote.v1",
+        "operation": "oidc_credential",
+        "ok": false,
+        "error": {
+          "code": "oidc_off",
+          "message": "remote OIDC is off"
+        }
+      },
+      "forbidden refusal": {
+        "version": "superbench.remote.v1",
+        "operation": "oidc_credential",
+        "ok": false,
+        "error": {
+          "code": "forbidden",
+          "message": "no grant covers this workspace"
+        }
+      },
+      "not_holder refusal": {
+        "version": "superbench.remote.v1",
+        "operation": "oidc_credential",
+        "ok": false,
+        "error": {
+          "code": "not_holder",
+          "message": "lease not held for the principal"
+        }
+      },
+      "workspace_not_found refusal": {
+        "version": "superbench.remote.v1",
+        "operation": "oidc_credential",
+        "ok": false,
+        "error": {
+          "code": "workspace_not_found",
+          "message": "no such workspace"
+        }
+      },
+      "watchers_off refusal": {
+        "version": "superbench.remote.v1",
+        "operation": "oidc_credential",
+        "ok": false,
+        "error": {
+          "code": "watchers_off",
+          "message": "remote watchers are off"
+        }
+      },
+      "conflict refusal": {
+        "version": "superbench.remote.v1",
+        "operation": "oidc_credential",
+        "ok": false,
+        "error": {
+          "code": "conflict",
+          "message": "workspace is not grantable"
+        }
+      },
+      "unavailable refusal": {
+        "version": "superbench.remote.v1",
+        "operation": "oidc_credential",
+        "ok": false,
+        "error": {
+          "code": "unavailable",
+          "message": "remote access unavailable"
+        }
+      },
+      "invalid_request refusal": {
+        "version": "superbench.remote.v1",
+        "operation": "oidc_credential",
+        "ok": false,
+        "error": {
+          "code": "invalid_request",
+          "message": "invalid credential command"
+        }
+      }
+    },
+    "invalid": [
+      {
+        "name": "unknown operation",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "oidc_key",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "mode": "read",
+            "principal": "accounts:prn_abc",
+            "grant_id": "0123456789abcdef0123456789abcdef",
+            "valid_before": "2026-11-30T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": ""
+          }
+        }
+      },
+      {
+        "name": "unknown code",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "oidc_credential",
+          "ok": false,
+          "error": {
+            "code": "replayed",
+            "message": "token not accepted"
+          }
+        }
+      },
+      {
+        "name": "a token field in the result",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "oidc_credential",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "mode": "read",
+            "principal": "accounts:prn_abc",
+            "grant_id": "0123456789abcdef0123456789abcdef",
+            "valid_before": "2026-11-30T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": "",
+            "token": "x"
+          }
+        }
+      },
+      {
+        "name": "a missing grant_id",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "oidc_credential",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "mode": "read",
+            "principal": "accounts:prn_abc",
+            "valid_before": "2026-11-30T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": ""
+          }
+        }
+      },
+      {
+        "name": "a public key in the result",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "oidc_credential",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "mode": "read",
+            "principal": "accounts:prn_abc",
+            "grant_id": "0123456789abcdef0123456789abcdef",
+            "valid_before": "2026-11-30T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": "",
+            "public_key": "ssh-ed25519 AAAA"
+          }
+        }
+      },
+      {
+        "name": "ok with an error",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "oidc_credential",
+          "ok": true,
+          "error": {
+            "code": "invalid_token",
+            "message": "token not accepted"
+          }
+        }
+      },
+      {
+        "name": "an empty message",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "oidc_credential",
+          "ok": false,
+          "error": {
+            "code": "invalid_token",
+            "message": ""
+          }
+        }
+      }
+    ]
+  },
+  "policy-response": {
+    "valid": {
+      "show with a uri issuer and an inline issuer": {
+        "version": "superbench.remote.v1",
+        "operation": "policy_show",
+        "ok": true,
+        "result": {
+          "keys_enabled": false,
+          "watchers_enabled": true,
+          "oidc_enabled": true,
+          "coordinators": [],
+          "keys": [],
+          "issuers": [
+            {
+              "name": "accounts",
+              "issuer": "https://id.example",
+              "audience": "https://h-0f3a9c.hosts.example",
+              "jwks": "https://id.example/api/auth/jwks",
+              "max_token_seconds": 900,
+              "rules": [
+                {
+                  "id": "0123456789abcdef",
+                  "match": {
+                    "sub": "prn_abc"
+                  },
+                  "grants": [
+                    {
+                      "mode": "read",
+                      "scope": "label:board=brd_1"
+                    }
+                  ]
+                }
+              ],
+              "status": {
+                "last_fetched": "2026-11-30T12:00:00Z",
+                "keys": 2,
+                "last_error": ""
+              }
+            },
+            {
+              "name": "airgap",
+              "issuer": "https://sso.internal.example",
+              "audience": "bench-host",
+              "jwks": "inline (1 keys)",
+              "max_token_seconds": 300,
+              "rules": [
+                {
+                  "id": "fedcba9876543210",
+                  "match": {
+                    "ent": "superbench",
+                    "role": "maintainer"
+                  },
+                  "grants": [
+                    {
+                      "mode": "read",
+                      "scope": "label:board=brd_2"
+                    },
+                    {
+                      "mode": "write",
+                      "scope": "bench:0123456789abcdef0123456789abcdef"
+                    }
+                  ]
+                }
+              ],
+              "status": {
+                "last_fetched": "",
+                "keys": 1,
+                "last_error": ""
+              }
+            }
+          ]
+        }
+      },
+      "oidc on with no issuer": {
+        "version": "superbench.remote.v1",
+        "operation": "policy_show",
+        "ok": true,
+        "result": {
+          "keys_enabled": false,
+          "watchers_enabled": true,
+          "oidc_enabled": true,
+          "coordinators": [],
+          "keys": [],
+          "issuers": []
+        }
+      },
+      "oidc off with an issuer parsed": {
+        "version": "superbench.remote.v1",
+        "operation": "policy_show",
+        "ok": true,
+        "result": {
+          "keys_enabled": false,
+          "watchers_enabled": true,
+          "oidc_enabled": false,
+          "coordinators": [],
+          "keys": [],
+          "issuers": [
+            {
+              "name": "accounts",
+              "issuer": "https://id.example",
+              "audience": "https://h-0f3a9c.hosts.example",
+              "jwks": "https://id.example/api/auth/jwks",
+              "max_token_seconds": 900,
+              "rules": [
+                {
+                  "id": "0123456789abcdef",
+                  "match": {
+                    "sub": "prn_abc"
+                  },
+                  "grants": [
+                    {
+                      "mode": "read",
+                      "scope": "label:board=brd_1"
+                    }
+                  ]
+                }
+              ],
+              "status": {
+                "last_fetched": "2026-11-30T12:00:00Z",
+                "keys": 2,
+                "last_error": ""
+              }
+            },
+            {
+              "name": "airgap",
+              "issuer": "https://sso.internal.example",
+              "audience": "bench-host",
+              "jwks": "inline (1 keys)",
+              "max_token_seconds": 300,
+              "rules": [
+                {
+                  "id": "fedcba9876543210",
+                  "match": {
+                    "ent": "superbench",
+                    "role": "maintainer"
+                  },
+                  "grants": [
+                    {
+                      "mode": "read",
+                      "scope": "label:board=brd_2"
+                    },
+                    {
+                      "mode": "write",
+                      "scope": "bench:0123456789abcdef0123456789abcdef"
+                    }
+                  ]
+                }
+              ],
+              "status": {
+                "last_fetched": "",
+                "keys": 1,
+                "last_error": ""
+              }
+            }
+          ]
+        }
+      },
+      "a failed fetch": {
+        "version": "superbench.remote.v1",
+        "operation": "policy_show",
+        "ok": true,
+        "result": {
+          "keys_enabled": false,
+          "watchers_enabled": true,
+          "oidc_enabled": true,
+          "coordinators": [],
+          "keys": [],
+          "issuers": [
+            {
+              "name": "accounts",
+              "issuer": "https://id.example",
+              "audience": "https://h-0f3a9c.hosts.example",
+              "jwks": "https://id.example/api/auth/jwks",
+              "max_token_seconds": 900,
+              "rules": [
+                {
+                  "id": "0123456789abcdef",
+                  "match": {
+                    "sub": "prn_abc"
+                  },
+                  "grants": [
+                    {
+                      "mode": "read",
+                      "scope": "label:board=brd_1"
+                    }
+                  ]
+                }
+              ],
+              "status": {
+                "last_fetched": "",
+                "keys": 0,
+                "last_error": "fetch"
+              }
+            },
+            {
+              "name": "airgap",
+              "issuer": "https://sso.internal.example",
+              "audience": "bench-host",
+              "jwks": "inline (1 keys)",
+              "max_token_seconds": 300,
+              "rules": [
+                {
+                  "id": "fedcba9876543210",
+                  "match": {
+                    "ent": "superbench",
+                    "role": "maintainer"
+                  },
+                  "grants": [
+                    {
+                      "mode": "read",
+                      "scope": "label:board=brd_2"
+                    },
+                    {
+                      "mode": "write",
+                      "scope": "bench:0123456789abcdef0123456789abcdef"
+                    }
+                  ]
+                }
+              ],
+              "status": {
+                "last_fetched": "",
+                "keys": 1,
+                "last_error": ""
+              }
+            }
+          ]
+        }
+      },
+      "a reload": {
+        "version": "superbench.remote.v1",
+        "operation": "policy_reload",
+        "ok": true,
+        "result": {
+          "keys_enabled": false,
+          "watchers_enabled": true,
+          "oidc_enabled": true,
+          "coordinators": [],
+          "keys": [],
+          "issuers": [
+            {
+              "name": "accounts",
+              "issuer": "https://id.example",
+              "audience": "https://h-0f3a9c.hosts.example",
+              "jwks": "https://id.example/api/auth/jwks",
+              "max_token_seconds": 900,
+              "rules": [
+                {
+                  "id": "0123456789abcdef",
+                  "match": {
+                    "sub": "prn_abc"
+                  },
+                  "grants": [
+                    {
+                      "mode": "read",
+                      "scope": "label:board=brd_1"
+                    }
+                  ]
+                }
+              ],
+              "status": {
+                "last_fetched": "2026-11-30T12:00:00Z",
+                "keys": 2,
+                "last_error": ""
+              }
+            },
+            {
+              "name": "airgap",
+              "issuer": "https://sso.internal.example",
+              "audience": "bench-host",
+              "jwks": "inline (1 keys)",
+              "max_token_seconds": 300,
+              "rules": [
+                {
+                  "id": "fedcba9876543210",
+                  "match": {
+                    "ent": "superbench",
+                    "role": "maintainer"
+                  },
+                  "grants": [
+                    {
+                      "mode": "read",
+                      "scope": "label:board=brd_2"
+                    },
+                    {
+                      "mode": "write",
+                      "scope": "bench:0123456789abcdef0123456789abcdef"
+                    }
+                  ]
+                }
+              ],
+              "status": {
+                "last_fetched": "",
+                "keys": 1,
+                "last_error": ""
+              }
+            }
+          ]
+        }
+      },
+      "a rule with no grants of one mode": {
+        "version": "superbench.remote.v1",
+        "operation": "policy_show",
+        "ok": true,
+        "result": {
+          "keys_enabled": false,
+          "watchers_enabled": true,
+          "oidc_enabled": true,
+          "coordinators": [],
+          "keys": [],
+          "issuers": [
+            {
+              "name": "accounts",
+              "issuer": "https://id.example",
+              "audience": "https://h-0f3a9c.hosts.example",
+              "jwks": "https://id.example/api/auth/jwks",
+              "max_token_seconds": 900,
+              "rules": [
+                {
+                  "id": "0123456789abcdef",
+                  "match": {
+                    "sub": "prn_abc"
+                  },
+                  "grants": [
+                    {
+                      "mode": "read",
+                      "scope": "label:board=brd_1"
+                    }
+                  ]
+                }
+              ],
+              "status": {
+                "last_fetched": "2026-11-30T12:00:00Z",
+                "keys": 2,
+                "last_error": ""
+              }
+            },
+            {
+              "name": "airgap",
+              "issuer": "https://sso.internal.example",
+              "audience": "bench-host",
+              "jwks": "inline (1 keys)",
+              "max_token_seconds": 300,
+              "rules": [],
+              "status": {
+                "last_fetched": "",
+                "keys": 1,
+                "last_error": ""
+              }
+            }
+          ]
+        }
+      }
+    },
+    "invalid": [
+      {
+        "name": "no issuers array",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": false,
+            "watchers_enabled": true,
+            "oidc_enabled": true,
+            "coordinators": [],
+            "keys": []
+          }
+        }
+      },
+      {
+        "name": "null issuers",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": false,
+            "watchers_enabled": true,
+            "oidc_enabled": true,
+            "coordinators": [],
+            "keys": [],
+            "issuers": null
+          }
+        }
+      },
+      {
+        "name": "no oidc_enabled",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": false,
+            "watchers_enabled": true,
+            "coordinators": [],
+            "keys": [],
+            "issuers": [
+              {
+                "name": "accounts",
+                "issuer": "https://id.example",
+                "audience": "https://h-0f3a9c.hosts.example",
+                "jwks": "https://id.example/api/auth/jwks",
+                "max_token_seconds": 900,
+                "rules": [
+                  {
+                    "id": "0123456789abcdef",
+                    "match": {
+                      "sub": "prn_abc"
+                    },
+                    "grants": [
+                      {
+                        "mode": "read",
+                        "scope": "label:board=brd_1"
+                      }
+                    ]
+                  }
+                ],
+                "status": {
+                  "last_fetched": "2026-11-30T12:00:00Z",
+                  "keys": 2,
+                  "last_error": ""
+                }
+              },
+              {
+                "name": "airgap",
+                "issuer": "https://sso.internal.example",
+                "audience": "bench-host",
+                "jwks": "inline (1 keys)",
+                "max_token_seconds": 300,
+                "rules": [
+                  {
+                    "id": "fedcba9876543210",
+                    "match": {
+                      "ent": "superbench",
+                      "role": "maintainer"
+                    },
+                    "grants": [
+                      {
+                        "mode": "read",
+                        "scope": "label:board=brd_2"
+                      },
+                      {
+                        "mode": "write",
+                        "scope": "bench:0123456789abcdef0123456789abcdef"
+                      }
+                    ]
+                  }
+                ],
+                "status": {
+                  "last_fetched": "",
+                  "keys": 1,
+                  "last_error": ""
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "inline key material on an issuer",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": false,
+            "watchers_enabled": true,
+            "oidc_enabled": true,
+            "coordinators": [],
+            "keys": [],
+            "issuers": [
+              {
+                "name": "accounts",
+                "issuer": "https://id.example",
+                "audience": "https://h-0f3a9c.hosts.example",
+                "jwks": "https://id.example/api/auth/jwks",
+                "max_token_seconds": 900,
+                "rules": [
+                  {
+                    "id": "0123456789abcdef",
+                    "match": {
+                      "sub": "prn_abc"
+                    },
+                    "grants": [
+                      {
+                        "mode": "read",
+                        "scope": "label:board=brd_1"
+                      }
+                    ]
+                  }
+                ],
+                "status": {
+                  "last_fetched": "2026-11-30T12:00:00Z",
+                  "keys": 2,
+                  "last_error": ""
+                }
+              },
+              {
+                "name": "airgap",
+                "issuer": "https://sso.internal.example",
+                "audience": "bench-host",
+                "jwks": "inline (1 keys)",
+                "max_token_seconds": 300,
+                "rules": [
+                  {
+                    "id": "fedcba9876543210",
+                    "match": {
+                      "ent": "superbench",
+                      "role": "maintainer"
+                    },
+                    "grants": [
+                      {
+                        "mode": "read",
+                        "scope": "label:board=brd_2"
+                      },
+                      {
+                        "mode": "write",
+                        "scope": "bench:0123456789abcdef0123456789abcdef"
+                      }
+                    ]
+                  }
+                ],
+                "status": {
+                  "last_fetched": "",
+                  "keys": 1,
+                  "last_error": ""
+                },
+                "keys": [
+                  {
+                    "kty": "OKP"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "a jwks_uri over http",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": false,
+            "watchers_enabled": true,
+            "oidc_enabled": true,
+            "coordinators": [],
+            "keys": [],
+            "issuers": [
+              {
+                "name": "accounts",
+                "issuer": "https://id.example",
+                "audience": "https://h-0f3a9c.hosts.example",
+                "jwks": "http://id.example/jwks",
+                "max_token_seconds": 900,
+                "rules": [
+                  {
+                    "id": "0123456789abcdef",
+                    "match": {
+                      "sub": "prn_abc"
+                    },
+                    "grants": [
+                      {
+                        "mode": "read",
+                        "scope": "label:board=brd_1"
+                      }
+                    ]
+                  }
+                ],
+                "status": {
+                  "last_fetched": "2026-11-30T12:00:00Z",
+                  "keys": 2,
+                  "last_error": ""
+                }
+              },
+              {
+                "name": "airgap",
+                "issuer": "https://sso.internal.example",
+                "audience": "bench-host",
+                "jwks": "inline (1 keys)",
+                "max_token_seconds": 300,
+                "rules": [
+                  {
+                    "id": "fedcba9876543210",
+                    "match": {
+                      "ent": "superbench",
+                      "role": "maintainer"
+                    },
+                    "grants": [
+                      {
+                        "mode": "read",
+                        "scope": "label:board=brd_2"
+                      },
+                      {
+                        "mode": "write",
+                        "scope": "bench:0123456789abcdef0123456789abcdef"
+                      }
+                    ]
+                  }
+                ],
+                "status": {
+                  "last_fetched": "",
+                  "keys": 1,
+                  "last_error": ""
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "an issuer that is not https",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": false,
+            "watchers_enabled": true,
+            "oidc_enabled": true,
+            "coordinators": [],
+            "keys": [],
+            "issuers": [
+              {
+                "name": "accounts",
+                "issuer": "http://id.example",
+                "audience": "https://h-0f3a9c.hosts.example",
+                "jwks": "https://id.example/api/auth/jwks",
+                "max_token_seconds": 900,
+                "rules": [
+                  {
+                    "id": "0123456789abcdef",
+                    "match": {
+                      "sub": "prn_abc"
+                    },
+                    "grants": [
+                      {
+                        "mode": "read",
+                        "scope": "label:board=brd_1"
+                      }
+                    ]
+                  }
+                ],
+                "status": {
+                  "last_fetched": "2026-11-30T12:00:00Z",
+                  "keys": 2,
+                  "last_error": ""
+                }
+              },
+              {
+                "name": "airgap",
+                "issuer": "https://sso.internal.example",
+                "audience": "bench-host",
+                "jwks": "inline (1 keys)",
+                "max_token_seconds": 300,
+                "rules": [
+                  {
+                    "id": "fedcba9876543210",
+                    "match": {
+                      "ent": "superbench",
+                      "role": "maintainer"
+                    },
+                    "grants": [
+                      {
+                        "mode": "read",
+                        "scope": "label:board=brd_2"
+                      },
+                      {
+                        "mode": "write",
+                        "scope": "bench:0123456789abcdef0123456789abcdef"
+                      }
+                    ]
+                  }
+                ],
+                "status": {
+                  "last_fetched": "",
+                  "keys": 1,
+                  "last_error": ""
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "max_token_seconds below 60",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": false,
+            "watchers_enabled": true,
+            "oidc_enabled": true,
+            "coordinators": [],
+            "keys": [],
+            "issuers": [
+              {
+                "name": "accounts",
+                "issuer": "https://id.example",
+                "audience": "https://h-0f3a9c.hosts.example",
+                "jwks": "https://id.example/api/auth/jwks",
+                "max_token_seconds": 30,
+                "rules": [
+                  {
+                    "id": "0123456789abcdef",
+                    "match": {
+                      "sub": "prn_abc"
+                    },
+                    "grants": [
+                      {
+                        "mode": "read",
+                        "scope": "label:board=brd_1"
+                      }
+                    ]
+                  }
+                ],
+                "status": {
+                  "last_fetched": "2026-11-30T12:00:00Z",
+                  "keys": 2,
+                  "last_error": ""
+                }
+              },
+              {
+                "name": "airgap",
+                "issuer": "https://sso.internal.example",
+                "audience": "bench-host",
+                "jwks": "inline (1 keys)",
+                "max_token_seconds": 300,
+                "rules": [
+                  {
+                    "id": "fedcba9876543210",
+                    "match": {
+                      "ent": "superbench",
+                      "role": "maintainer"
+                    },
+                    "grants": [
+                      {
+                        "mode": "read",
+                        "scope": "label:board=brd_2"
+                      },
+                      {
+                        "mode": "write",
+                        "scope": "bench:0123456789abcdef0123456789abcdef"
+                      }
+                    ]
+                  }
+                ],
+                "status": {
+                  "last_fetched": "",
+                  "keys": 1,
+                  "last_error": ""
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "a rule without an id",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": false,
+            "watchers_enabled": true,
+            "oidc_enabled": true,
+            "coordinators": [],
+            "keys": [],
+            "issuers": [
+              {
+                "name": "accounts",
+                "issuer": "https://id.example",
+                "audience": "https://h-0f3a9c.hosts.example",
+                "jwks": "https://id.example/api/auth/jwks",
+                "max_token_seconds": 900,
+                "rules": [
+                  {
+                    "match": {
+                      "sub": "prn_abc"
+                    },
+                    "grants": [
+                      {
+                        "mode": "read",
+                        "scope": "label:board=brd_1"
+                      }
+                    ]
+                  }
+                ],
+                "status": {
+                  "last_fetched": "2026-11-30T12:00:00Z",
+                  "keys": 2,
+                  "last_error": ""
+                }
+              },
+              {
+                "name": "airgap",
+                "issuer": "https://sso.internal.example",
+                "audience": "bench-host",
+                "jwks": "inline (1 keys)",
+                "max_token_seconds": 300,
+                "rules": [
+                  {
+                    "id": "fedcba9876543210",
+                    "match": {
+                      "ent": "superbench",
+                      "role": "maintainer"
+                    },
+                    "grants": [
+                      {
+                        "mode": "read",
+                        "scope": "label:board=brd_2"
+                      },
+                      {
+                        "mode": "write",
+                        "scope": "bench:0123456789abcdef0123456789abcdef"
+                      }
+                    ]
+                  }
+                ],
+                "status": {
+                  "last_fetched": "",
+                  "keys": 1,
+                  "last_error": ""
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "a rule matching a reserved claim",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": false,
+            "watchers_enabled": true,
+            "oidc_enabled": true,
+            "coordinators": [],
+            "keys": [],
+            "issuers": [
+              {
+                "name": "accounts",
+                "issuer": "https://id.example",
+                "audience": "https://h-0f3a9c.hosts.example",
+                "jwks": "https://id.example/api/auth/jwks",
+                "max_token_seconds": 900,
+                "rules": [
+                  {
+                    "id": "0123456789abcdef",
+                    "match": {
+                      "exp": "1"
+                    },
+                    "grants": [
+                      {
+                        "mode": "read",
+                        "scope": "label:board=brd_1"
+                      }
+                    ]
+                  }
+                ],
+                "status": {
+                  "last_fetched": "2026-11-30T12:00:00Z",
+                  "keys": 2,
+                  "last_error": ""
+                }
+              },
+              {
+                "name": "airgap",
+                "issuer": "https://sso.internal.example",
+                "audience": "bench-host",
+                "jwks": "inline (1 keys)",
+                "max_token_seconds": 300,
+                "rules": [
+                  {
+                    "id": "fedcba9876543210",
+                    "match": {
+                      "ent": "superbench",
+                      "role": "maintainer"
+                    },
+                    "grants": [
+                      {
+                        "mode": "read",
+                        "scope": "label:board=brd_2"
+                      },
+                      {
+                        "mode": "write",
+                        "scope": "bench:0123456789abcdef0123456789abcdef"
+                      }
+                    ]
+                  }
+                ],
+                "status": {
+                  "last_fetched": "",
+                  "keys": 1,
+                  "last_error": ""
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "an empty match",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": false,
+            "watchers_enabled": true,
+            "oidc_enabled": true,
+            "coordinators": [],
+            "keys": [],
+            "issuers": [
+              {
+                "name": "accounts",
+                "issuer": "https://id.example",
+                "audience": "https://h-0f3a9c.hosts.example",
+                "jwks": "https://id.example/api/auth/jwks",
+                "max_token_seconds": 900,
+                "rules": [
+                  {
+                    "id": "0123456789abcdef",
+                    "match": {},
+                    "grants": [
+                      {
+                        "mode": "read",
+                        "scope": "label:board=brd_1"
+                      }
+                    ]
+                  }
+                ],
+                "status": {
+                  "last_fetched": "2026-11-30T12:00:00Z",
+                  "keys": 2,
+                  "last_error": ""
+                }
+              },
+              {
+                "name": "airgap",
+                "issuer": "https://sso.internal.example",
+                "audience": "bench-host",
+                "jwks": "inline (1 keys)",
+                "max_token_seconds": 300,
+                "rules": [
+                  {
+                    "id": "fedcba9876543210",
+                    "match": {
+                      "ent": "superbench",
+                      "role": "maintainer"
+                    },
+                    "grants": [
+                      {
+                        "mode": "read",
+                        "scope": "label:board=brd_2"
+                      },
+                      {
+                        "mode": "write",
+                        "scope": "bench:0123456789abcdef0123456789abcdef"
+                      }
+                    ]
+                  }
+                ],
+                "status": {
+                  "last_fetched": "",
+                  "keys": 1,
+                  "last_error": ""
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "a rule grant with a bad scope",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": false,
+            "watchers_enabled": true,
+            "oidc_enabled": true,
+            "coordinators": [],
+            "keys": [],
+            "issuers": [
+              {
+                "name": "accounts",
+                "issuer": "https://id.example",
+                "audience": "https://h-0f3a9c.hosts.example",
+                "jwks": "https://id.example/api/auth/jwks",
+                "max_token_seconds": 900,
+                "rules": [
+                  {
+                    "id": "0123456789abcdef",
+                    "match": {
+                      "sub": "prn_abc"
+                    },
+                    "grants": [
+                      {
+                        "mode": "read",
+                        "scope": "board=brd_1"
+                      }
+                    ]
+                  }
+                ],
+                "status": {
+                  "last_fetched": "2026-11-30T12:00:00Z",
+                  "keys": 2,
+                  "last_error": ""
+                }
+              },
+              {
+                "name": "airgap",
+                "issuer": "https://sso.internal.example",
+                "audience": "bench-host",
+                "jwks": "inline (1 keys)",
+                "max_token_seconds": 300,
+                "rules": [
+                  {
+                    "id": "fedcba9876543210",
+                    "match": {
+                      "ent": "superbench",
+                      "role": "maintainer"
+                    },
+                    "grants": [
+                      {
+                        "mode": "read",
+                        "scope": "label:board=brd_2"
+                      },
+                      {
+                        "mode": "write",
+                        "scope": "bench:0123456789abcdef0123456789abcdef"
+                      }
+                    ]
+                  }
+                ],
+                "status": {
+                  "last_fetched": "",
+                  "keys": 1,
+                  "last_error": ""
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "a missing status",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": false,
+            "watchers_enabled": true,
+            "oidc_enabled": true,
+            "coordinators": [],
+            "keys": [],
+            "issuers": [
+              {
+                "name": "accounts",
+                "issuer": "https://id.example",
+                "audience": "https://h-0f3a9c.hosts.example",
+                "jwks": "https://id.example/api/auth/jwks",
+                "max_token_seconds": 900,
+                "rules": [
+                  {
+                    "id": "0123456789abcdef",
+                    "match": {
+                      "sub": "prn_abc"
+                    },
+                    "grants": [
+                      {
+                        "mode": "read",
+                        "scope": "label:board=brd_1"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "airgap",
+                "issuer": "https://sso.internal.example",
+                "audience": "bench-host",
+                "jwks": "inline (1 keys)",
+                "max_token_seconds": 300,
+                "rules": [
+                  {
+                    "id": "fedcba9876543210",
+                    "match": {
+                      "ent": "superbench",
+                      "role": "maintainer"
+                    },
+                    "grants": [
+                      {
+                        "mode": "read",
+                        "scope": "label:board=brd_2"
+                      },
+                      {
+                        "mode": "write",
+                        "scope": "bench:0123456789abcdef0123456789abcdef"
+                      }
+                    ]
+                  }
+                ],
+                "status": {
+                  "last_fetched": "",
+                  "keys": 1,
+                  "last_error": ""
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "a negative key count",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "policy_show",
+          "ok": true,
+          "result": {
+            "keys_enabled": false,
+            "watchers_enabled": true,
+            "oidc_enabled": true,
+            "coordinators": [],
+            "keys": [],
+            "issuers": [
+              {
+                "name": "accounts",
+                "issuer": "https://id.example",
+                "audience": "https://h-0f3a9c.hosts.example",
+                "jwks": "https://id.example/api/auth/jwks",
+                "max_token_seconds": 900,
+                "rules": [
+                  {
+                    "id": "0123456789abcdef",
+                    "match": {
+                      "sub": "prn_abc"
+                    },
+                    "grants": [
+                      {
+                        "mode": "read",
+                        "scope": "label:board=brd_1"
+                      }
+                    ]
+                  }
+                ],
+                "status": {
+                  "last_fetched": "2026-11-30T12:00:00Z",
+                  "keys": -1,
+                  "last_error": ""
+                }
+              },
+              {
+                "name": "airgap",
+                "issuer": "https://sso.internal.example",
+                "audience": "bench-host",
+                "jwks": "inline (1 keys)",
+                "max_token_seconds": 300,
+                "rules": [
+                  {
+                    "id": "fedcba9876543210",
+                    "match": {
+                      "ent": "superbench",
+                      "role": "maintainer"
+                    },
+                    "grants": [
+                      {
+                        "mode": "read",
+                        "scope": "label:board=brd_2"
+                      },
+                      {
+                        "mode": "write",
+                        "scope": "bench:0123456789abcdef0123456789abcdef"
+                      }
+                    ]
+                  }
+                ],
+                "status": {
+                  "last_fetched": "",
+                  "keys": 1,
+                  "last_error": ""
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

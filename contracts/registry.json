@@ -250,6 +250,7 @@
         "fixtures/superbench-api/operations.json",
         "fixtures/superbench-api/remote-credentials.json",
         "fixtures/superbench-api/remote-keys.json",
+        "fixtures/superbench-api/remote-oidc.json",
         "fixtures/superbench-api/remote-watch.json"
       ],
       "cases": {
@@ -265,7 +266,7 @@
         "schemas/superbench/remote-watch-request.v1.json": "fixtures/superbench-api/remote-watch.json#/watch-request",
         "schemas/superbench/remote-watch-response.v1.json": "fixtures/superbench-api/remote-watch.json#/watch-response"
       },
-      "gaps": "registrations/observe is called by agentpod with no reference to its schema; receipt lookup is checked by fixture only; pins sit at five treaty revisions and are compared by hash, not against a release; remote credential: proposed; produced on SuperBench's M1 branch. Watch grants, watcher certificates, the status features list and workspace labels (operation.v2 labels): proposed; produced on SuperBench's M3 branch, and AgentPod has not yet pinned them. The key-list credential door (an SSH exec command and its stdout reply) and the policy show/reload route: proposed; produced on SuperBench's M4 branch, and no consumer is pinned to them.",
+      "gaps": "registrations/observe is called by agentpod with no reference to its schema; receipt lookup is checked by fixture only; pins sit at five treaty revisions and are compared by hash, not against a release; remote credential: proposed; produced on SuperBench's M1 branch. Watch grants, watcher certificates, the status features list and workspace labels (operation.v2 labels): proposed; produced on SuperBench's M3 branch, and AgentPod has not yet pinned them. The key-list credential door (an SSH exec command and its stdout reply) and the policy show/reload route: proposed; produced on SuperBench's M4 branch, and no consumer is pinned to them. The OIDC door (\"oidc read|write KEY\" with the token on stdin, operation oidc_credential, codes oidc_off and invalid_token) and the policy route's issuer summaries and oidc_enabled: proposed; produced on SuperBench's M5 branch, and no consumer is pinned to them.",
       "phase": 3,
       "evidence": [
         "superbench:internal/service/server_v2.go",

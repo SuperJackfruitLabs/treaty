@@ -2220,6 +2220,24 @@
             "watchers"
           ]
         }
+      },
+      "keys, labels, oidc and watchers": {
+        "version": "superbench.remote.v1",
+        "operation": "remote_status",
+        "ok": true,
+        "result": {
+          "address": "10.0.0.5:2222",
+          "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+          "remote": [],
+          "certificates": [],
+          "sessions": [],
+          "features": [
+            "keys",
+            "labels",
+            "oidc",
+            "watchers"
+          ]
+        }
       }
     },
     "invalid": [
