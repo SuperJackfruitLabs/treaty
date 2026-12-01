@@ -52,7 +52,8 @@
         "superpipeline",
         "supermessage",
         "superwitness",
-        "superlibrary"
+        "superlibrary",
+        "superbench"
       ],
       "meaning": "The products enabled for org. A product not listed answers 403 { error: 'product_not_enabled', org }. A consumer ignores values it does not recognise.",
       "required": true
