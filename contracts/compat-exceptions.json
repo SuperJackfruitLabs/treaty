@@ -40,38 +40,38 @@
     {
       "path": "schemas/superbench/remote-door-command.v1.json",
       "rule": "constraint-changed:maxLength",
-      "against": "v0.0.24",
-      "reason": "SuperBench's M5 adds the OIDC credential door to the proposed remote-door and remote-policy contracts, which v0.0.24 published: the command grammar gains `oidc read|write KEY`, the reply operation `oidc_credential` and the codes `oidc_off` and `invalid_token`, and the policy summary gains `oidc_enabled` and `issuers`. No consumer is pinned to any of them (the registry lists superbench.local-api as partial), and SuperBench's producer and its one reader change in the same release. Every case valid under v0.0.24 is valid again once `oidc_enabled` and `issuers` are added to it. No charter decision covers growing a proposed contract yet. The entry lapses once the release that holds the change is the base."
+      "against": "v0.0.25",
+      "reason": "SuperBench's M5 adds the OIDC credential door to the proposed remote-door and remote-policy contracts, which v0.0.24 published: the command grammar gains `oidc read|write KEY`, the reply operation `oidc_credential` and the codes `oidc_off` and `invalid_token`, and the policy summary gains `oidc_enabled` and `issuers`. No consumer is pinned to any of them (the registry lists superbench.local-api as partial), and SuperBench's producer and its one reader change in the same release. Every case valid under v0.0.24 and v0.0.25 is valid again once `oidc_enabled` and `issuers` are added to it. No charter decision covers growing a proposed contract yet. The entry lapses once the release that holds the change is the base."
     },
     {
       "path": "schemas/superbench/remote-door-command.v1.json",
       "rule": "constraint-changed:pattern",
-      "against": "v0.0.24",
-      "reason": "SuperBench's M5 adds the OIDC credential door to the proposed remote-door and remote-policy contracts, which v0.0.24 published: the command grammar gains `oidc read|write KEY`, the reply operation `oidc_credential` and the codes `oidc_off` and `invalid_token`, and the policy summary gains `oidc_enabled` and `issuers`. No consumer is pinned to any of them (the registry lists superbench.local-api as partial), and SuperBench's producer and its one reader change in the same release. Every case valid under v0.0.24 is valid again once `oidc_enabled` and `issuers` are added to it. No charter decision covers growing a proposed contract yet. The entry lapses once the release that holds the change is the base."
+      "against": "v0.0.25",
+      "reason": "SuperBench's M5 adds the OIDC credential door to the proposed remote-door and remote-policy contracts, which v0.0.24 published: the command grammar gains `oidc read|write KEY`, the reply operation `oidc_credential` and the codes `oidc_off` and `invalid_token`, and the policy summary gains `oidc_enabled` and `issuers`. No consumer is pinned to any of them (the registry lists superbench.local-api as partial), and SuperBench's producer and its one reader change in the same release. Every case valid under v0.0.24 and v0.0.25 is valid again once `oidc_enabled` and `issuers` are added to it. No charter decision covers growing a proposed contract yet. The entry lapses once the release that holds the change is the base."
     },
     {
       "path": "schemas/superbench/remote-door-response.v1.json",
       "rule": "enum-widened",
-      "against": "v0.0.24",
-      "reason": "SuperBench's M5 adds the OIDC credential door to the proposed remote-door and remote-policy contracts, which v0.0.24 published: the command grammar gains `oidc read|write KEY`, the reply operation `oidc_credential` and the codes `oidc_off` and `invalid_token`, and the policy summary gains `oidc_enabled` and `issuers`. No consumer is pinned to any of them (the registry lists superbench.local-api as partial), and SuperBench's producer and its one reader change in the same release. Every case valid under v0.0.24 is valid again once `oidc_enabled` and `issuers` are added to it. No charter decision covers growing a proposed contract yet. The entry lapses once the release that holds the change is the base."
+      "against": "v0.0.25",
+      "reason": "SuperBench's M5 adds the OIDC credential door to the proposed remote-door and remote-policy contracts, which v0.0.24 published: the command grammar gains `oidc read|write KEY`, the reply operation `oidc_credential` and the codes `oidc_off` and `invalid_token`, and the policy summary gains `oidc_enabled` and `issuers`. No consumer is pinned to any of them (the registry lists superbench.local-api as partial), and SuperBench's producer and its one reader change in the same release. Every case valid under v0.0.24 and v0.0.25 is valid again once `oidc_enabled` and `issuers` are added to it. No charter decision covers growing a proposed contract yet. The entry lapses once the release that holds the change is the base."
     },
     {
       "path": "schemas/superbench/remote-door-response.v1.json",
       "rule": "const-changed",
-      "against": "v0.0.24",
-      "reason": "SuperBench's M5 adds the OIDC credential door to the proposed remote-door and remote-policy contracts, which v0.0.24 published: the command grammar gains `oidc read|write KEY`, the reply operation `oidc_credential` and the codes `oidc_off` and `invalid_token`, and the policy summary gains `oidc_enabled` and `issuers`. No consumer is pinned to any of them (the registry lists superbench.local-api as partial), and SuperBench's producer and its one reader change in the same release. Every case valid under v0.0.24 is valid again once `oidc_enabled` and `issuers` are added to it. No charter decision covers growing a proposed contract yet. The entry lapses once the release that holds the change is the base."
+      "against": "v0.0.25",
+      "reason": "SuperBench's M5 adds the OIDC credential door to the proposed remote-door and remote-policy contracts, which v0.0.24 published: the command grammar gains `oidc read|write KEY`, the reply operation `oidc_credential` and the codes `oidc_off` and `invalid_token`, and the policy summary gains `oidc_enabled` and `issuers`. No consumer is pinned to any of them (the registry lists superbench.local-api as partial), and SuperBench's producer and its one reader change in the same release. Every case valid under v0.0.24 and v0.0.25 is valid again once `oidc_enabled` and `issuers` are added to it. No charter decision covers growing a proposed contract yet. The entry lapses once the release that holds the change is the base."
     },
     {
       "path": "schemas/superbench/remote-policy-response.v1.json",
       "rule": "required-added",
-      "against": "v0.0.24",
-      "reason": "SuperBench's M5 adds the OIDC credential door to the proposed remote-door and remote-policy contracts, which v0.0.24 published: the command grammar gains `oidc read|write KEY`, the reply operation `oidc_credential` and the codes `oidc_off` and `invalid_token`, and the policy summary gains `oidc_enabled` and `issuers`. No consumer is pinned to any of them (the registry lists superbench.local-api as partial), and SuperBench's producer and its one reader change in the same release. Every case valid under v0.0.24 is valid again once `oidc_enabled` and `issuers` are added to it. No charter decision covers growing a proposed contract yet. The entry lapses once the release that holds the change is the base."
+      "against": "v0.0.25",
+      "reason": "SuperBench's M5 adds the OIDC credential door to the proposed remote-door and remote-policy contracts, which v0.0.24 published: the command grammar gains `oidc read|write KEY`, the reply operation `oidc_credential` and the codes `oidc_off` and `invalid_token`, and the policy summary gains `oidc_enabled` and `issuers`. No consumer is pinned to any of them (the registry lists superbench.local-api as partial), and SuperBench's producer and its one reader change in the same release. Every case valid under v0.0.24 and v0.0.25 is valid again once `oidc_enabled` and `issuers` are added to it. No charter decision covers growing a proposed contract yet. The entry lapses once the release that holds the change is the base."
     },
     {
       "path": "schemas/superbench/remote-policy-response.v1.json",
       "rule": "property-added-to-closed",
-      "against": "v0.0.24",
-      "reason": "SuperBench's M5 adds the OIDC credential door to the proposed remote-door and remote-policy contracts, which v0.0.24 published: the command grammar gains `oidc read|write KEY`, the reply operation `oidc_credential` and the codes `oidc_off` and `invalid_token`, and the policy summary gains `oidc_enabled` and `issuers`. No consumer is pinned to any of them (the registry lists superbench.local-api as partial), and SuperBench's producer and its one reader change in the same release. Every case valid under v0.0.24 is valid again once `oidc_enabled` and `issuers` are added to it. No charter decision covers growing a proposed contract yet. The entry lapses once the release that holds the change is the base."
+      "against": "v0.0.25",
+      "reason": "SuperBench's M5 adds the OIDC credential door to the proposed remote-door and remote-policy contracts, which v0.0.24 published: the command grammar gains `oidc read|write KEY`, the reply operation `oidc_credential` and the codes `oidc_off` and `invalid_token`, and the policy summary gains `oidc_enabled` and `issuers`. No consumer is pinned to any of them (the registry lists superbench.local-api as partial), and SuperBench's producer and its one reader change in the same release. Every case valid under v0.0.24 and v0.0.25 is valid again once `oidc_enabled` and `issuers` are added to it. No charter decision covers growing a proposed contract yet. The entry lapses once the release that holds the change is the base."
     }
   ]
 }
