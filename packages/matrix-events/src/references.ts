@@ -76,8 +76,8 @@ const token = (v: unknown): string | undefined =>
     : undefined;
 const key = (v: unknown): string | undefined =>
   typeof v === "string" && KEY.test(v) ? v : undefined;
-/** Control (Cc) and format (Cf) characters: line breaks, bidi overrides and isolates, zero widths. */
-const CONTROL_OR_FORMAT = /[\p{Cc}\p{Cf}]/gu;
+/** Control (Cc), format (Cf) and line or paragraph separator (Zl, Zp) characters: line breaks, bidi overrides and isolates, zero widths. */
+const CONTROL_OR_FORMAT = /[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu;
 /**
  * One line of display text: whitespace runs become one space, then every control and format
  * character goes. A bidi override (U+202A–202E, U+2066–2069, U+200E/F) in a label could make it read

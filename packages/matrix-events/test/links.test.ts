@@ -292,16 +292,18 @@ describe("a gate's references", () => {
   });
 
   test("strip control and format characters from a label, bidi overrides among them", () => {
-    const [mixed, onlyBidi] =
+    const [mixed, onlyBidi, separated] =
       gateReferencesV2([
         {
           title: "a\u202Eb\u2066c\u200Fd\u0007e\u200Bf\u2069g\u202Ah\u200Ei",
           url: "https://a.example/1",
         },
         { title: "\u202E\u2067", url: "https://a.example/2" },
+        { title: "one\u2028two\u2029three", url: "https://a.example/3" },
       ])?.references ?? [];
     expect(mixed?.label).toBe("abcdefghi");
     expect(onlyBidi?.label).toBe("https://a.example/2");
+    expect(separated?.label).toBe("one two three");
   });
 
   test("fall back to the generic provider and kind, and drop an id or version that is not a token", () => {

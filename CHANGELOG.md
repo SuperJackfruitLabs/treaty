@@ -20,7 +20,7 @@ sends them on `gate.pending`.
 
 ### Changed
 
-- **When `schema_version` rises is written down** (charter `decisions/2026-12-01-schema-version-rises-only-when-ignoring-could-mislead.md`, proposed). An additive change raises it unless ignoring it can never let a reader approve or act wrongly, because the producer still judges every answer; such a field, optional and present only when it applies, does not. `docs-site` versioning, the matrix-events README and turn.v1's `schema_version` description say so.
+- **When `schema_version` rises is written down** (charter `decisions/2026-12-01-schema-version-rises-only-when-ignoring-an-addition-could-let-a-reader-act-wrongly.md`, proposed). An additive change raises it unless ignoring it can never let a reader approve or act wrongly, because the producer still judges every answer; such a field, optional and present only when it applies, does not. `docs-site` versioning, the matrix-events README and turn.v1's `schema_version` description say so.
 
 ### Fixed
 

@@ -29,7 +29,7 @@ old one:
   unless ignoring it can never let a reader approve or act wrongly, because the producer still
   judges every answer. Such a field, optional and present only when it applies (gate.v2's `checks`,
   `run_id` or `references`, a card's `deep_link`), is added without a bump, so a card that does not
-  use it is unchanged (charter `decisions/2026-12-01-schema-version-rises-only-when-ignoring-could-mislead.md`, proposed).
+  use it is unchanged (charter `decisions/2026-12-01-schema-version-rises-only-when-ignoring-an-addition-could-let-a-reader-act-wrongly.md`, proposed).
 
 The gate is the worked example. `dev.superpipeline.gate.v2`, the decision envelope, was added
 beside the v1 card rather than in place of it, and both are in the [Matrix catalogue](/matrix/)

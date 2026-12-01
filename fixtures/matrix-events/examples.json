@@ -12703,6 +12703,56 @@
           }
         },
         {
+          "why": "references: a label split by a line separator (U+2028)",
+          "refusedBy": "schema",
+          "body": {
+            "msgtype": "m.text",
+            "body": "Approval needed — \"Ship the release notes\" at stage `review`. Approve, request changes, or reject. [Open the card](https://superpipeline.dev/b/brd_7c1f/c/crd_6b40)\n- [Release notes for 0.4](https://forge.superjackfruit.com/acme/app/pulls/42)\n- [Release evidence](https://app.superlibrary.dev/a/itm_0123456789abcdef/v/3)",
+            "suite_event_type": "dev.superpipeline.gate.v2",
+            "schema_version": 1,
+            "board_id": "brd_7c1f",
+            "card_id": "crd_6b40",
+            "gate_id": "gate_8f3a",
+            "stage_key": "review",
+            "return_stage_key": "draft",
+            "card_title": "Ship the release notes",
+            "produced_by": "agt_31d0",
+            "prompt": "Approve \"Ship the release notes\"?",
+            "handoff_summary": "Release notes for 0.4, three sections.",
+            "options": [
+              {
+                "id": "approve",
+                "label": "Approve",
+                "meaning": "approve",
+                "needs_comment": false
+              },
+              {
+                "id": "request_changes",
+                "label": "Request changes",
+                "meaning": "revise",
+                "needs_comment": true
+              },
+              {
+                "id": "reject",
+                "label": "Reject",
+                "meaning": "reject",
+                "needs_comment": false
+              }
+            ],
+            "run_id": "run_12",
+            "references": [
+              {
+                "url": "https://forge.superjackfruit.com/acme/app/pulls/42",
+                "label": "Release notes for 0.4",
+                "provider": "forge",
+                "kind": "pull_request",
+                "external_id": "acme/app#42"
+              }
+            ],
+            "deep_link": "https://superpipeline.dev/b/brd_7c1f/c/crd_6b40"
+          }
+        },
+        {
           "why": "references: a reference with no label",
           "refusedBy": "schema",
           "body": {

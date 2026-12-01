@@ -429,8 +429,8 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 200,
-          "pattern": "^[^\\p{Cc}\\p{Cf}]+$",
-          "description": "Display text, one line: the reference's title, or its URL when it has none. No control (Cc) or format (Cf) characters: no line breaks, bidi overrides or isolates (U+202A–202E, U+2066–2069, U+200E/F) or zero-width characters."
+          "pattern": "^[^\\p{Cc}\\p{Cf}\\p{Zl}\\p{Zp}]+$",
+          "description": "Display text, one line: the reference's title, or its URL when it has none. No control (Cc), format (Cf) or line and paragraph separator (Zl, Zp) characters: no line breaks (U+2028, U+2029 among them), bidi overrides or isolates (U+202A–202E, U+2066–2069, U+200E/F) or zero-width characters. The pattern needs a Unicode-aware validator (ECMA-262 with the `u` flag); see schemas/README.md."
         },
         "provider": {
           "type": "string",
