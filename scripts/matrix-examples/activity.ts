@@ -239,6 +239,10 @@ function turns(out: Examples): void {
         tools: [tool("call_09", "pending")],
         counts: { total: 1, failed: 0, omitted: 0 },
       },
+      "hub: a turn linking its transcript in the console": {
+        ...hub,
+        deep_link: "https://console.agentpod.dev/sessions/ses_7c1f/transcript",
+      },
       "the wire allows a turn with no tools": {
         schema_version: 1,
         session_id: "sess_4",
@@ -275,6 +279,21 @@ function turns(out: Examples): void {
         { ...hub, tools: [...twenty, tool("t20", "completed")] },
       ],
       ["tools that is not a list", { ...hub, tools: {} }],
+      [
+        "a transcript link that is not https",
+        { ...hub, deep_link: "http://console.agentpod.dev/sessions/ses_7c1f" },
+      ],
+      [
+        "a transcript link that is a script",
+        { ...hub, deep_link: "javascript:alert(1)" },
+      ],
+      [
+        "a transcript link longer than 2048 characters",
+        {
+          ...hub,
+          deep_link: `https://console.agentpod.dev/${"x".repeat(2_048)}`,
+        },
+      ],
       [
         "a tool with no id",
         { ...hub, tools: [without(tool("a", "completed"), "id")] },

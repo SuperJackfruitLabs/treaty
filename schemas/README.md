@@ -124,6 +124,12 @@ TypeScript that builds and reads them.
 - `subject.expires_at` (gate.v2, question.v2, delivery.v2, permission.v2) is an RFC 3339 date-time with
   seconds and an explicit offset, or null. It carries both `"format": "date-time"` and a `pattern`,
   because a validator need not assert `format`; `isSubjectExpiry` is the same rule in TypeScript.
+- A gate's `references[].url` and the `deep_link` on permission.v2 and turn.v1 carry one URL
+  `pattern`, the link rule (`SAFE_HTTPS_LINK_PATTERN`, `isSafeHttpsLink` in TypeScript); a
+  reference's `label` refuses control, format and line or paragraph separator characters with
+  `^[^\p{Cc}\p{Cf}\p{Zl}\p{Zp}]+$`. **A `\p{…}` pattern needs a Unicode-aware validator:** ECMA-262
+  with the `u` flag, as JSON Schema 2020-12 specifies, Go's `regexp` or Rust's `regex`. Python's
+  standard `re` does not know `\p{…}`; a Python reader uses the `regex` module or skips the pattern.
 - `x-uniqueBy` lists the paths whose values must not repeat, the one rule JSON Schema cannot state:
   `options[].id` is the `id` of every option.
 - `fixtures/matrix-events/examples.json` is the corpus they are checked against, built by

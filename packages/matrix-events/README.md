@@ -23,8 +23,10 @@ import gateV2 from "@superjackfruitlabs/treaty-matrix-events/schemas/dev.superpi
 ```
 
 Type strings never change here. A breaking change is a new type (`.v2` → `.v3`) published beside
-the old one; an additive change bumps `schema_version` inside the content, and readers ignore
-properties they do not know.
+the old one; an additive change bumps `schema_version` inside the content unless ignoring it can
+never let a reader approve or act wrongly, because the producer still judges every answer, and
+readers ignore properties they do not know. Such a field, optional and present only when it applies
+(gate.v2's `checks`, `run_id` and `references`, a card's `deep_link`), is added without a bump.
 
 The board-room names (`boardRoomAlias`, `boardSpeakerMxid`) are the names existing rooms have, in
 the AgentPod appservice's namespace. `boardRoomNames(carrier)` gives each carrier its own set:

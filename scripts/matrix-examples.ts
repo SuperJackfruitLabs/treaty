@@ -47,7 +47,7 @@ export function buildExamples(): unknown {
     version: 1,
     generatedBy: "scripts/matrix-examples.ts; do not edit by hand",
     sources: [
-      "fixtures/ecosystem-identity/matrix_gate_events.json (version 11): every accept and reject case",
+      "fixtures/ecosystem-identity/matrix_gate_events.json (version 12): every accept and reject case",
       "content built by @superjackfruitlabs/treaty-matrix-events from bodies SuperPipeline sends (labels starting `built:`)",
       "AgentPod's chat activity, written from its producers' code: the hub's builders (labels starting `hub:`), the Hermes plugin (`hermes:`), and what a reader must still draw (`reader:`)",
     ],

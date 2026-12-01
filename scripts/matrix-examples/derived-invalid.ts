@@ -88,6 +88,80 @@ export function derivedInvalid(out: Examples): void {
     bad(type, "no options: nothing to answer with", { ...c, options: [] });
   }
 
+  // A gate's references (charter 2026-12-01): https only and never cut, ten at most, each named,
+  // and a count of what was left out only when something was.
+  const linked = firstValid(
+    "dev.superpipeline.gate.v2",
+    (v) => Array.isArray(v.references) && v.references.length > 0,
+  );
+  const firstRef: unknown = Array.isArray(linked.references)
+    ? linked.references[0]
+    : undefined;
+  if (typeof firstRef !== "object" || firstRef === null)
+    throw new Error("no reference to derive from");
+  const ref: Record<string, unknown> = { ...firstRef };
+  const refsBad: Array<[string, unknown]> = [
+    ["a reference that is not https", [{ ...ref, url: "http://a.example/x" }]],
+    ["a reference that is a script", [{ ...ref, url: "javascript:alert(1)" }]],
+    [
+      "a reference longer than 2048 characters",
+      [{ ...ref, url: `https://a.example/${"x".repeat(2_048)}` }],
+    ],
+    ["a reference with no label", [{ ...ref, label: "" }]],
+    [
+      "a reference whose provider is not a key",
+      [{ ...ref, provider: "Forge Server" }],
+    ],
+    [
+      "a reference with no kind",
+      [Object.fromEntries(Object.entries(ref).filter(([k]) => k !== "kind"))],
+    ],
+    ["a version with a space in it", [{ ...ref, version: "v 3" }]],
+    [
+      "eleven references, over the cap of ten",
+      Array.from({ length: 11 }, (_, n) => ({
+        ...ref,
+        url: `https://a.example/${n}`,
+      })),
+    ],
+    ["references that are not a list", ref],
+  ];
+  for (const [why, references] of refsBad)
+    bad("dev.superpipeline.gate.v2", why, { ...linked, references });
+  bad(
+    "dev.superpipeline.gate.v2",
+    "references_omitted of 0: absent when none were",
+    {
+      ...linked,
+      references_omitted: 0,
+    },
+  );
+  bad("dev.superpipeline.gate.v2", "a run id that is blank", {
+    ...linked,
+    run_id: "",
+  });
+  (out["dev.superpipeline.gate.v2"] ??= {
+    valid: {},
+    invalid: [],
+  }).invalid.push({
+    why: "the same reference twice",
+    refusedBy: "unique",
+    body: { ...linked, references: [ref, ref] },
+  });
+
+  const consoleLinked = firstValid(
+    "dev.agentpod.permission.v2",
+    (v) => typeof v.deep_link === "string",
+  );
+  bad("dev.agentpod.permission.v2", "a console link that is not https", {
+    ...consoleLinked,
+    deep_link: "http://console.agentpod.dev/sessions/ses_7c1f",
+  });
+  bad("dev.agentpod.permission.v2", "a console link that is a script", {
+    ...consoleLinked,
+    deep_link: "javascript:alert(1)",
+  });
+
   const permission = firstValid(
     "dev.agentpod.permission.v2",
     (v) => Array.isArray(v.options) && v.options.length > 0,

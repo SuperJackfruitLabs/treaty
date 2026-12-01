@@ -18,6 +18,7 @@ import type { GateOptionMeaning, GateSubjectV2 } from "./gate.ts";
 import type { OptionScope } from "./question.ts";
 import { bindingOf, referenceOf } from "./answers.ts";
 import { cutText } from "./cut.ts";
+import { deepLinkField } from "./safe-url.ts";
 
 export const PERMISSION_V2_SUITE_TYPE = "dev.agentpod.permission.v2";
 export const PERMISSION_ANSWER_V2_SUITE_TYPE =
@@ -112,6 +113,12 @@ export interface HarnessPermission {
   options: PermissionOptionV2[];
   subject: GateSubjectV2;
   expiresAt: Date;
+  /**
+   * Where the person can see the session and answer the request themselves: the session in the
+   * AgentPod console (charter 2026-12-01, permission and turn cards link to the console). Carried as
+   * `deep_link` only when it is an https address; absent when the hub has no console address.
+   */
+  deepLink?: string | null;
 }
 
 /**
@@ -131,6 +138,7 @@ export function permissionV2Content(
     ...(p.toolKind ? { tool_kind: p.toolKind } : {}),
     options: p.options,
     subject: p.subject,
+    ...deepLinkField(p.deepLink),
   };
 }
 
