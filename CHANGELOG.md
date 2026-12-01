@@ -5,10 +5,22 @@ deploys the event relay to production.
 
 ## Unreleased
 
+## v0.0.24 — 2026-12-01
+
 ### Added
 
 - **Accounts' Matrix link status is a contract** (`schemas/http/accounts/matrix-link-status.v1.openapi.json`, cases in `fixtures/http/accounts/matrix-link-status.v1.cases.json`). `POST /api/matrix/link-status { token, serverName }` answers `{ mxid, linked, usableAt }`: whether the Matrix id a homeserver OpenID token belongs to is linked, and when a held link acts. No session; the token is the only proof and is not spent; nothing about the principal. Refusals are 400 `INVALID_REQUEST`, `UNKNOWN_HOMESERVER`, `MATRIX_TOKEN_INVALID`, 429 `RATE_LIMITED` (60 an hour per address, 600 per homeserver) and 503 `HOMESERVER_UNREACHABLE`. It joins the `accounts.matrix-link` crossing, whose consumer is SuperMessage.
 - **A fifth error envelope, `schemas/common/code-error.v1.json`:** `{ "code": "<SCREAMING_SNAKE>", "message"? }`, the body Accounts' Matrix link routes refuse with. Accounts' five link-status codes join `contracts/error-codes.json` in it. `schemas/treaty/error-codes.v3.json` sits beside v2, whose envelope enum is closed, and `contracts/error-codes.json` is now version 3.
+- **SuperBench's key-list credential door and policy route are contracts, proposed** (`schemas/superbench/remote-door-command.v1.json`, `remote-door-response.v1.json`, `remote-policy-request.v1.json`, `remote-policy-response.v1.json`).
+  - A listed SSH key connects as user `credential` and sends exactly `read <key>` or `write <key>`; stdout is a `key_credential` envelope whose eleven-field result names the mode, grant and principal, never a lease, its token or a public key. Door refusals are `invalid_request`, `forbidden`, `workspace_not_found`, `conflict`, `not_holder`, `watchers_off` and `unavailable`.
+  - `POST /v2/remote/policy` shows or reloads the remote policy for operators: keys by SHA256 fingerprint, each grant with its ID. Refusals are 400 `invalid_request` or `invalid_policy` (`remote policy refused: <reason>`), 403 `forbidden`, 404 `policy_off` and 503 `unavailable`.
+  - `remote_status` may now list `keys` among its `features`.
+  - Cases are in `fixtures/superbench-api/remote-keys.json`. Registered on `superbench.local-api`, which stays partial. Described in `docs/2026-11-14-superbench-local-api.md`.
+
+## v0.0.23 — 2026-11-30
+
+### Added
+
 - **SuperBench's watch grants, watcher certificates, workspace labels and status features are contracts, proposed** (`schemas/superbench/remote-grant-request.v1.json`, `remote-grant-response.v1.json`, `remote-watch-request.v1.json`, `remote-watch-response.v1.json`, `remote-status-response.v1.json`, and optional `labels` in `operation.v2.json`).
   - `POST /v2/remote/grants` adds, removes and lists read-only watch grants: closed per-operation requests, `grant_add` naming exactly one of `scope` and `key`, and a reply carrying the grant or `{grants}`. `POST /v2/remote/watch` asks for a 15-minute read-only watcher certificate under the grant that covers a principal on a workspace; its ten-field result names the grant, never a lease.
   - Every new time is RFC 3339 UTC to whole seconds, with no fraction or offset; `grant_expires_at` is `""` for a grant that never expires.
@@ -16,11 +28,6 @@ deploys the event relay to production.
   - `remote-status-response.v1.json` requires `features`, an open array of unique strings matching `^[a-z][a-z0-9_]{0,31}$`, so a later milestone adds a feature without a new version, and describes the optional `workspace` labels.
   - `labels` on a `create` or `recover` request is 1 to 8 immutable pairs.
   - Cases are in `fixtures/superbench-api/remote-watch.json` and, for labels, `fixtures/superbench-api/workspace-operations.json`. Registered on `superbench.local-api`, which stays partial: SuperBench produces these on its remote-access branch and no consumer is pinned to them. Described in `docs/2026-11-14-superbench-local-api.md`.
-- **SuperBench's key-list credential door and policy route are contracts, proposed** (`schemas/superbench/remote-door-command.v1.json`, `remote-door-response.v1.json`, `remote-policy-request.v1.json`, `remote-policy-response.v1.json`).
-  - A listed SSH key connects as user `credential` and sends exactly `read <key>` or `write <key>`; stdout is a `key_credential` envelope whose eleven-field result names the mode, grant and principal, never a lease, its token or a public key. Door refusals are `invalid_request`, `forbidden`, `workspace_not_found`, `conflict`, `not_holder`, `watchers_off` and `unavailable`.
-  - `POST /v2/remote/policy` shows or reloads the remote policy for operators: keys by SHA256 fingerprint, each grant with its ID. Refusals are 400 `invalid_request` or `invalid_policy` (`remote policy refused: <reason>`), 403 `forbidden`, 404 `policy_off` and 503 `unavailable`.
-  - `remote_status` may now list `keys` among its `features`.
-  - Cases are in `fixtures/superbench-api/remote-keys.json`. Registered on `superbench.local-api`, which stays partial. Described in `docs/2026-11-14-superbench-local-api.md`.
 
 ## v0.0.22 — 2026-11-26
 
