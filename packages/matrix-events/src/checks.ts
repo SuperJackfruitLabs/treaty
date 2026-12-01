@@ -23,6 +23,7 @@ import type {
 } from "./deliveries.ts";
 import { isIsoTime } from "./decision-timeout.ts";
 import { isHttpsUrl } from "./safe-url.ts";
+import { cutText } from "./cut.ts";
 
 /** A person overriding a check from chat: an `m.room.message` carrying this marker. */
 export const CHECK_OVERRIDE_V2_SUITE_TYPE =
@@ -73,8 +74,7 @@ const isProvider = (v: unknown): v is CheckProvider =>
   typeof v === "string" && (PROVIDERS as readonly string[]).includes(v);
 const isStatus = (v: unknown): v is CheckStatus =>
   typeof v === "string" && (STATUSES as readonly string[]).includes(v);
-const cut = (v: string, max: number) =>
-  v.length > max ? `${v.slice(0, max - 1)}…` : v;
+const cut = (v: string, max: number) => cutText(v, max);
 
 /** A check name the board would accept: 1–40 characters, no surrounding spaces, no "/". */
 export function isCheckName(v: unknown): v is string {
