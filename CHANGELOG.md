@@ -5,6 +5,8 @@ deploys the event relay to production.
 
 ## Unreleased
 
+## v0.0.28 — 2026-12-02
+
 ### Added
 
 - **SuperBench names the public listener's address, proposed** (`schemas/superbench/remote-credential-response.v1.json`, `remote-watch-response.v1.json`, `remote-door-response.v1.json`, `remote-status-response.v1.json`).
