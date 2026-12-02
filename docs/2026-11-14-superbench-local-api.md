@@ -194,7 +194,7 @@ nothing by itself; a `label:` grant scope matches workspaces by them.
 
 `remote_status` answers `schemas/superbench/remote-status-response.v1.json`. Its result requires
 `features`, the list of what the host supports, sorted: `labels`, `keys` while the operator key list
-is on, `oidc` while remote OIDC is on, and `watchers` while remote watchers are on. The list is open: each entry matches `^[a-z][a-z0-9_]{0,31}$`, a client ignores an entry it
+is on, `oidc` while remote OIDC is on, `public` while the public listener serves, and `watchers` while remote watchers are on. The list is open: each entry matches `^[a-z][a-z0-9_]{0,31}$`, a client ignores an entry it
 does not know, and a later milestone adds one without a new version. When the request names a
 `key`, the result also carries `workspace`: its `key`, `bench_id`, `labels` (`{}` for none) and
 `labels_by`, the uid that set them. The result allows other properties.
@@ -271,3 +271,8 @@ The policy reply gains `oidc_enabled` and `issuers`. Each issuer shows `name`, `
 `jwks` (the `https://` URI, or `inline (N keys)`), `max_token_seconds`, its `rules` (`id`, `match`,
 `grants` of `mode` and `scope`) and `status` (`last_fetched`, `keys`, `last_error`), never key
 material. `fixtures/superbench-api/remote-oidc.json` holds the cases.
+
+While the public listener serves, the status result and every certificate result (writer, watcher,
+`key_credential`, `oidc_credential`) may carry `public_address`, that listener's `ip:port` with the
+pattern of `address`. It is optional and absent otherwise; a client that ignores it still dials
+`address`. `fixtures/superbench-api/remote-public.json` holds the cases.
