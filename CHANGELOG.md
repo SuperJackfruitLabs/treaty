@@ -5,6 +5,13 @@ deploys the event relay to production.
 
 ## Unreleased
 
+### Added
+
+- **SuperBench names the public listener's address, proposed** (`schemas/superbench/remote-credential-response.v1.json`, `remote-watch-response.v1.json`, `remote-door-response.v1.json`, `remote-status-response.v1.json`).
+  - The writer-certificate, watcher-certificate and door (`key_credential`, `oidc_credential`) results, and the status result, may carry `public_address`: the public listener's `ip:port`, with the same pattern as `address`, and present only while that listener serves. It is never required; a client that ignores it still dials `address`.
+  - `remote_status` may list `public` among its `features`, at the same moment.
+  - Cases are in `fixtures/superbench-api/remote-public.json`. Described in `docs/2026-11-14-superbench-local-api.md`.
+
 ## v0.0.27 — 2026-12-02
 
 Not for release until the charter records below are accepted: once a carrier moves to a release with
