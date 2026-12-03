@@ -5,6 +5,20 @@ deploys the event relay to production.
 
 ## Unreleased
 
+### Added
+
+- **SuperBench's reader observations grow for the web pages, still proposed** (`schemas/superbench/observation-request.v1.json`, `observation-response.v1.json`).
+  - New operations: `now` (holder, `held_since`, `last_write`, the latest confirmed checkpoint and when it was confirmed, `terminal_live`, `needs_person`), `host` (disk and bench counts, only for a host-wide watch grant) and `timeline` (recorded bench history, saved runs and setup receipts, newest first, with `coverage`, `dropped`, a folded `archive_refused` row's `count` and `last_at`, and `history_started`). `checkpoints` stays beside `timeline`.
+  - `diff` takes an optional `compare` (`worktree_base`, `checkpoint_base`, `worktree_checkpoint`) and `path`; `base_checkpoint` is required except for `worktree_base`, which refuses it. A result may say `truncated` on its last page.
+  - Tree entries may carry `hidden` (a name matching the host's secret patterns: never readable, no size) and `ignored` (a git-ignored directory, never walked). Inventory items may carry `held_since` and `needs_person`.
+  - Times that are not yet measured are `{status: "unknown"}`, never invented.
+  - Cases are in `fixtures/superbench-api/observations.json`; the producer obligations gain the relay, no-access, host-scope, hidden-name, ignored-directory, hostile-name, diff-limit and history rules. Compat exceptions against v0.0.28.
+- **SuperBench web sessions, proposed** (`schemas/superbench/web-session-request.v1.json`, `web-session-response.v1.json`, `web-config-response.v1.json`). The web relay signs a viewer in on `benchd`'s socket with an issuer's ID token and nonce or a one-time listed-key code (`POST /v2/web/sessions`), ends a session (`DELETE`) and reads the issuers' public sign-in values (`POST /v2/web/config`). `remote_status` may list open `web_sessions` (principal, method, source, started_at) and the feature `web`. Cases are in `fixtures/superbench-api/web-sessions.json` and `remote-watch.json`.
+
+### Changed
+
+- **Observations travel on `benchd`'s socket as `POST /v2/web/observe`**, with the web session in the `Superbench-Web-Session` header and only the configured relay uid allowed to call. The separate `/v1/observations` reader service is withdrawn. Out of scope and missing benches are the same `not_found`. Described in `docs/2026-11-16-superbench-reader-observations.md`.
+
 ## v0.0.28 — 2026-12-02
 
 ### Added
