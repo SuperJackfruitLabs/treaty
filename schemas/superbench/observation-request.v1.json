@@ -414,7 +414,7 @@
           "maximum": 100
         }
       },
-      "required": ["version", "operation", "snapshot", "key", "bench_id"]
+      "required": ["version", "operation", "key", "bench_id"]
     }
   ]
 }

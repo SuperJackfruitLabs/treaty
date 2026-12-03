@@ -815,15 +815,53 @@
             },
             "truncated": {
               "type": "boolean"
+            },
+            "files": {
+              "type": "array",
+              "maxItems": 100,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "repository": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                  },
+                  "path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024
+                  },
+                  "status": {
+                    "enum": ["added", "modified", "deleted", "renamed"]
+                  },
+                  "hidden": {
+                    "const": true
+                  },
+                  "binary": {
+                    "const": true
+                  },
+                  "too_large": {
+                    "const": true
+                  },
+                  "additions": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "deletions": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": ["repository", "path", "status"]
+              }
             }
           },
-          "required": [
-            "key",
-            "bench_id",
-            "data_base64",
-            "content_sha256",
-            "complete"
-          ],
+          "required": ["key", "bench_id", "complete"],
           "if": {
             "required": ["compare"],
             "properties": {
@@ -839,7 +877,28 @@
           },
           "else": {
             "required": ["base_checkpoint"]
-          }
+          },
+          "oneOf": [
+            {
+              "required": ["data_base64", "content_sha256"],
+              "not": {
+                "required": ["files"]
+              }
+            },
+            {
+              "required": ["files"],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": ["data_base64"]
+                  },
+                  {
+                    "required": ["content_sha256"]
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       "required": [
@@ -1398,11 +1457,6 @@
                         "minimum": 0,
                         "maximum": 4294967295
                       },
-                      "lease_id": {
-                        "type": "string",
-                        "minLength": 1,
-                        "maxLength": 128
-                      },
                       "lease_generation": {
                         "type": "integer",
                         "minimum": 0,
@@ -1418,9 +1472,13 @@
                         "additionalProperties": false,
                         "properties": {
                           "reason": {
-                            "type": "string",
-                            "minLength": 1,
-                            "maxLength": 512
+                            "enum": [
+                              "unmerged",
+                              "checkpoint_unconfirmed",
+                              "workspace_unreadable",
+                              "mirror_unavailable",
+                              "other"
+                            ]
                           },
                           "from": {
                             "enum": [

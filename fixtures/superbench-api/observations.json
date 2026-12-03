@@ -300,7 +300,8 @@
         "bench_id": "11111111111111111111111111111111",
         "operation": "diff",
         "member": "b",
-        "base_checkpoint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        "base_checkpoint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "path": "src/hello.txt"
       }
     },
     {
@@ -320,7 +321,8 @@
           "base_checkpoint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
           "data_base64": "aGVsbG8K",
           "content_sha256": "5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03",
-          "complete": true
+          "complete": true,
+          "path": "src/hello.txt"
         }
       },
       "request": {
@@ -330,7 +332,8 @@
         "bench_id": "11111111111111111111111111111111",
         "operation": "diff",
         "member": "b",
-        "base_checkpoint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        "base_checkpoint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "path": "src/hello.txt"
       },
       "status": 200
     },
@@ -914,7 +917,6 @@
       "body": {
         "version": "superbench.observation.v1",
         "operation": "timeline",
-        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
         "key": "card_task",
         "bench_id": "11111111111111111111111111111111",
         "limit": 4
@@ -943,7 +945,7 @@
               "kind": "archive_refused",
               "generation": 1,
               "detail": {
-                "reason": "pending checkpoint is not confirmed"
+                "reason": "checkpoint_unconfirmed"
               },
               "count": 1318,
               "last_at": "2026-11-16T00:59:00Z"
@@ -962,7 +964,6 @@
               "at": "2026-11-16T00:40:00Z",
               "kind": "leased",
               "generation": 1,
-              "lease_id": "lease_demo",
               "lease_generation": 1,
               "holder": "Current work run"
             },
@@ -980,7 +981,6 @@
       "request": {
         "version": "superbench.observation.v1",
         "operation": "timeline",
-        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
         "key": "card_task",
         "bench_id": "11111111111111111111111111111111",
         "limit": 4
@@ -1058,7 +1058,6 @@
       "request": {
         "version": "superbench.observation.v1",
         "operation": "timeline",
-        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
         "key": "card_task",
         "bench_id": "11111111111111111111111111111111",
         "limit": 4
@@ -1093,9 +1092,36 @@
           "bench_id": "11111111111111111111111111111111",
           "member": "b",
           "compare": "worktree_base",
-          "data_base64": "aGVsbG8K",
-          "content_sha256": "5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03",
-          "complete": true
+          "files": [
+            {
+              "repository": "b",
+              "path": ".env",
+              "status": "modified",
+              "hidden": true
+            },
+            {
+              "repository": "b",
+              "path": "assets/logo.png",
+              "status": "added",
+              "binary": true
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "vendor/big.sql",
+              "status": "added",
+              "too_large": true
+            }
+          ],
+          "next_cursor": "files2",
+          "complete": false,
+          "truncated": true
         }
       },
       "request": {
@@ -1120,7 +1146,8 @@
         "bench_id": "11111111111111111111111111111111",
         "member": "b",
         "compare": "checkpoint_base",
-        "base_checkpoint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        "base_checkpoint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "path": "src/hello.txt"
       }
     },
     {
@@ -1141,7 +1168,8 @@
           "base_checkpoint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
           "data_base64": "aGVsbG8K",
           "content_sha256": "5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03",
-          "complete": true
+          "complete": true,
+          "path": "src/hello.txt"
         }
       },
       "request": {
@@ -1152,7 +1180,8 @@
         "bench_id": "11111111111111111111111111111111",
         "member": "b",
         "compare": "checkpoint_base",
-        "base_checkpoint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        "base_checkpoint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "path": "src/hello.txt"
       },
       "status": 200
     },
@@ -1167,7 +1196,8 @@
         "bench_id": "11111111111111111111111111111111",
         "member": "b",
         "compare": "worktree_checkpoint",
-        "base_checkpoint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        "base_checkpoint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "path": "src/hello.txt"
       }
     },
     {
@@ -1188,7 +1218,8 @@
           "base_checkpoint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
           "data_base64": "aGVsbG8K",
           "content_sha256": "5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03",
-          "complete": true
+          "complete": true,
+          "path": "src/hello.txt"
         }
       },
       "request": {
@@ -1199,7 +1230,8 @@
         "bench_id": "11111111111111111111111111111111",
         "member": "b",
         "compare": "worktree_checkpoint",
-        "base_checkpoint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        "base_checkpoint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "path": "src/hello.txt"
       },
       "status": 200
     },
@@ -1469,6 +1501,83 @@
         "bench_id": "11111111111111111111111111111111"
       },
       "status": 404
+    },
+    {
+      "name": "diff_files_continuation_request",
+      "kind": "request",
+      "body": {
+        "version": "superbench.observation.v1",
+        "operation": "diff",
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "key": "card_task",
+        "bench_id": "11111111111111111111111111111111",
+        "member": "b",
+        "compare": "worktree_base",
+        "cursor": "files2"
+      }
+    },
+    {
+      "name": "diff_files_continuation_response",
+      "kind": "response",
+      "body": {
+        "version": "superbench.observation.v1",
+        "operation": "diff",
+        "ok": true,
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "observed_at": "2026-11-16T01:00:00Z",
+        "expires_at": "2026-11-16T01:05:00Z",
+        "result": {
+          "key": "card_task",
+          "bench_id": "11111111111111111111111111111111",
+          "member": "b",
+          "compare": "worktree_base",
+          "files": [
+            {
+              "repository": "b",
+              "path": "src/old.go",
+              "status": "deleted",
+              "additions": 0,
+              "deletions": 40
+            }
+          ],
+          "complete": true
+        }
+      },
+      "request": {
+        "version": "superbench.observation.v1",
+        "operation": "diff",
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "key": "card_task",
+        "bench_id": "11111111111111111111111111111111",
+        "member": "b",
+        "compare": "worktree_base",
+        "cursor": "files2"
+      },
+      "status": 200
+    },
+    {
+      "name": "error_hidden_path_diff",
+      "kind": "response",
+      "body": {
+        "version": "superbench.observation.v1",
+        "operation": "diff",
+        "ok": false,
+        "error": {
+          "code": "content_unavailable",
+          "message": "Observation unavailable"
+        }
+      },
+      "request": {
+        "version": "superbench.observation.v1",
+        "operation": "diff",
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "key": "card_task",
+        "bench_id": "11111111111111111111111111111111",
+        "member": "b",
+        "compare": "worktree_base",
+        "path": ".env"
+      },
+      "status": 409
     }
   ],
   "invalid": [
@@ -4221,7 +4330,8 @@
           "base_checkpoint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
           "data_base64": "aGVsbG8K",
           "content_sha256": "5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03",
-          "complete": true
+          "complete": true,
+          "path": "src/hello.txt"
         }
       },
       "reason": "identity",
@@ -4233,7 +4343,8 @@
         "bench_id": "11111111111111111111111111111111",
         "member": "b",
         "compare": "worktree_checkpoint",
-        "base_checkpoint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        "base_checkpoint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "path": "src/hello.txt"
       },
       "status": 200
     },
@@ -4256,7 +4367,8 @@
           "content_sha256": "5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03",
           "next_cursor": "more",
           "complete": false,
-          "truncated": true
+          "truncated": true,
+          "path": "src/hello.txt"
         }
       },
       "reason": "diff_truncated",
@@ -4267,7 +4379,8 @@
         "key": "card_task",
         "bench_id": "11111111111111111111111111111111",
         "member": "b",
-        "compare": "worktree_base"
+        "compare": "worktree_base",
+        "path": "src/hello.txt"
       },
       "status": 200
     },
@@ -4321,7 +4434,6 @@
               "at": "2026-11-16T00:40:00Z",
               "kind": "leased",
               "generation": 1,
-              "lease_id": "lease_demo",
               "lease_generation": 1,
               "holder": "Current work run"
             },
@@ -4340,7 +4452,7 @@
               "kind": "archive_refused",
               "generation": 1,
               "detail": {
-                "reason": "pending checkpoint is not confirmed"
+                "reason": "checkpoint_unconfirmed"
               },
               "count": 1318,
               "last_at": "2026-11-16T00:59:00Z"
@@ -4354,7 +4466,6 @@
       "request": {
         "version": "superbench.observation.v1",
         "operation": "timeline",
-        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
         "key": "card_task",
         "bench_id": "11111111111111111111111111111111",
         "limit": 4
@@ -4384,7 +4495,7 @@
               "kind": "archive_refused",
               "generation": 1,
               "detail": {
-                "reason": "pending checkpoint is not confirmed"
+                "reason": "checkpoint_unconfirmed"
               },
               "count": 1318,
               "last_at": "2026-11-16T00:59:00Z"
@@ -4403,7 +4514,6 @@
               "at": "2026-11-16T00:40:00Z",
               "kind": "leased",
               "generation": 1,
-              "lease_id": "lease_demo",
               "lease_generation": 1,
               "holder": "Current work run",
               "count": 2,
@@ -4424,7 +4534,6 @@
       "request": {
         "version": "superbench.observation.v1",
         "operation": "timeline",
-        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
         "key": "card_task",
         "bench_id": "11111111111111111111111111111111",
         "limit": 4
@@ -4454,7 +4563,7 @@
               "kind": "archive_refused",
               "generation": 1,
               "detail": {
-                "reason": "pending checkpoint is not confirmed"
+                "reason": "checkpoint_unconfirmed"
               },
               "count": 1318,
               "last_at": "2026-11-16T00:10:00Z"
@@ -4473,7 +4582,6 @@
               "at": "2026-11-16T00:40:00Z",
               "kind": "leased",
               "generation": 1,
-              "lease_id": "lease_demo",
               "lease_generation": 1,
               "holder": "Current work run"
             },
@@ -4492,7 +4600,6 @@
       "request": {
         "version": "superbench.observation.v1",
         "operation": "timeline",
-        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
         "key": "card_task",
         "bench_id": "11111111111111111111111111111111",
         "limit": 4
@@ -4522,7 +4629,7 @@
               "kind": "archive_refused",
               "generation": 1,
               "detail": {
-                "reason": "pending checkpoint is not confirmed"
+                "reason": "checkpoint_unconfirmed"
               },
               "count": 1318,
               "last_at": "2026-11-16T00:59:00Z"
@@ -4541,7 +4648,6 @@
               "at": "2026-11-16T00:40:00Z",
               "kind": "leased",
               "generation": 1,
-              "lease_id": "lease_demo",
               "lease_generation": 1,
               "holder": "Current work run"
             },
@@ -4560,7 +4666,6 @@
       "request": {
         "version": "superbench.observation.v1",
         "operation": "timeline",
-        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
         "key": "card_task",
         "bench_id": "11111111111111111111111111111111",
         "limit": 4
@@ -4590,7 +4695,7 @@
               "kind": "archive_refused",
               "generation": 1,
               "detail": {
-                "reason": "pending checkpoint is not confirmed"
+                "reason": "checkpoint_unconfirmed"
               },
               "count": 1318,
               "last_at": "2026-11-16T00:59:00Z"
@@ -4608,7 +4713,6 @@
               "at": "2026-11-16T00:40:00Z",
               "kind": "leased",
               "generation": 1,
-              "lease_id": "lease_demo",
               "lease_generation": 1,
               "holder": "Current work run"
             },
@@ -4627,7 +4731,6 @@
       "request": {
         "version": "superbench.observation.v1",
         "operation": "timeline",
-        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
         "key": "card_task",
         "bench_id": "11111111111111111111111111111111",
         "limit": 4
@@ -4657,7 +4760,7 @@
               "kind": "archive_refused",
               "generation": 1,
               "detail": {
-                "reason": "pending checkpoint is not confirmed"
+                "reason": "checkpoint_unconfirmed"
               },
               "count": 1318,
               "last_at": "2026-11-16T00:59:00Z"
@@ -4676,11 +4779,10 @@
               "at": "2026-11-16T00:40:00Z",
               "kind": "leased",
               "generation": 1,
-              "lease_id": "lease_demo",
               "lease_generation": 1,
               "holder": "Current work run",
               "detail": {
-                "reason": "not a refusal"
+                "reason": "other"
               }
             },
             {
@@ -4698,7 +4800,6 @@
       "request": {
         "version": "superbench.observation.v1",
         "operation": "timeline",
-        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
         "key": "card_task",
         "bench_id": "11111111111111111111111111111111",
         "limit": 4
@@ -4728,7 +4829,7 @@
               "kind": "archive_refused",
               "generation": 1,
               "detail": {
-                "reason": "pending checkpoint is not confirmed",
+                "reason": "checkpoint_unconfirmed",
                 "lease_token": "secret"
               },
               "count": 1318,
@@ -4748,7 +4849,6 @@
               "at": "2026-11-16T00:40:00Z",
               "kind": "leased",
               "generation": 1,
-              "lease_id": "lease_demo",
               "lease_generation": 1,
               "holder": "Current work run"
             },
@@ -5217,6 +5317,1423 @@
         }
       },
       "reason": "schema"
+    },
+    {
+      "name": "bytes_without_path",
+      "kind": "response",
+      "body": {
+        "version": "superbench.observation.v1",
+        "operation": "diff",
+        "ok": true,
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "observed_at": "2026-11-16T01:00:00Z",
+        "expires_at": "2026-11-16T01:05:00Z",
+        "result": {
+          "key": "card_task",
+          "bench_id": "11111111111111111111111111111111",
+          "member": "b",
+          "compare": "worktree_base",
+          "data_base64": "aGVsbG8K",
+          "content_sha256": "5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03",
+          "complete": true
+        }
+      },
+      "reason": "diff_list",
+      "request": {
+        "version": "superbench.observation.v1",
+        "operation": "diff",
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "key": "card_task",
+        "bench_id": "11111111111111111111111111111111",
+        "member": "b",
+        "compare": "worktree_base"
+      },
+      "status": 200
+    },
+    {
+      "name": "files_for_one_path",
+      "kind": "response",
+      "body": {
+        "version": "superbench.observation.v1",
+        "operation": "diff",
+        "ok": true,
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "observed_at": "2026-11-16T01:00:00Z",
+        "expires_at": "2026-11-16T01:05:00Z",
+        "result": {
+          "key": "card_task",
+          "bench_id": "11111111111111111111111111111111",
+          "member": "b",
+          "compare": "worktree_base",
+          "files": [
+            {
+              "repository": "b",
+              "path": ".env",
+              "status": "modified",
+              "hidden": true
+            },
+            {
+              "repository": "b",
+              "path": "assets/logo.png",
+              "status": "added",
+              "binary": true
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "vendor/big.sql",
+              "status": "added",
+              "too_large": true
+            }
+          ],
+          "next_cursor": "files2",
+          "complete": false,
+          "truncated": true,
+          "path": "src/main.go"
+        }
+      },
+      "reason": "diff_list",
+      "request": {
+        "version": "superbench.observation.v1",
+        "operation": "diff",
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "key": "card_task",
+        "bench_id": "11111111111111111111111111111111",
+        "member": "b",
+        "compare": "worktree_base",
+        "path": "src/main.go"
+      },
+      "status": 200
+    },
+    {
+      "name": "bytes_on_list_page",
+      "kind": "response",
+      "body": {
+        "version": "superbench.observation.v1",
+        "operation": "diff",
+        "ok": true,
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "observed_at": "2026-11-16T01:00:00Z",
+        "expires_at": "2026-11-16T01:05:00Z",
+        "result": {
+          "key": "card_task",
+          "bench_id": "11111111111111111111111111111111",
+          "member": "b",
+          "compare": "worktree_base",
+          "files": [
+            {
+              "repository": "b",
+              "path": ".env",
+              "status": "modified",
+              "hidden": true
+            },
+            {
+              "repository": "b",
+              "path": "assets/logo.png",
+              "status": "added",
+              "binary": true
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "vendor/big.sql",
+              "status": "added",
+              "too_large": true
+            }
+          ],
+          "next_cursor": "files2",
+          "complete": false,
+          "truncated": true,
+          "data_base64": "aGVsbG8K",
+          "content_sha256": "5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03"
+        }
+      },
+      "reason": "schema"
+    },
+    {
+      "name": "counts_on_hidden_file",
+      "kind": "response",
+      "body": {
+        "version": "superbench.observation.v1",
+        "operation": "diff",
+        "ok": true,
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "observed_at": "2026-11-16T01:00:00Z",
+        "expires_at": "2026-11-16T01:05:00Z",
+        "result": {
+          "key": "card_task",
+          "bench_id": "11111111111111111111111111111111",
+          "member": "b",
+          "compare": "worktree_base",
+          "files": [
+            {
+              "repository": "b",
+              "path": ".env",
+              "status": "modified",
+              "hidden": true,
+              "additions": 1
+            },
+            {
+              "repository": "b",
+              "path": "assets/logo.png",
+              "status": "added",
+              "binary": true
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "vendor/big.sql",
+              "status": "added",
+              "too_large": true
+            }
+          ],
+          "next_cursor": "files2",
+          "complete": false,
+          "truncated": true
+        }
+      },
+      "reason": "hidden",
+      "request": {
+        "version": "superbench.observation.v1",
+        "operation": "diff",
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "key": "card_task",
+        "bench_id": "11111111111111111111111111111111",
+        "member": "b",
+        "compare": "worktree_base"
+      },
+      "status": 200
+    },
+    {
+      "name": "list_truncated_after_first_page",
+      "kind": "response",
+      "body": {
+        "version": "superbench.observation.v1",
+        "operation": "diff",
+        "ok": true,
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "observed_at": "2026-11-16T01:00:00Z",
+        "expires_at": "2026-11-16T01:05:00Z",
+        "result": {
+          "key": "card_task",
+          "bench_id": "11111111111111111111111111111111",
+          "member": "b",
+          "compare": "worktree_base",
+          "files": [
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            }
+          ],
+          "complete": true,
+          "truncated": true
+        }
+      },
+      "reason": "diff_truncated",
+      "request": {
+        "version": "superbench.observation.v1",
+        "operation": "diff",
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "key": "card_task",
+        "bench_id": "11111111111111111111111111111111",
+        "member": "b",
+        "compare": "worktree_base",
+        "cursor": "files2"
+      },
+      "status": 200
+    },
+    {
+      "name": "list_file_unsafe_path",
+      "kind": "response",
+      "body": {
+        "version": "superbench.observation.v1",
+        "operation": "diff",
+        "ok": true,
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "observed_at": "2026-11-16T01:00:00Z",
+        "expires_at": "2026-11-16T01:05:00Z",
+        "result": {
+          "key": "card_task",
+          "bench_id": "11111111111111111111111111111111",
+          "member": "b",
+          "compare": "worktree_base",
+          "files": [
+            {
+              "repository": "b",
+              "path": ".env",
+              "status": "modified",
+              "hidden": true
+            },
+            {
+              "repository": "b",
+              "path": "assets/logo.png",
+              "status": "added",
+              "binary": true
+            },
+            {
+              "repository": "b",
+              "path": "../etc/passwd",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "vendor/big.sql",
+              "status": "added",
+              "too_large": true
+            }
+          ],
+          "next_cursor": "files2",
+          "complete": false,
+          "truncated": true
+        }
+      },
+      "reason": "path",
+      "request": {
+        "version": "superbench.observation.v1",
+        "operation": "diff",
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "key": "card_task",
+        "bench_id": "11111111111111111111111111111111",
+        "member": "b",
+        "compare": "worktree_base"
+      },
+      "status": 200
+    },
+    {
+      "name": "list_over_100_files",
+      "kind": "response",
+      "body": {
+        "version": "superbench.observation.v1",
+        "operation": "diff",
+        "ok": true,
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "observed_at": "2026-11-16T01:00:00Z",
+        "expires_at": "2026-11-16T01:05:00Z",
+        "result": {
+          "key": "card_task",
+          "bench_id": "11111111111111111111111111111111",
+          "member": "b",
+          "compare": "worktree_base",
+          "files": [
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            },
+            {
+              "repository": "b",
+              "path": "src/main.go",
+              "status": "modified",
+              "additions": 12,
+              "deletions": 3
+            }
+          ],
+          "next_cursor": "files2",
+          "complete": false,
+          "truncated": true
+        }
+      },
+      "reason": "schema"
+    },
+    {
+      "name": "refusal_reason_free_text",
+      "kind": "response",
+      "body": {
+        "version": "superbench.observation.v1",
+        "operation": "timeline",
+        "ok": true,
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "observed_at": "2026-11-16T01:00:00Z",
+        "expires_at": "2026-11-16T01:05:00Z",
+        "result": {
+          "key": "card_task",
+          "bench_id": "11111111111111111111111111111111",
+          "coverage": "retained",
+          "dropped": 0,
+          "items": [
+            {
+              "source": "history",
+              "id": 42,
+              "at": "2026-11-16T00:50:00Z",
+              "kind": "archive_refused",
+              "generation": 1,
+              "detail": {
+                "reason": "fatal: could not read from https://git.example/repo.git"
+              },
+              "count": 1318,
+              "last_at": "2026-11-16T00:59:00Z"
+            },
+            {
+              "source": "run",
+              "at": "2026-11-16T00:45:00Z",
+              "run_id": "99999999999999999999999999999999",
+              "outcome": "known",
+              "exit_code": 0,
+              "finished_at": "2026-11-16T00:46:00Z"
+            },
+            {
+              "source": "history",
+              "id": 41,
+              "at": "2026-11-16T00:40:00Z",
+              "kind": "leased",
+              "generation": 1,
+              "lease_generation": 1,
+              "holder": "Current work run"
+            },
+            {
+              "source": "setup",
+              "at": "2026-11-16T00:30:00Z",
+              "outcome": "known",
+              "exit_code": 0
+            }
+          ],
+          "next_cursor": "page2",
+          "complete": false
+        }
+      },
+      "reason": "schema"
+    },
+    {
+      "name": "refusal_without_reason",
+      "kind": "response",
+      "body": {
+        "version": "superbench.observation.v1",
+        "operation": "timeline",
+        "ok": true,
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "observed_at": "2026-11-16T01:00:00Z",
+        "expires_at": "2026-11-16T01:05:00Z",
+        "result": {
+          "key": "card_task",
+          "bench_id": "11111111111111111111111111111111",
+          "coverage": "retained",
+          "dropped": 0,
+          "items": [
+            {
+              "source": "history",
+              "id": 42,
+              "at": "2026-11-16T00:50:00Z",
+              "kind": "archive_refused",
+              "generation": 1,
+              "count": 1318,
+              "last_at": "2026-11-16T00:59:00Z"
+            },
+            {
+              "source": "run",
+              "at": "2026-11-16T00:45:00Z",
+              "run_id": "99999999999999999999999999999999",
+              "outcome": "known",
+              "exit_code": 0,
+              "finished_at": "2026-11-16T00:46:00Z"
+            },
+            {
+              "source": "history",
+              "id": 41,
+              "at": "2026-11-16T00:40:00Z",
+              "kind": "leased",
+              "generation": 1,
+              "lease_generation": 1,
+              "holder": "Current work run"
+            },
+            {
+              "source": "setup",
+              "at": "2026-11-16T00:30:00Z",
+              "outcome": "known",
+              "exit_code": 0
+            }
+          ],
+          "next_cursor": "page2",
+          "complete": false
+        }
+      },
+      "reason": "timeline_detail",
+      "request": {
+        "version": "superbench.observation.v1",
+        "operation": "timeline",
+        "key": "card_task",
+        "bench_id": "11111111111111111111111111111111",
+        "limit": 4
+      },
+      "status": 200
+    },
+    {
+      "name": "phase_change_without_to",
+      "kind": "response",
+      "body": {
+        "version": "superbench.observation.v1",
+        "operation": "timeline",
+        "ok": true,
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "observed_at": "2026-11-16T01:00:00Z",
+        "expires_at": "2026-11-16T01:05:00Z",
+        "result": {
+          "key": "card_task",
+          "bench_id": "11111111111111111111111111111111",
+          "coverage": "retained",
+          "dropped": 0,
+          "items": [
+            {
+              "source": "history",
+              "id": 42,
+              "at": "2026-11-16T00:50:00Z",
+              "kind": "archive_refused",
+              "generation": 1,
+              "detail": {
+                "reason": "checkpoint_unconfirmed"
+              },
+              "count": 1318,
+              "last_at": "2026-11-16T00:59:00Z"
+            },
+            {
+              "source": "run",
+              "at": "2026-11-16T00:45:00Z",
+              "run_id": "99999999999999999999999999999999",
+              "outcome": "known",
+              "exit_code": 0,
+              "finished_at": "2026-11-16T00:46:00Z"
+            },
+            {
+              "source": "history",
+              "id": 41,
+              "at": "2026-11-16T00:40:00Z",
+              "kind": "phase_changed",
+              "generation": 1,
+              "detail": {
+                "from": "prepared"
+              }
+            },
+            {
+              "source": "setup",
+              "at": "2026-11-16T00:30:00Z",
+              "outcome": "known",
+              "exit_code": 0
+            }
+          ],
+          "next_cursor": "page2",
+          "complete": false
+        }
+      },
+      "reason": "timeline_detail",
+      "request": {
+        "version": "superbench.observation.v1",
+        "operation": "timeline",
+        "key": "card_task",
+        "bench_id": "11111111111111111111111111111111",
+        "limit": 4
+      },
+      "status": 200
+    },
+    {
+      "name": "timeline_lease_id",
+      "kind": "response",
+      "body": {
+        "version": "superbench.observation.v1",
+        "operation": "timeline",
+        "ok": true,
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "observed_at": "2026-11-16T01:00:00Z",
+        "expires_at": "2026-11-16T01:05:00Z",
+        "result": {
+          "key": "card_task",
+          "bench_id": "11111111111111111111111111111111",
+          "coverage": "retained",
+          "dropped": 0,
+          "items": [
+            {
+              "source": "history",
+              "id": 42,
+              "at": "2026-11-16T00:50:00Z",
+              "kind": "archive_refused",
+              "generation": 1,
+              "detail": {
+                "reason": "checkpoint_unconfirmed"
+              },
+              "count": 1318,
+              "last_at": "2026-11-16T00:59:00Z"
+            },
+            {
+              "source": "run",
+              "at": "2026-11-16T00:45:00Z",
+              "run_id": "99999999999999999999999999999999",
+              "outcome": "known",
+              "exit_code": 0,
+              "finished_at": "2026-11-16T00:46:00Z"
+            },
+            {
+              "source": "history",
+              "id": 41,
+              "at": "2026-11-16T00:40:00Z",
+              "kind": "leased",
+              "generation": 1,
+              "lease_generation": 1,
+              "holder": "Current work run",
+              "lease_id": "lease_demo"
+            },
+            {
+              "source": "setup",
+              "at": "2026-11-16T00:30:00Z",
+              "outcome": "known",
+              "exit_code": 0
+            }
+          ],
+          "next_cursor": "page2",
+          "complete": false
+        }
+      },
+      "reason": "schema"
+    },
+    {
+      "name": "timeline_cursor_without_snapshot",
+      "kind": "request",
+      "body": {
+        "version": "superbench.observation.v1",
+        "operation": "timeline",
+        "key": "card_task",
+        "bench_id": "11111111111111111111111111111111",
+        "cursor": "page2"
+      },
+      "reason": "timeline_cursor"
+    },
+    {
+      "name": "timeline_snapshot_without_cursor",
+      "kind": "request",
+      "body": {
+        "version": "superbench.observation.v1",
+        "operation": "timeline",
+        "key": "card_task",
+        "bench_id": "11111111111111111111111111111111",
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "reason": "timeline_cursor"
+    },
+    {
+      "name": "ignored_entry_with_size",
+      "kind": "response",
+      "body": {
+        "version": "superbench.observation.v1",
+        "operation": "tree",
+        "ok": true,
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "observed_at": "2026-11-16T01:00:00Z",
+        "expires_at": "2026-11-16T01:05:00Z",
+        "result": {
+          "key": "card_task",
+          "bench_id": "11111111111111111111111111111111",
+          "member": "a",
+          "path": "",
+          "entries": [
+            {
+              "name": ".env",
+              "kind": "file",
+              "readable": false,
+              "hidden": true
+            },
+            {
+              "name": "README.md",
+              "kind": "file",
+              "readable": true,
+              "size": 120
+            },
+            {
+              "name": "node_modules",
+              "kind": "directory",
+              "readable": false,
+              "ignored": true,
+              "size": 4096
+            },
+            {
+              "name": "src",
+              "kind": "directory",
+              "readable": true
+            }
+          ],
+          "complete": true
+        }
+      },
+      "reason": "ignored",
+      "request": {
+        "version": "superbench.observation.v1",
+        "operation": "tree",
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "key": "card_task",
+        "bench_id": "11111111111111111111111111111111",
+        "member": "a",
+        "path": ""
+      },
+      "status": 200
+    },
+    {
+      "name": "ignored_entry_not_directory",
+      "kind": "response",
+      "body": {
+        "version": "superbench.observation.v1",
+        "operation": "tree",
+        "ok": true,
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "observed_at": "2026-11-16T01:00:00Z",
+        "expires_at": "2026-11-16T01:05:00Z",
+        "result": {
+          "key": "card_task",
+          "bench_id": "11111111111111111111111111111111",
+          "member": "a",
+          "path": "",
+          "entries": [
+            {
+              "name": ".env",
+              "kind": "file",
+              "readable": false,
+              "hidden": true
+            },
+            {
+              "name": "README.md",
+              "kind": "file",
+              "readable": true,
+              "size": 120
+            },
+            {
+              "name": "node_modules",
+              "kind": "file",
+              "readable": false,
+              "ignored": true
+            },
+            {
+              "name": "src",
+              "kind": "directory",
+              "readable": true
+            }
+          ],
+          "complete": true
+        }
+      },
+      "reason": "ignored",
+      "request": {
+        "version": "superbench.observation.v1",
+        "operation": "tree",
+        "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "key": "card_task",
+        "bench_id": "11111111111111111111111111111111",
+        "member": "a",
+        "path": ""
+      },
+      "status": 200
     }
   ],
   "lexical": [

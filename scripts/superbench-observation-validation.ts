@@ -136,6 +136,11 @@ const timelineDetail: Record<string, string[]> = {
   checkpoint_recorded: ["members"],
   checkpoint_confirmed: ["members", "commit"],
 };
+// The detail fields a history kind must carry.
+const timelineDetailRequired: Record<string, string[]> = {
+  archive_refused: ["reason"],
+  phase_changed: ["from", "to"],
+};
 function timelineErrors(r: ReadObject): string[] {
   const errors: string[] = [];
   const items = Array.isArray(r.items) ? r.items.map(record) : [];
@@ -168,17 +173,40 @@ function timelineErrors(r: ReadObject): string[] {
       const allowed = timelineDetail[String(item.kind)] ?? [];
       if (Object.keys(record(item.detail)).some((k) => !allowed.includes(k)))
         errors.push("timeline_detail");
+      const detail = record(item.detail);
       if (
-        (item.lease_generation !== undefined) !==
-        (item.lease_id !== undefined)
+        (timelineDetailRequired[String(item.kind)] ?? []).some(
+          (k) => detail[k] === undefined,
+        )
       )
-        errors.push("timeline_lease");
+        errors.push("timeline_detail");
     } else {
       if ((item.outcome === "known") !== (item.exit_code !== undefined))
         errors.push("timeline_outcome");
       if (item.finished_at !== undefined && !(time(item.finished_at) >= at))
         errors.push("time");
     }
+  }
+  return errors;
+}
+// Bytes come only for one path; without a path the result is a paged file list.
+function diffErrors(r: ReadObject, request?: ReadObject): string[] {
+  const errors: string[] = [];
+  const list = r.files !== undefined;
+  if (list !== (request?.path === undefined)) errors.push("diff_list");
+  // A cut list says so on its first page, a cut file on its last.
+  if (r.truncated === true) {
+    if (list ? request?.cursor !== undefined : r.complete !== true)
+      errors.push("diff_truncated");
+  }
+  for (const file of Array.isArray(r.files) ? r.files : []) {
+    const f = record(file);
+    if (!canonicalPath(f.path, false)) errors.push("path");
+    if (
+      f.hidden === true &&
+      (f.additions !== undefined || f.deletions !== undefined)
+    )
+      errors.push("hidden");
   }
   return errors;
 }
@@ -201,6 +229,12 @@ export function observationErrors(
       (body.cursor !== undefined) !== (body.snapshot !== undefined)
     )
       errors.push("inventory_cursor");
+    // A first timeline page is fresh; a continuation names its snapshot and cursor.
+    if (
+      body.operation === "timeline" &&
+      (body.cursor !== undefined) !== (body.snapshot !== undefined)
+    )
+      errors.push("timeline_cursor");
     return errors;
   }
   if (body.ok === false) {
@@ -355,9 +389,14 @@ export function observationErrors(
       // A hidden name is listed with no bytes, no size and never as readable.
       if (e.hidden === true && (e.size !== undefined || e.readable !== false))
         errors.push("hidden");
+      // An ignored directory is one entry, never walked or sized.
+      if (
+        e.ignored === true &&
+        (e.kind !== "directory" || e.size !== undefined)
+      )
+        errors.push("ignored");
     }
-  if (body.operation === "diff" && r.truncated === true && r.complete !== true)
-    errors.push("diff_truncated");
+  if (body.operation === "diff") errors.push(...diffErrors(r, request));
   if (body.operation === "now") {
     errors.push(...heldErrors(r));
     if (
