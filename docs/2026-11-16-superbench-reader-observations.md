@@ -1,10 +1,10 @@
 # SuperBench reader observations
 
-**Status: PROPOSED. Not accepted, enabled or deployed.** This is a separate
+**Status: PROPOSED. Not accepted, enabled or deployed.** It stays proposed until
+SuperBench's web front end (the relay below) is live. This is a separate
 plain-data reader contract, not an amendment of accepted v1 operation bytes,
 grouped v2 operation bytes, cancellation, receipt recovery or the event catalogue.
-The scoped reader ownership boundary remains proposed. No new issuer, audience,
-reader credential, terminal/write grant or network proxy is implemented here.
+No terminal/write grant is defined here.
 
 Canonical addresses:
 
@@ -12,33 +12,72 @@ Canonical addresses:
 - `schemas/superbench/observation-response.v1.json`
 - `fixtures/superbench-api/observations.json` (structural/semantic/lexical cases)
 - `fixtures/superbench-api/observation-producer-scenarios.json` (unexecuted runtime obligations)
+- `schemas/superbench/web-session-request.v1.json`, `web-session-response.v1.json`,
+  `web-config-response.v1.json` and `fixtures/superbench-api/web-sessions.json` (web sign-in)
 
 The test adapter validates shared data. It is not an authorizer, snapshot store,
 filesystem reader, checkpoint-history producer or live consumer.
 
 ## Authority and transport prerequisites
 
-The proposed local crossing is a separate POST `/v1/observations` on an explicitly
-opted-in host-local Unix reader service, kernel peer authenticated. No existing
-producer enables that route. Every request needs configured read authority for
-its selected bench; content needs explicitly configured member/read-kind/path
-policy in addition to inventory permission. Neither UID claims nor a snapshot
-identifier/cursor authorize a read. Recheck current policy before publication,
-including after asynchronous work. Denied and out-of-scope resources return the
-same forbidden result before existence disclosure. Do not read/migrate an engine
-database directly from a consumer.
+Observations travel as `POST /v2/web/observe` on `benchd`'s existing Unix socket,
+kernel peer authenticated. The body is the request schema, unchanged and closed;
+the web session travels in the header `Superbench-Web-Session`. Only the one
+configured relay uid (the web front end, `bench-web`) may call `/v2/web/*`; any
+other peer is refused 403 before the body is read. With the web front end off, no
+`/v2/web/` route answers (404). The relay is not a principal and holds no grants:
+`benchd` decides every call for the principal bound to the session, rechecking that
+principal's current watch grants (mode `read`) on every call, including after
+asynchronous work, so a grant removed while a page is open ends the view on the
+next call. Neither UID claims nor a snapshot identifier/cursor authorize a read. A
+bench outside the viewer's grants and a bench that does not exist return the same
+`not_found` reply, byte for byte, through the same code path. Do not read/migrate
+an engine database directly from a consumer.
 
-Browser/network access requires an owner-approved Organization resource audience,
-entitlement and client registration, plus SuperBench membership, scope, host
-routing and session policy. This reader proposal does not define or provision
-those authorities. Never borrow another product's token, expose a legacy Unix
-socket through TCP or treat loopback as user authentication. Reader deployment
-must preserve accepted lifecycle ownership and keep write authority separate.
+The separate `/v1/observations` reader service this document proposed earlier is
+**withdrawn**; no producer implemented it.
+
+### Web sessions
+
+The relay signs a viewer in with `POST /v2/web/sessions`. The header
+`Superbench-Web-Source` is required: the viewer's IP literal as the relay saw it
+(IPv4 dotted or IPv6 without brackets, at most 45 characters), recorded as the
+session's source. The body is `superbench.web-session.v1` and names exactly one
+way:
+
+- `oidc {issuer, id_token, nonce}`: the name of a configured issuer, the ID token
+  the authorization code flow (with PKCE) returned, at most 16 KiB, and the nonce
+  the relay sent. `benchd` verifies the token for the issuer's web client ID (the
+  CLI's audience is not accepted for the web) and the nonce, with the same replay
+  set as the SSH door, and maps the claims to a principal exactly as for SSH.
+- `key_login {code}`: a one-time code from the listed-key web login, 32 random
+  bytes in base64url (43 characters), single use, valid 60 seconds.
+
+The reply (`web_session`) carries the opaque `session` handle, the `principal`,
+`expires_at` and `grants_until`. Sessions end after 30 minutes idle or 8 hours in
+all; grants from an issuer last at most 15 minutes from the token's verification,
+and the relay signs in again quietly to renew them. A renewal is a sign-in POST
+that also carries a valid `Superbench-Web-Session` header: when the new identity
+maps to the same principal, the session keeps its handle and gets a new
+`grants_until`, with no new count against the per-principal cap; for a different
+principal it is refused (`forbidden`) and the session is unchanged. Listed-key sessions are
+rechecked against the key list on every call. At most 64 sessions are open on a
+host and 8 per principal. `benchd` holds them in memory, so a restart ends them.
+`DELETE /v2/web/sessions` (handle in the header) ends one (`web_session_end`).
+`POST /v2/web/config` returns the issuers a viewer may use, with public values
+only: `name`, `issuer`, `authorization_endpoint`, `token_endpoint`, `client_id`.
+`remote_status` lists open web sessions as `web_sessions` (principal, method,
+source, started_at; never a handle) and the feature `web` while it is on.
+
+A token refused is `invalid_token` (401, message `token not accepted`); full caps
+are `unavailable` (503). Never borrow another product's token or treat loopback as
+user authentication. Reader deployment must preserve accepted lifecycle ownership
+and keep write authority separate.
 
 ## Envelope and limits
 
 Requests use `version: "superbench.observation.v1"` and one of `inventory`,
-`checkpoints`, `tree`, `file`, `diff`, `log`. All are reads: there is no growth
+`now`, `host`, `timeline`, `checkpoints`, `tree`, `file`, `diff`, `log`. All are reads: there is no growth
 request ID, lease token, claimed UID/org/role, arbitrary root, revision expression,
 command, administrative stop or attachment operation. Closed schemas reject
 unknown fields. Decode at most 64 KiB, strict UTF-8/Unicode scalars, no duplicate
@@ -61,7 +100,9 @@ Snapshot storage has an independently bounded capacity/TTL; refusal at capacity
 must not expire a lease or delete core checkpoints/history/receipts. A cursor is
 opaque, at most 256 ASCII characters and bound server-side to this snapshot,
 operation, scope and page position. First inventory has neither cursor nor
-snapshot; a continuation has both. Other reads identify the snapshot. All pages
+snapshot; a continuation has both. A first `timeline` page is the same: fresh,
+without snapshot or cursor; its continuation names both. `now` and `host` may name
+a snapshot or start a fresh observation without one. Other reads identify the snapshot. All pages
 must refer to the same authorized observed set and declare `complete`; paginated
 results have `next_cursor` exactly when incomplete. At most 100 rows/entries per
 page, and a smaller response may be required by the byte limit. No silent
@@ -73,7 +114,8 @@ operation. They carry no content, snapshot/grant or raw request. Generic message
 never include paths, URLs, credentials or private backing errors. HTTP mapping:
 invalid_request 400, forbidden 403, not_found 404, stale_snapshot 409,
 content_unavailable 409, snapshot_expired 410, unavailable 503. Malformed input
-has no trusted operation. Authorization precedes resource existence reporting.
+has no trusted operation. Authorization precedes resource existence reporting:
+out of scope and missing are the same `not_found`.
 
 ## Inventory and checkpoint history
 
@@ -89,6 +131,12 @@ Each available observation is a safe nonnegative integer. These are observed
 measurements, not reserved free space or capacity promises. `holder` has logical
 `name`, `source` (local/run/agent/unknown), untrusted `display`, optional `run` and
 `agent` identifiers. Held availability requires a holder; unleased has none.
+An item may carry `held_since` (`{status: known, at}` or `{status: unknown}`: the
+time of the current lease's `leased` event, unknown when the lease predates
+recorded history), `known` only while held, and `needs_person`, the reasons the
+bench needs a person (`archive_refused`, `held_for_reconciliation`,
+`setup_failed`, `over_quota`, each with an optional `since`). A producer that does
+not yet judge them sends `needs_person: []`.
 A run/agent source requires its corresponding logical identifier; use local or
 unknown when that association is not available. The display is not proof that the principal exists or a process is alive, nor
 does it grant authority. No repository URLs, physical/local/log paths, holder token,
@@ -115,6 +163,48 @@ invented timestamp. Observation time is never checkpoint creation time. Do not
 construct service-confirmed history from Git reflogs, remote enumeration or UI
 sample events. Duplicate evidence IDs within a snapshot are invalid.
 
+`timeline` binds key plus bench ID and returns the bench's recorded history
+merged with its saved runs and setup receipts, newest first (history `id`s
+descending). It supersedes `checkpoints` for a producer that records bench
+history; such a producer reports `retained` coverage. Each item has a `source`:
+
+- `history`: `id`, `at`, `kind` (one of `history_started`, `created`, `recovered`,
+  `setup_completed`, `ready`, `archived`, `reclaimed`, `reaped`, `phase_changed`,
+  `leased`, `lease_renewed`, `stop_requested`, `released`, `checkpoint_recorded`,
+  `checkpoint_confirmed`, `archive_refused`), the bench `generation`, optional
+  `lease_generation`, `holder` (untrusted display) and `detail` (closed: `reason`,
+  required for `archive_refused`; `from` and `to`, both required for
+  `phase_changed`; `commit` for `recovered`; `members {name, commit}` for the
+  checkpoint kinds, or `commit` for a scalar confirmation). No lease ID is shown.
+  A refusal's `reason` is a code, never text: `unmerged`, `checkpoint_unconfirmed`,
+  `workspace_unreadable`, `mirror_unavailable` or `other`. The producer maps its
+  refusal errors to these codes and anything unmapped to `other`; raw error text
+  (paths, Git output, URLs) never leaves the host. Identical consecutive refusals fold into one
+  `archive_refused` row with `count` and `last_at` (never before `at`); no other
+  kind folds. The first event of a bench upgraded from before history is
+  `history_started`: nothing older is reconstructed.
+- `run`: `run_id`, `at`, optional `finished_at`, and `outcome`, with `exit_code`
+  exactly when the outcome is `known`.
+- `setup`: a setup receipt: `at`, `outcome` and `exit_code` as for a run, optional
+  `run_id`.
+
+`coverage` is `retained` or `unavailable` (no items); `dropped` counts history rows
+beyond the producer's cap. Paging is as above. People watching a bench are not
+timeline items in this version; they arrive with the live work (the terminal
+mirror and `bench attach`).
+
+`now` binds key plus bench ID and returns the bench's present state: `phase`,
+`availability`, `holder` (exactly when held), `held_since`, `last_write` (time of
+the latest input on a writer session; `unknown` until measured, and after a
+restart), the latest confirmed `checkpoint` with `checkpoint_confirmed_at`,
+`pending_checkpoint`, `terminal_live` (false until a terminal mirror exists) and
+`needs_person`.
+
+`host` returns the host's `host {id, label}`, `disk {used, available, total}` byte
+observations and the counts `benches` and `benches_held` (never more held than
+benches). Only a principal with a host-wide watch grant may read it; anyone else
+gets the same `not_found` as an unknown bench.
+
 ## Files, diffs and captured logs
 
 Content requests bind snapshot/key/bench ID plus registered logical member (a
@@ -123,7 +213,14 @@ member-relative names, at most 1024 UTF-8 bytes. Root listing alone uses empty
 path. Reject absolute/drive/backslash/control/NUL, empty/dot/parent components and
 case-insensitive `.git` control components. Do not URL-decode a path or expand
 pathspecs/revisions. Do not disclose symlink targets; tree can show a symlink as
-unreadable, never follow it. Directory entry names are single components.
+unreadable, never follow it. A requested path with a symlink in any component is
+`content_unavailable`. Directory entry names are single components.
+
+A tree entry whose name matches the host's secret patterns (by default `.env`,
+`.env.*`, `*.pem`, `*.key`, `id_*`, matched against every path component) carries
+`hidden: true`, `readable: false` and no `size`; `file` and `diff` never return its
+bytes: asking for one is `content_unavailable`. A git-ignored directory is one
+entry with `kind: directory`, `ignored: true` and no `size`, and is never walked.
 
 A producer must verify registered physical root/common mirror identities and use
 bounded non-following descriptor-relative reads, rejecting replaced parents,
@@ -134,11 +231,28 @@ run hooks/external diff helpers, acquire leases, migrate, or create/delete sourc
 files during reads. Generic schema validation does not prove these filesystem
 properties. File content (including ignored/untracked content) is default-denied
 unless explicitly authorized by content policy; this is not a secret-free claim.
+On the web transport that policy is the viewer's watch grant plus the hidden
+patterns above.
 
 `file` returns requested offset, total snapshot bytes, `data_base64`, SHA-256 of
-the exact decoded chunk, and whether the range reached EOF. `diff` uses an
-explicit checkpoint evidence ID from this snapshot as its base; the producer
-resolves exact member commits internally, never arbitrary refs. It returns
+the exact decoded chunk, and whether the range reached EOF. `diff` takes an
+optional `compare`: `worktree_base` (working tree against the base branch),
+`checkpoint_base` (the checkpoint against the base branch) or `worktree_checkpoint`
+(working tree against the checkpoint, the meaning when `compare` is absent).
+`base_checkpoint`, an explicit checkpoint evidence ID from this snapshot, is
+required except for `worktree_base`, which refuses it. The producer resolves exact
+member commits internally, never arbitrary refs. The result echoes `compare`.
+
+Without `path`, `diff` is the changes list: a paged `files` list (at most 100 per
+page, the snapshot and cursor rules above) of closed entries `{repository, path,
+status}` (`added`, `modified`, `deleted` or `renamed`) with optional `binary`,
+`too_large`, `additions` and `deletions`, and no bytes. A path matching the secret
+patterns is listed with `hidden: true` and no counts. When the 2 000-file limit
+cuts the list, its first page says `truncated: true`.
+
+With `path`, `diff` returns that one file's bytes and echoes `path`; a file cut at
+2 MiB says `truncated: true` on its last page. A hidden path is
+`content_unavailable`. It returns
 bounded literal diff bytes with chunk digest/cursor and no executable commands.
 Each chunk is at most 64 KiB decoded; canonical base64 and hash must match. Do not
 truncate hidden bytes without an explicit next page/range. Binary data can be

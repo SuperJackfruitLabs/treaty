@@ -2238,6 +2238,55 @@
             "watchers"
           ]
         }
+      },
+      "open web sessions": {
+        "version": "superbench.remote.v1",
+        "operation": "remote_status",
+        "ok": true,
+        "result": {
+          "address": "10.0.0.5:2222",
+          "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+          "remote": [],
+          "certificates": [],
+          "sessions": [],
+          "features": [
+            "labels",
+            "watchers",
+            "web"
+          ],
+          "web_sessions": [
+            {
+              "principal": "ada@example.com",
+              "method": "oidc",
+              "source": "192.0.2.10",
+              "started_at": "2026-12-03T10:00:00Z"
+            },
+            {
+              "principal": "ada",
+              "method": "key",
+              "source": "192.0.2.11",
+              "started_at": "2026-12-03T10:05:00Z"
+            }
+          ]
+        }
+      },
+      "no web sessions": {
+        "version": "superbench.remote.v1",
+        "operation": "remote_status",
+        "ok": true,
+        "result": {
+          "address": "10.0.0.5:2222",
+          "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+          "remote": [],
+          "certificates": [],
+          "sessions": [],
+          "features": [
+            "labels",
+            "watchers",
+            "web"
+          ],
+          "web_sessions": []
+        }
       }
     },
     "invalid": [
@@ -2883,6 +2932,142 @@
             "features": [
               "labels",
               "watchers"
+            ]
+          }
+        }
+      },
+      {
+        "name": "web session carries its handle",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "remote_status",
+          "ok": true,
+          "result": {
+            "address": "10.0.0.5:2222",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "remote": [],
+            "certificates": [],
+            "sessions": [],
+            "features": [
+              "labels",
+              "watchers",
+              "web"
+            ],
+            "web_sessions": [
+              {
+                "principal": "ada@example.com",
+                "method": "oidc",
+                "source": "192.0.2.10",
+                "started_at": "2026-12-03T10:00:00Z",
+                "session": "sssssssssssssssssssssssssssssssssssssssssss"
+              },
+              {
+                "principal": "ada",
+                "method": "key",
+                "source": "192.0.2.11",
+                "started_at": "2026-12-03T10:05:00Z"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "web session unknown method",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "remote_status",
+          "ok": true,
+          "result": {
+            "address": "10.0.0.5:2222",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "remote": [],
+            "certificates": [],
+            "sessions": [],
+            "features": [
+              "labels",
+              "watchers",
+              "web"
+            ],
+            "web_sessions": [
+              {
+                "principal": "ada@example.com",
+                "method": "password",
+                "source": "192.0.2.10",
+                "started_at": "2026-12-03T10:00:00Z"
+              },
+              {
+                "principal": "ada",
+                "method": "key",
+                "source": "192.0.2.11",
+                "started_at": "2026-12-03T10:05:00Z"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "web session without started_at",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "remote_status",
+          "ok": true,
+          "result": {
+            "address": "10.0.0.5:2222",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "remote": [],
+            "certificates": [],
+            "sessions": [],
+            "features": [
+              "labels",
+              "watchers",
+              "web"
+            ],
+            "web_sessions": [
+              {
+                "principal": "ada@example.com",
+                "method": "oidc",
+                "source": "192.0.2.10"
+              },
+              {
+                "principal": "ada",
+                "method": "key",
+                "source": "192.0.2.11",
+                "started_at": "2026-12-03T10:05:00Z"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "web session source not an IP literal",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "remote_status",
+          "ok": true,
+          "result": {
+            "address": "10.0.0.5:2222",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "remote": [],
+            "certificates": [],
+            "sessions": [],
+            "features": [
+              "labels",
+              "watchers",
+              "web"
+            ],
+            "web_sessions": [
+              {
+                "principal": "ada@example.com",
+                "method": "oidc",
+                "source": "bench.example.com",
+                "started_at": "2026-12-03T10:00:00Z"
+              },
+              {
+                "principal": "ada",
+                "method": "key",
+                "source": "192.0.2.11",
+                "started_at": "2026-12-03T10:05:00Z"
+              }
             ]
           }
         }

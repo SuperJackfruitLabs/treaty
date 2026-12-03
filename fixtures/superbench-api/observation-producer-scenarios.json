@@ -89,6 +89,42 @@
     {
       "name": "consumer_conformance",
       "assertion": "Run same shared corpus and actual authenticated bounded filesystem tests before enabling a consuming viewer; fixture rendering is not that evidence."
+    },
+    {
+      "name": "relay_has_no_grants",
+      "assertion": "Only the configured relay uid may call /v2/web/*; every other peer is refused 403 before the body is read. The relay itself holds no grants: each observation is decided for the principal bound to the Superbench-Web-Session header, re-checked against current grants on every call."
+    },
+    {
+      "name": "no_access_indistinguishable",
+      "assertion": "A bench outside the viewer's grants and a key that does not exist take the same code path and return the same not_found reply, byte for byte."
+    },
+    {
+      "name": "host_scope_only",
+      "assertion": "host answers only for a principal holding a host-wide watch grant; anyone else gets the same not_found as an unknown bench, and inventory carries no host totals."
+    },
+    {
+      "name": "hidden_names_never_served",
+      "assertion": "A name matching the host's secret patterns in any path component is listed with hidden true and no size; file and diff never return its bytes, including through a symlink in any component of the requested path."
+    },
+    {
+      "name": "ignored_directory_not_walked",
+      "assertion": "A git-ignored directory is one tree entry with ignored true and is never walked or sized."
+    },
+    {
+      "name": "hostile_names_are_data",
+      "assertion": "Paths reach git and the reader only as data (stdin, NUL-terminated), never in a command string; names with newlines, quotes, $() or a leading - change no command."
+    },
+    {
+      "name": "diff_limits_declared",
+      "assertion": "A diff cut at the producer's per-file or per-list limit says truncated on its last page; it never silently drops files or bytes."
+    },
+    {
+      "name": "timeline_from_recorded_history",
+      "assertion": "timeline merges recorded bench history, saved runs and setup receipts newest first; it reports dropped rows and history_started, and never reconstructs events from Git or invents times."
+    },
+    {
+      "name": "unknown_until_measured",
+      "assertion": "now reports last_write and held_since as unknown until the producer has measured them, and terminal_live false until a terminal mirror exists; never a substituted time."
     }
   ]
 }
