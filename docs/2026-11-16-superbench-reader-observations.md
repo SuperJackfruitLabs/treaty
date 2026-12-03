@@ -39,8 +39,11 @@ The separate `/v1/observations` reader service this document proposed earlier is
 
 ### Web sessions
 
-The relay signs a viewer in with `POST /v2/web/sessions`, a
-`superbench.web-session.v1` body naming exactly one way:
+The relay signs a viewer in with `POST /v2/web/sessions`. The header
+`Superbench-Web-Source` is required: the viewer's IP literal as the relay saw it
+(IPv4 dotted or IPv6 without brackets, at most 45 characters), recorded as the
+session's source. The body is `superbench.web-session.v1` and names exactly one
+way:
 
 - `oidc {issuer, id_token, nonce}`: the name of a configured issuer, the ID token
   the authorization code flow (with PKCE) returned, at most 16 KiB, and the nonce
@@ -53,7 +56,11 @@ The relay signs a viewer in with `POST /v2/web/sessions`, a
 The reply (`web_session`) carries the opaque `session` handle, the `principal`,
 `expires_at` and `grants_until`. Sessions end after 30 minutes idle or 8 hours in
 all; grants from an issuer last at most 15 minutes from the token's verification,
-and the relay signs in again quietly to renew them. Listed-key sessions are
+and the relay signs in again quietly to renew them. A renewal is a sign-in POST
+that also carries a valid `Superbench-Web-Session` header: when the new identity
+maps to the same principal, the session keeps its handle and gets a new
+`grants_until`, with no new count against the per-principal cap; for a different
+principal it is refused (`forbidden`) and the session is unchanged. Listed-key sessions are
 rechecked against the key list on every call. At most 64 sessions are open on a
 host and 8 per principal. `benchd` holds them in memory, so a restart ends them.
 `DELETE /v2/web/sessions` (handle in the header) ends one (`web_session_end`).
@@ -93,8 +100,9 @@ Snapshot storage has an independently bounded capacity/TTL; refusal at capacity
 must not expire a lease or delete core checkpoints/history/receipts. A cursor is
 opaque, at most 256 ASCII characters and bound server-side to this snapshot,
 operation, scope and page position. First inventory has neither cursor nor
-snapshot; a continuation has both. `now` and `host` may name a snapshot or start
-a fresh observation without one. Other reads identify the snapshot. All pages
+snapshot; a continuation has both. A first `timeline` page is the same: fresh,
+without snapshot or cursor; its continuation names both. `now` and `host` may name
+a snapshot or start a fresh observation without one. Other reads identify the snapshot. All pages
 must refer to the same authorized observed set and declare `complete`; paginated
 results have `next_cursor` exactly when incomplete. At most 100 rows/entries per
 page, and a smaller response may be required by the byte limit. No silent
@@ -164,10 +172,14 @@ history; such a producer reports `retained` coverage. Each item has a `source`:
   `setup_completed`, `ready`, `archived`, `reclaimed`, `reaped`, `phase_changed`,
   `leased`, `lease_renewed`, `stop_requested`, `released`, `checkpoint_recorded`,
   `checkpoint_confirmed`, `archive_refused`), the bench `generation`, optional
-  `lease_id` with `lease_generation`, `holder` (untrusted display) and `detail`
-  (closed: `reason` for `archive_refused`; `from` and `to` for `phase_changed`;
-  `commit` for `recovered`; `members {name, commit}` for the checkpoint kinds, or
-  `commit` for a scalar confirmation). Identical consecutive refusals fold into one
+  `lease_generation`, `holder` (untrusted display) and `detail` (closed: `reason`,
+  required for `archive_refused`; `from` and `to`, both required for
+  `phase_changed`; `commit` for `recovered`; `members {name, commit}` for the
+  checkpoint kinds, or `commit` for a scalar confirmation). No lease ID is shown.
+  A refusal's `reason` is a code, never text: `unmerged`, `checkpoint_unconfirmed`,
+  `workspace_unreadable`, `mirror_unavailable` or `other`. The producer maps its
+  refusal errors to these codes and anything unmapped to `other`; raw error text
+  (paths, Git output, URLs) never leaves the host. Identical consecutive refusals fold into one
   `archive_refused` row with `count` and `last_at` (never before `at`); no other
   kind folds. The first event of a bench upgraded from before history is
   `history_started`: nothing older is reconstructed.
@@ -177,7 +189,9 @@ history; such a producer reports `retained` coverage. Each item has a `source`:
   `run_id`.
 
 `coverage` is `retained` or `unavailable` (no items); `dropped` counts history rows
-beyond the producer's cap. Paging is as above.
+beyond the producer's cap. Paging is as above. People watching a bench are not
+timeline items in this version; they arrive with the live work (the terminal
+mirror and `bench attach`).
 
 `now` binds key plus bench ID and returns the bench's present state: `phase`,
 `availability`, `holder` (exactly when held), `held_since`, `last_write` (time of
@@ -205,8 +219,8 @@ unreadable, never follow it. A requested path with a symlink in any component is
 A tree entry whose name matches the host's secret patterns (by default `.env`,
 `.env.*`, `*.pem`, `*.key`, `id_*`, matched against every path component) carries
 `hidden: true`, `readable: false` and no `size`; `file` and `diff` never return its
-bytes. A git-ignored directory is one entry with `ignored: true` and is never
-walked.
+bytes: asking for one is `content_unavailable`. A git-ignored directory is one
+entry with `kind: directory`, `ignored: true` and no `size`, and is never walked.
 
 A producer must verify registered physical root/common mirror identities and use
 bounded non-following descriptor-relative reads, rejecting replaced parents,
@@ -227,10 +241,18 @@ optional `compare`: `worktree_base` (working tree against the base branch),
 (working tree against the checkpoint, the meaning when `compare` is absent).
 `base_checkpoint`, an explicit checkpoint evidence ID from this snapshot, is
 required except for `worktree_base`, which refuses it. The producer resolves exact
-member commits internally, never arbitrary refs. An optional `path` narrows the
-diff to one file; the result echoes `compare` and `path`. A diff cut at the
-producer's limits (2 MiB per file, 2 000 files) says `truncated: true` on its last
-page. It returns
+member commits internally, never arbitrary refs. The result echoes `compare`.
+
+Without `path`, `diff` is the changes list: a paged `files` list (at most 100 per
+page, the snapshot and cursor rules above) of closed entries `{repository, path,
+status}` (`added`, `modified`, `deleted` or `renamed`) with optional `binary`,
+`too_large`, `additions` and `deletions`, and no bytes. A path matching the secret
+patterns is listed with `hidden: true` and no counts. When the 2 000-file limit
+cuts the list, its first page says `truncated: true`.
+
+With `path`, `diff` returns that one file's bytes and echoes `path`; a file cut at
+2 MiB says `truncated: true` on its last page. A hidden path is
+`content_unavailable`. It returns
 bounded literal diff bytes with chunk digest/cursor and no executable commands.
 Each chunk is at most 64 KiB decoded; canonical base64 and hash must match. Do not
 truncate hidden bytes without an explicit next page/range. Binary data can be
