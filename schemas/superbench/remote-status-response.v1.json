@@ -164,8 +164,9 @@
         },
         "source": {
           "type": "string",
-          "minLength": 1,
-          "maxLength": 128
+          "minLength": 2,
+          "maxLength": 45,
+          "pattern": "^(?:[0-9]{1,3}(?:\\.[0-9]{1,3}){3}|[0-9A-Fa-f.]*:[0-9A-Fa-f:.]*:[0-9A-Fa-f.]*)$"
         },
         "started_at": {
           "type": "string",

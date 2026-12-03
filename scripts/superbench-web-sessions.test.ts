@@ -79,3 +79,29 @@ test("every closed object in the web session contracts refuses unknown fields", 
   for (const [, path] of sets) walk(read(path), path);
   expect(open).toEqual([]);
 });
+
+// Superbench-Web-Source travels as a header, so its shape is $defs/source of the request.
+const source = new Validator(
+  {
+    $schema: "https://json-schema.org/draft/2020-12/schema",
+    ...read("schemas/superbench/web-session-request.v1.json").$defs.source,
+  },
+  "2020-12",
+  false,
+);
+const sources = casesOf("source");
+for (const [name, value] of Object.entries(sources.valid))
+  test(`web source accepts ${name}`, () => {
+    expect(source.validate(value).errors).toEqual([]);
+  });
+for (const { name, why, body } of sources.invalid)
+  test(`web source refuses ${name} (${why})`, () => {
+    expect(source.validate(body).valid).toBe(false);
+  });
+
+test("the status row's source has the header's shape", () => {
+  const status = read("schemas/superbench/remote-status-response.v1.json");
+  expect(status.$defs.webSession.properties.source).toEqual(
+    read("schemas/superbench/web-session-request.v1.json").$defs.source,
+  );
+});

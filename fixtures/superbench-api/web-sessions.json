@@ -470,5 +470,40 @@
         }
       }
     ]
+  },
+  "source": {
+    "valid": {
+      "ipv4": "192.0.2.10",
+      "ipv6": "2001:db8::1",
+      "ipv6 loopback": "::1",
+      "longest ipv6": "ffff:ffff:ffff:ffff:ffff:ffff:255.255.255.255"
+    },
+    "invalid": [
+      {
+        "name": "bracketed ipv6",
+        "why": "an IP literal without brackets",
+        "body": "[2001:db8::1]"
+      },
+      {
+        "name": "with port",
+        "why": "an address, not ip:port",
+        "body": "192.0.2.10:443"
+      },
+      {
+        "name": "host name",
+        "why": "an IP literal, not a name",
+        "body": "bench.example.com"
+      },
+      {
+        "name": "empty",
+        "why": "required",
+        "body": ""
+      },
+      {
+        "name": "over 45 characters",
+        "why": "at most 45 characters",
+        "body": "ffff:00000000000000000000000000000000000000000"
+      }
+    ]
   }
 }
