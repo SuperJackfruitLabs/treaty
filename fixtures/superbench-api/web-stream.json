@@ -120,7 +120,7 @@
     "valid": {
       "bytes after the first call": {
         "version": "superbench.web-stream.v1",
-        "cursor": 18,
+        "cursor": 17,
         "start": 0,
         "gap": false,
         "data": "JCBtYWtlIHRlc3QNCm9rDQo=",
@@ -134,7 +134,7 @@
       },
       "gap after the ring moved on": {
         "version": "superbench.web-stream.v1",
-        "cursor": 900000,
+        "cursor": 637873,
         "start": 637856,
         "gap": true,
         "data": "JCBtYWtlIHRlc3QNCm9rDQo=",

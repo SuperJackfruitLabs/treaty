@@ -115,3 +115,15 @@ test("a refusal names one of the five codes and a success carries no ok", () => 
   ]);
   expect(schema.oneOf[0].properties.ok).toBeUndefined();
 });
+
+test("every valid success reply has cursor minus start equal to its data length", () => {
+  const successes = Object.entries(casesOf("response").valid).filter(
+    ([, b]) => !Object.hasOwn(Object(b), "ok"),
+  );
+  expect(successes.length).toBeGreaterThan(0);
+  for (const [name, b] of successes) {
+    const { cursor, start, data } = Object(b);
+    const bytes = Buffer.from(String(data), "base64").length;
+    expect([name, Number(cursor) - Number(start)]).toEqual([name, bytes]);
+  }
+});
