@@ -69,8 +69,8 @@ test("every closed object in the web stream contracts refuses unknown fields", (
 });
 
 test("the reply's data limit is 256 KiB raw as base64", () => {
-  const max = read("schemas/superbench/web-stream-response.v1.json").properties
-    .data.maxLength;
+  const max = read("schemas/superbench/web-stream-response.v1.json").oneOf[0]
+    .properties.data.maxLength;
   expect(max).toBe(Math.ceil((256 << 10) / 3) * 4);
 });
 
@@ -98,6 +98,32 @@ test("a reply over 256 KiB fails on length alone", () => {
   const data = Buffer.alloc(262147).toString("base64");
   expect(data.length).toBe(349532);
   const schema = read("schemas/superbench/web-stream-response.v1.json");
-  expect(new RegExp(schema.properties.data.pattern).test(data)).toBe(true);
+  expect(new RegExp(schema.oneOf[0].properties.data.pattern).test(data)).toBe(
+    true,
+  );
   expect(response.validate(reply(data)).valid).toBe(false);
+});
+
+test("a refusal names one of the five codes and a success carries no ok", () => {
+  const schema = read("schemas/superbench/web-stream-response.v1.json");
+  expect(schema.oneOf[1].properties.error.properties.code.enum).toEqual([
+    "invalid_request",
+    "forbidden",
+    "not_found",
+    "unavailable",
+    "busy",
+  ]);
+  expect(schema.oneOf[0].properties.ok).toBeUndefined();
+});
+
+test("every valid success reply has cursor minus start equal to its data length", () => {
+  const successes = Object.entries(casesOf("response").valid).filter(
+    ([, b]) => !Object.hasOwn(Object(b), "ok"),
+  );
+  expect(successes.length).toBeGreaterThan(0);
+  for (const [name, b] of successes) {
+    const { cursor, start, data } = Object(b);
+    const bytes = Buffer.from(String(data), "base64").length;
+    expect([name, Number(cursor) - Number(start)]).toEqual([name, bytes]);
+  }
 });
