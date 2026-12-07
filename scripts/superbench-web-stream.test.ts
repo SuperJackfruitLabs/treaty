@@ -73,3 +73,31 @@ test("the reply's data limit is 256 KiB raw as base64", () => {
     .data.maxLength;
   expect(max).toBe(Math.ceil((256 << 10) / 3) * 4);
 });
+
+// The size bound is tested here, not with a fixture blob.
+const response = new Validator(
+  read("schemas/superbench/web-stream-response.v1.json"),
+  "2020-12",
+  false,
+);
+const reply = (data: string) => ({
+  version: "superbench.web-stream.v1",
+  cursor: 0,
+  start: 0,
+  gap: false,
+  data,
+  live: true,
+  watchers: { count: 0, principals: [] },
+});
+test("a reply carrying 256 KiB raw validates", () => {
+  const data = Buffer.alloc(262144).toString("base64");
+  expect(data.length).toBe(349528);
+  expect(response.validate(reply(data)).errors).toEqual([]);
+});
+test("a reply over 256 KiB fails on length alone", () => {
+  const data = Buffer.alloc(262147).toString("base64");
+  expect(data.length).toBe(349532);
+  const schema = read("schemas/superbench/web-stream-response.v1.json");
+  expect(new RegExp(schema.properties.data.pattern).test(data)).toBe(true);
+  expect(response.validate(reply(data)).valid).toBe(false);
+});
