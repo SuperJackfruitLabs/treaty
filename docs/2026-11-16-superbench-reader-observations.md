@@ -15,7 +15,7 @@ Canonical addresses:
 - `schemas/superbench/web-session-request.v1.json`, `web-session-response.v1.json`,
   `web-config-response.v1.json` and `fixtures/superbench-api/web-sessions.json` (web sign-in)
 - `schemas/superbench/web-stream-request.v1.json`, `web-stream-response.v1.json` and
-  `fixtures/superbench-api/web-stream.json` (the live terminal's long-poll)
+  `fixtures/superbench-api/web-stream.json` (the live terminal's long-poll, with its refusal form)
 
 The test adapter validates shared data. It is not an authorizer, snapshot store,
 filesystem reader, checkpoint-history producer or live consumer.
