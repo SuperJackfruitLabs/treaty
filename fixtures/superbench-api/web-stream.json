@@ -6,21 +6,21 @@
       "first call": {
         "version": "superbench.web-stream.v1",
         "key": "alpha",
-        "bench_id": "bench-1",
+        "bench_id": "0123456789abcdef0123456789abcdef",
         "cursor": 0,
         "wait_ms": 8000
       },
       "resume with no wait": {
         "version": "superbench.web-stream.v1",
         "key": "alpha",
-        "bench_id": "bench-1",
+        "bench_id": "0123456789abcdef0123456789abcdef",
         "cursor": 18,
         "wait_ms": 0
       },
       "longest wait": {
         "version": "superbench.web-stream.v1",
         "key": "alpha",
-        "bench_id": "bench-1",
+        "bench_id": "0123456789abcdef0123456789abcdef",
         "cursor": 1048576,
         "wait_ms": 8000
       }
@@ -32,7 +32,7 @@
         "body": {
           "version": "superbench.web-stream.v1",
           "key": "alpha",
-          "bench_id": "bench-1",
+          "bench_id": "0123456789abcdef0123456789abcdef",
           "cursor": 0,
           "wait_ms": 8000,
           "extra": 1
@@ -44,7 +44,7 @@
         "body": {
           "version": "superbench.web-stream.v1",
           "key": "alpha",
-          "bench_id": "bench-1",
+          "bench_id": "0123456789abcdef0123456789abcdef",
           "cursor": 0,
           "wait_ms": 8001
         }
@@ -55,7 +55,7 @@
         "body": {
           "version": "superbench.web-stream.v1",
           "key": "alpha",
-          "bench_id": "bench-1",
+          "bench_id": "0123456789abcdef0123456789abcdef",
           "cursor": -1,
           "wait_ms": 8000
         }
@@ -66,7 +66,7 @@
         "body": {
           "version": "superbench.web-stream.v1",
           "key": "alpha",
-          "bench_id": "bench-1",
+          "bench_id": "0123456789abcdef0123456789abcdef",
           "cursor": 0
         }
       },
@@ -76,7 +76,7 @@
         "body": {
           "version": "superbench.web-stream.v1",
           "key": "alpha",
-          "bench_id": "bench-1",
+          "bench_id": "0123456789abcdef0123456789abcdef",
           "cursor": 1.5,
           "wait_ms": 8000
         }
@@ -87,7 +87,29 @@
         "body": {
           "version": "superbench.web-stream.v2",
           "key": "alpha",
-          "bench_id": "bench-1",
+          "bench_id": "0123456789abcdef0123456789abcdef",
+          "cursor": 0,
+          "wait_ms": 8000
+        }
+      },
+      {
+        "name": "bad key",
+        "why": "a key starts with a letter or digit",
+        "body": {
+          "version": "superbench.web-stream.v1",
+          "key": "-x",
+          "bench_id": "0123456789abcdef0123456789abcdef",
+          "cursor": 0,
+          "wait_ms": 8000
+        }
+      },
+      {
+        "name": "short bench id",
+        "why": "a bench id is 32 lowercase hex characters",
+        "body": {
+          "version": "superbench.web-stream.v1",
+          "key": "alpha",
+          "bench_id": "0123456789abcdef0123456789abcde",
           "cursor": 0,
           "wait_ms": 8000
         }
