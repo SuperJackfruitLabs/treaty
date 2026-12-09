@@ -392,6 +392,25 @@
           "board": "brd_x1"
         }
       }
+    },
+    {
+      "name": "discard",
+      "body": {
+        "version": "superbench.v2",
+        "operation": "discard",
+        "key": "workspace_example",
+        "lease_token": "00000000000000000000000000000000",
+        "request_id": "discard-example"
+      }
+    },
+    {
+      "name": "discard_admin",
+      "body": {
+        "version": "superbench.v2",
+        "operation": "discard_admin",
+        "key": "workspace_example",
+        "request_id": "discard-admin-example"
+      }
     }
   ],
   "invalid": [
@@ -2076,6 +2095,69 @@
         "labels": {
           "board": "x"
         }
+      }
+    },
+    {
+      "name": "discard-requires-receipt-id",
+      "reason": "schema",
+      "body": {
+        "version": "superbench.v2",
+        "operation": "discard",
+        "key": "workspace_example",
+        "lease_token": "00000000000000000000000000000000"
+      }
+    },
+    {
+      "name": "discard-requires-lease-token",
+      "reason": "schema",
+      "body": {
+        "version": "superbench.v2",
+        "operation": "discard",
+        "key": "workspace_example",
+        "request_id": "discard-example"
+      }
+    },
+    {
+      "name": "discard-forbids-member-selector",
+      "reason": "schema",
+      "body": {
+        "version": "superbench.v2",
+        "operation": "discard",
+        "key": "workspace_example",
+        "lease_token": "00000000000000000000000000000000",
+        "request_id": "discard-example",
+        "repository_name": "alpha"
+      }
+    },
+    {
+      "name": "discard_admin-forbids-lease-token",
+      "reason": "schema",
+      "body": {
+        "version": "superbench.v2",
+        "operation": "discard_admin",
+        "key": "workspace_example",
+        "lease_token": "00000000000000000000000000000000",
+        "request_id": "discard-admin-example"
+      }
+    },
+    {
+      "name": "discard_admin-requires-receipt-id",
+      "reason": "schema",
+      "body": {
+        "version": "superbench.v2",
+        "operation": "discard_admin",
+        "key": "workspace_example"
+      }
+    },
+    {
+      "name": "discard_admin-no-body-authority",
+      "reason": "schema",
+      "body": {
+        "version": "superbench.v2",
+        "operation": "discard_admin",
+        "key": "workspace_example",
+        "request_id": "discard-admin-example",
+        "admin": true
       }
     }
   ],

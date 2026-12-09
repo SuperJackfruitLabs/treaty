@@ -326,6 +326,47 @@
           "const": "reclaim"
         }
       }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "operation", "key", "lease_token", "request_id"],
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/key"
+        },
+        "lease_token": {
+          "$ref": "#/$defs/lease_token"
+        },
+        "request_id": {
+          "$ref": "#/$defs/request_id"
+        },
+        "version": {
+          "const": "superbench.v2"
+        },
+        "operation": {
+          "const": "discard"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "operation", "key", "request_id"],
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/key"
+        },
+        "request_id": {
+          "$ref": "#/$defs/request_id"
+        },
+        "version": {
+          "const": "superbench.v2"
+        },
+        "operation": {
+          "const": "discard_admin"
+        }
+      }
     }
   ],
   "$defs": {
