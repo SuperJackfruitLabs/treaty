@@ -3,7 +3,7 @@
   "info": {
     "title": "SuperPipeline agent work",
     "version": "1",
-    "description": "The loop an agent drives a card with: claim, read, heartbeat, activities, and the verbs that end a run; plus the proposed checkpoint routes a coordinator service settles a run with. Every refusal is error.v1. Malformed JSON is 400 INVALID_JSON; a run verb this document does not name (`POST \u2026/runs/{runId}/{other}`) is 404 UNKNOWN_RUN_ACTION; an unplanned failure is 500 UNEXPECTED. A run verb's lease is checked before anything else in its body: a missing or old `leaseEpoch` is 409 STALE_LEASE, another agent's run 403 NOT_RUN_OWNER."
+    "description": "The loop an agent drives a card with: claim, read, heartbeat, activities, and the verbs that end a run; plus the proposed checkpoint routes a coordinator service settles a run with. Every refusal is error.v1. Malformed JSON is 400 INVALID_JSON; a run verb this document does not name (`POST …/runs/{runId}/{other}`) is 404 UNKNOWN_RUN_ACTION; an unplanned failure is 500 UNEXPECTED. A run verb's lease is checked before anything else in its body: a missing or old `leaseEpoch` is 409 STALE_LEASE, another agent's run 403 NOT_RUN_OWNER."
   },
   "x-treaty-error-envelope": "error.v1",
   "x-treaty-gate-refusals": {
@@ -412,12 +412,15 @@
           "NOT_RUN_OWNER",
           "INVALID_OUTCOME",
           "CHECKPOINT_REQUIRED",
+          "COMPLETION_REQUIRED",
+          "INVALID_CHECKPOINT",
+          "INVALID_COMPLETION_STATE",
           "INVALID_APPROVAL_SUBJECT",
           "UNAUTHORIZED",
           "FORBIDDEN",
           "UNEXPECTED"
         ],
-        "description": "`pass` (or no outcome on a stage that judges nothing) advances the card; `changes-needed` returns it with the findings; `needs-person` ends the run and parks the card on a question. When a completion reference is refused, the returned card also carries `handoff`.",
+        "description": "`pass` (or no outcome on a stage that judges nothing) advances the card; `changes-needed` returns it with the findings; `needs-person` ends the run and parks the card on a question. When a completion reference is refused, the returned card also carries `handoff`. On a checkpoint stage whose source the coordinator admitted, it settles nothing: it records the handoff (named text fields) and `pass` or `changes-needed` with `findings` against the run, checked at once against the stage's completion rule (`COMPLETION_REQUIRED`, `INVALID_CHECKPOINT` for a field a settlement cannot carry), and the returned card carries it as `handoffDraft`; the run's context carries it as `run.handoffDraft`. Without an admitted source it is `CHECKPOINT_REQUIRED`.",
         "requestBody": {
           "required": true,
           "content": {
@@ -1274,7 +1277,7 @@
       "agentToken": {
         "type": "http",
         "scheme": "bearer",
-        "description": "An agent's credential: a `spa_` token from SuperPipeline, or an Accounts-issued access token whose subject is an agent principal. Roles are the `spa_` token's scopes: `claim` takes a card (`POST \u2026/claims`), `run` drives a claimed card (`\u2026/runs/*`). A token holding `claim` alone also passes `run`, so tokens minted before the split keep finishing their work. An Accounts token carries no scopes here; its authority is checked at claim time by the control pair. A missing or unknown credential is 401 UNAUTHORIZED; a scope the token lacks is 403 FORBIDDEN."
+        "description": "An agent's credential: a `spa_` token from SuperPipeline, or an Accounts-issued access token whose subject is an agent principal. Roles are the `spa_` token's scopes: `claim` takes a card (`POST …/claims`), `run` drives a claimed card (`…/runs/*`). A token holding `claim` alone also passes `run`, so tokens minted before the split keep finishing their work. An Accounts token carries no scopes here; its authority is checked at claim time by the control pair. A missing or unknown credential is 401 UNAUTHORIZED; a scope the token lacks is 403 FORBIDDEN."
       },
       "serviceToken": {
         "type": "http",
@@ -1655,7 +1658,7 @@
       },
       "PosterSubject": {
         "type": "object",
-        "description": "A poster's harness-permission/v1 subject on a question (charter gate.v2 \u00a73). Parsed strictly.",
+        "description": "A poster's harness-permission/v1 subject on a question (charter gate.v2 §3). Parsed strictly.",
         "additionalProperties": false,
         "required": [
           "schema",
@@ -2970,7 +2973,7 @@
                     "anyOf": [
                       {
                         "type": "string",
-                        "description": "The answerer's `prn_\u2026`, or null when the user has no principal."
+                        "description": "The answerer's `prn_…`, or null when the user has no principal."
                       },
                       {
                         "type": "null"
@@ -3062,6 +3065,39 @@
               },
               "completion": {
                 "$ref": "#/components/schemas/JsonValue"
+              },
+              "handoffDraft": {
+                "type": "object",
+                "description": "On a checkpoint stage: the handoff and outcome the agent recorded with `complete` under this lease, checked against the stage's completion rule and not settled. The coordinator carries it into its settlement. Absent when none was recorded.",
+                "required": ["leaseEpoch", "handoff", "outcome", "recordedAt"],
+                "properties": {
+                  "leaseEpoch": {
+                    "type": "integer"
+                  },
+                  "handoff": {
+                    "type": "object",
+                    "maxProperties": 64,
+                    "propertyNames": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,79}$"
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "maxLength": 8192
+                    }
+                  },
+                  "outcome": {
+                    "enum": ["pass", "changes-needed"]
+                  },
+                  "findings": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 8192
+                  },
+                  "recordedAt": {
+                    "type": "string"
+                  }
+                }
               }
             }
           },
