@@ -43,6 +43,8 @@ response never authorizes another holder.
 | `checkpoint`, `release`, `stop` | `key`, `lease_token`                                                             | none                                           |
 | `stop_admin`, `archive`         | `key`                                                                            | none                                           |
 | `reclaim`                       | `key`                                                                            | none                                           |
+| `discard`                       | `key`, `lease_token`, `request_id`                                               | none                                           |
+| `discard_admin`                 | `key`, `request_id`                                                              | none                                           |
 
 Every request also requires version and operation. Reconciliation deliberately
 does not require a new request receipt: receipt-budget exhaustion must not
@@ -53,6 +55,23 @@ redispatch. Replay does not recreate ownership that has since ended.
 `stop_admin` is a distinct operator action; no admin flag exists. `archive`
 cannot change the normal persisted grace or approve deletion. Reviewed reap
 remains local administration outside this request set.
+
+`discard` returns a held workspace to its last confirmed checkpoint: in every
+member, uncommitted changes, untracked files and commits made after the
+checkpoint go; ignored files stay. It keeps what it removes first, under the
+producer's state, bounded, and refuses with `409 conflict`, changing nothing,
+when it cannot keep it, when there is no confirmed checkpoint, or while the
+workspace is not ready, archived, in transfer, has a pending checkpoint or still
+runs anything. `discard_admin` is the operator's form, for a lease already
+fenced by `stop` or `stop_admin`; it never discards under a live holder. Both
+are growth operations: a request id and a durable receipt. Neither changes the
+lease, its token, the holder or the recorded checkpoint, and neither returns a
+grant or a root path. The result is the workspace and a `discard` object: its
+`id`, the `retained` directory, and for every member, in name order, the
+`checkpoint` it returned to, the `discarded_head`, the number of `paths` it
+removed and at most five of them (`first_paths`, at most 256 UTF-8 bytes each).
+If the tree cannot be shown clean at the checkpoint afterwards, the answer is
+`503 operation_in_doubt` with the same result, so the retained id is never lost.
 
 ## Member selection and creation
 
@@ -200,6 +219,7 @@ copy of whatever lease a record happens to contain:
 | setup                      | Same acquire/reuse rule. Success, including selected-member setup, requires whole-vector checkpoint/release. Another member's missing proof or dirty work blocks completion and retains the owner.                                              |
 | checkpoint/release/stop    | Never return a grant merely because a held or submitted token was valid. Stop fences and retains the lease with continuation revoked.                                                                                                           |
 | stop_admin                 | Only a successful independently verified operator fence may return an explicit recovery grant. It stays stopped with continuation revoked, authorizing reconciliation rather than a new continuation. Failed or unknown fences return no grant. |
+| discard/discard_admin      | Never return a grant. Success keeps the lease with its holder, unchanged, and names what was kept.                                                                                                                                              |
 | archive/status/host_status | Never return a grant.                                                                                                                                                                                                                           |
 
 Run/setup results may expose execution ID/phase, a known exit code and truncation

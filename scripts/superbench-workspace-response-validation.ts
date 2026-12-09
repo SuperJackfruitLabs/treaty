@@ -11,7 +11,16 @@ const text = (value: unknown): string =>
   typeof value === "string" ? value : "";
 const size = (value: unknown) =>
   new TextEncoder().encode(JSON.stringify(value)).length;
-const growth = new Set(["create", "recover", "lease", "run", "setup"]);
+const growth = new Set([
+  "create",
+  "recover",
+  "lease",
+  "run",
+  "setup",
+  "discard",
+  "discard_admin",
+]);
+const utf8 = (value: unknown) => new TextEncoder().encode(text(value)).length;
 
 // Proof booleans come from the producer test's independent authority assertions,
 // never from the wire peer or submitted request. They cannot confer runtime power.
@@ -199,6 +208,42 @@ function workspaceErrors(w: ObjectValue): string[] {
   return errors;
 }
 
+// A discard lists every member in the workspace's checkpoint order, against
+// that checkpoint, and names no more paths than it counts. Success keeps the
+// lease with its holder and changes nothing else about the workspace.
+function discardErrors(ok: boolean, w: ObjectValue, d: ObjectValue): string[] {
+  const errors: string[] = [];
+  const members = items(d.members);
+  const checkpoint = items(object(w.checkpoint).members);
+  const retained = text(d.retained);
+  if (
+    members.length !== checkpoint.length ||
+    !ordered(members, "name") ||
+    utf8(retained) > 4096 ||
+    retained.includes("//") ||
+    retained.split("/").some((part) => part === "." || part === "..") ||
+    members.some((value, i) => {
+      const m = object(value);
+      const c = object(checkpoint[i]);
+      const paths = items(m.first_paths);
+      return (
+        m.name !== c.name ||
+        m.checkpoint !== c.commit ||
+        text(m.discarded_head).length !== text(m.checkpoint).length ||
+        paths.length > Number(m.paths) ||
+        paths.some((path) => utf8(path) > 256)
+      );
+    })
+  )
+    errors.push("discard_vector");
+  if (
+    ok &&
+    (w.lease === undefined || w.pending !== undefined || w.phase !== "ready")
+  )
+    errors.push("discard_completion");
+  return errors;
+}
+
 export function responseErrors(
   status: number,
   value: unknown,
@@ -279,6 +324,8 @@ export function responseErrors(
   const w = object(result.workspace),
     lease = object(w.lease);
   errors.push(...workspaceErrors(w));
+  if (["discard", "discard_admin"].includes(op))
+    errors.push(...discardErrors(b.ok === true, w, object(result.discard)));
   if (expected.key && w.key !== expected.key) errors.push("identity");
   if (
     expected.lease_token &&
