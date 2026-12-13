@@ -193,7 +193,14 @@ export function validatorFor(
   const cached = bundle.cache.get(ref);
   if (cached) return cached;
   const [where = "", pointer] = ref.split("#");
-  const base = where.startsWith("https://") ? where : idOf(where);
+  // A schema held under its owner's $id (contracts/published-ids.json) is registered by that $id,
+  // so it is reached by it too; every other schema's $id is its treaty address.
+  const doc = bundle.files.get(where);
+  const base = where.startsWith("https://")
+    ? where
+    : isObject(doc) && typeof doc.$id === "string"
+      ? doc.$id
+      : idOf(where);
   const target: Schema = {
     $ref: pointer === undefined ? base : `${base}#${fragment(pointer)}`,
   };

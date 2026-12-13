@@ -153,6 +153,19 @@ describe("the corpus rule", () => {
     expect(rules).toContain("old-case-refused: a long id");
   });
 
+  test("a schema held under its owner's $id is checked against its own cases, unchanged", () => {
+    // A held schema (contracts/published-ids.json) keeps the $id its owner publishes; compat must
+    // reach it by that $id, not by its treaty address, or every one of its cases reads as refused.
+    const files = {
+      [SCHEMA]: thing({
+        $id: "https://docs.example.org/schemas/thing.schema.json",
+      }),
+      [CASES]: { valid: { "an id": { id: "abc" } }, invalid: [] },
+      "contracts/registry.json": registry(CASES),
+    };
+    expect(compare(createBundle(files), createBundle(files))).toEqual([]);
+  });
+
   test("a gate refusal's old valid case the new gate refuses is named", () => {
     const DOC = "schemas/http/superpipeline/gated.v1.openapi.json";
     const GATED = "fixtures/http/superpipeline/gated.v1.cases.json";
