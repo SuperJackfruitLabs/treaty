@@ -70,8 +70,9 @@ describe("schemas/http", () => {
     test("its description carries the reader's rules verbatim", () => {
       for (const rule of [
         "Verbs nest: `propose` includes `comment`, which includes `read`; `publish` and `admin` include nothing.",
-        "A resource ending in `/*` matches every resource under that prefix except those the outside system marks closed to agents (on a forge, the repository topic `agents-closed`); an exact resource always matches.",
+        "A resource ending in `/*` matches every resource whose name starts with that prefix, at any depth (`x/*` matches `x/a` and `x/a/b`, never `x` itself), except those the outside system marks closed to agents (on a forge, the repository topic `agents-closed`); an exact resource always matches.",
         "A reader treats a grant whose `expiresAt` has passed as absent.",
+        "The answer has one entry for each distinct principal asked about, and no others; a principal asked about twice appears once.",
         "`status` other than `active` means no access.",
       ])
         expect(node).toContain(JSON.stringify(rule).slice(1, -1));
@@ -109,6 +110,7 @@ describe("schemas/http", () => {
         "duplicate verb",
         "team:x",
         "Forge",
+        "individual grant with no expiry",
       ])
         expect(why.some((w) => w.includes(needle))).toBe(true);
     });

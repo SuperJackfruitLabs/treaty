@@ -945,7 +945,7 @@
       "get": {
         "operationId": "listAccessGrants",
         "summary": "The access grants of up to 200 principals, for a broker to cache",
-        "description": "The grants a reader caches for each principal it asks about: what each may do in outside systems, and the account it holds in each. Verbs nest: `propose` includes `comment`, which includes `read`; `publish` and `admin` include nothing. A resource ending in `/*` matches every resource under that prefix except those the outside system marks closed to agents (on a forge, the repository topic `agents-closed`); an exact resource always matches. A reader treats a grant whose `expiresAt` has passed as absent. `status` other than `active` means no access.",
+        "description": "The grants a reader caches for each principal it asks about: what each may do in outside systems, and the account it holds in each. Verbs nest: `propose` includes `comment`, which includes `read`; `publish` and `admin` include nothing. A resource ending in `/*` matches every resource whose name starts with that prefix, at any depth (`x/*` matches `x/a` and `x/a/b`, never `x` itself), except those the outside system marks closed to agents (on a forge, the repository topic `agents-closed`); an exact resource always matches. A reader treats a grant whose `expiresAt` has passed as absent. `status` other than `active` means no access. The answer has one entry for each distinct principal asked about, and no others; a principal asked about twice appears once.",
         "security": [
           {
             "serviceCredential": ["access:read"]
@@ -964,7 +964,7 @@
             "required": true,
             "style": "form",
             "explode": true,
-            "description": "A principal to read, repeated for each one: 1 to 200 of them. A principal that is not of the caller's workspace is answered `unknown`.",
+            "description": "A principal to read, repeated for each one: 1 to 200 of them. A principal that is not of the caller's workspace is answered `unknown`. More than 200 principals, none, or a malformed id is refused with `invalid_request`, never truncated.",
             "schema": {
               "type": "array",
               "minItems": 1,
@@ -1546,14 +1546,33 @@
           "expiresAt": {
             "type": ["string", "null"],
             "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
-            "description": "RFC 3339 UTC, or null for a grant that does not expire."
+            "description": "RFC 3339 UTC, or null for a grant that does not expire. An individual grant (`source` `grant:…`) always carries an expiry; only a post's grant may be null."
           },
           "source": {
             "type": "string",
             "pattern": "^(post|grant):[a-z][a-z0-9-]{0,62}$",
             "description": "Where the grant came from: a post of the workspace, or an individual grant."
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "source": {
+                  "pattern": "^grant:"
+                }
+              },
+              "required": ["source"]
+            },
+            "then": {
+              "properties": {
+                "expiresAt": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ]
       },
       "AccessPrincipal": {
         "type": "object",
@@ -1625,7 +1644,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/AccessPrincipal"
-            }
+            },
+            "maxItems": 200
           }
         }
       }

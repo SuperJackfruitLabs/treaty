@@ -1457,6 +1457,45 @@
                   }
                 ]
               }
+            },
+            {
+              "why": "an individual grant with no expiry",
+              "body": {
+                "policyVersion": 7,
+                "generatedAt": "2026-12-13T09:30:00Z",
+                "principals": [
+                  {
+                    "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+                    "status": "active",
+                    "accounts": {
+                      "forge": "coder-kai"
+                    },
+                    "grants": [
+                      {
+                        "system": "forge",
+                        "resource": "SuperJackfruitLabs/*",
+                        "verbs": [
+                          "read",
+                          "comment",
+                          "propose"
+                        ],
+                        "expiresAt": null,
+                        "source": "post:engineering"
+                      },
+                      {
+                        "system": "github",
+                        "resource": "SuperJackfruitLabs/treaty",
+                        "verbs": [
+                          "read",
+                          "publish"
+                        ],
+                        "expiresAt": null,
+                        "source": "grant:jan-review"
+                      }
+                    ]
+                  }
+                ]
+              }
             }
           ]
         }
