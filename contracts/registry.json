@@ -431,7 +431,10 @@
       ],
       "kind": "http",
       "status": "contracted",
-      "contract": ["schemas/http/accounts/plane.v1.openapi.json"],
+      "contract": [
+        "schemas/http/accounts/plane.v1.openapi.json",
+        "fixtures/http/accounts/access-grants.v1.cases.json"
+      ],
       "evidence": [
         "accounts:src/issuer/token-routes.ts",
         "accounts:src/principals/routes.ts",
