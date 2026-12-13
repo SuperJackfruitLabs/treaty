@@ -5,6 +5,10 @@ deploys the event relay to production.
 
 ## Unreleased
 
+## v0.0.30 — 2026-12-13
+
+v0.0.29 was tagged but never published: its release gate stopped on the fault fixed below. v0.0.30 carries everything listed under v0.0.29.
+
 ### Fixed
 
 - **`validatorFor` reaches a held schema by its own `$id`** (`@superjackfruitlabs/treaty-contracts`). A schema treaty holds under the address its owner publishes it at (`contracts/published-ids.json`, today SuperWitness's run report) was looked up by its treaty address and never resolved, so every value read as refused. `bun run compat` met it once a release held the run report, and refused v0.0.29 against itself.
