@@ -70,6 +70,7 @@
     "invalid": [
       {
         "name": "scope and key together",
+        "why": "scope and key together",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -80,6 +81,7 @@
       },
       {
         "name": "neither scope nor key",
+        "why": "neither scope nor key",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -88,6 +90,7 @@
       },
       {
         "name": "write mode field",
+        "why": "write mode field",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -98,6 +101,7 @@
       },
       {
         "name": "read mode field",
+        "why": "read mode field",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -108,6 +112,7 @@
       },
       {
         "name": "unknown field",
+        "why": "unknown field",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -118,6 +123,7 @@
       },
       {
         "name": "wrong version",
+        "why": "wrong version",
         "body": {
           "version": "superbench.remote.v2",
           "operation": "grant_add",
@@ -127,6 +133,7 @@
       },
       {
         "name": "unknown operation",
+        "why": "unknown operation",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_update",
@@ -136,6 +143,7 @@
       },
       {
         "name": "add without a principal",
+        "why": "add without a principal",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -144,6 +152,7 @@
       },
       {
         "name": "principal with a space",
+        "why": "principal with a space",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -153,6 +162,7 @@
       },
       {
         "name": "principal starting with a dot",
+        "why": "principal starting with a dot",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -162,6 +172,7 @@
       },
       {
         "name": "empty principal",
+        "why": "empty principal",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -171,6 +182,7 @@
       },
       {
         "name": "129-character principal",
+        "why": "129-character principal",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -180,6 +192,7 @@
       },
       {
         "name": "scope of another kind",
+        "why": "scope of another kind",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -189,6 +202,7 @@
       },
       {
         "name": "scope with a space",
+        "why": "scope with a space",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -198,6 +212,7 @@
       },
       {
         "name": "key with a slash",
+        "why": "key with a slash",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -207,6 +222,7 @@
       },
       {
         "name": "add with a grant id",
+        "why": "add with a grant id",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -217,6 +233,7 @@
       },
       {
         "name": "expires_at with a fraction",
+        "why": "expires_at with a fraction",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -227,6 +244,7 @@
       },
       {
         "name": "expires_at with an offset",
+        "why": "expires_at with an offset",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -237,6 +255,7 @@
       },
       {
         "name": "expires_at with a zero offset",
+        "why": "expires_at with a zero offset",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -247,6 +266,7 @@
       },
       {
         "name": "expires_at date only",
+        "why": "expires_at date only",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -257,6 +277,7 @@
       },
       {
         "name": "empty expires_at",
+        "why": "empty expires_at",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -267,6 +288,7 @@
       },
       {
         "name": "remove with a 31-hex grant id",
+        "why": "remove with a 31-hex grant id",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_remove",
@@ -275,6 +297,7 @@
       },
       {
         "name": "remove with an uppercase grant id",
+        "why": "remove with an uppercase grant id",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_remove",
@@ -283,6 +306,7 @@
       },
       {
         "name": "remove without a grant id",
+        "why": "remove without a grant id",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_remove"
@@ -290,6 +314,7 @@
       },
       {
         "name": "remove with a principal",
+        "why": "remove with a principal",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_remove",
@@ -299,6 +324,7 @@
       },
       {
         "name": "list with a scope",
+        "why": "list with a scope",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_list",
@@ -307,6 +333,7 @@
       },
       {
         "name": "list with expires_at",
+        "why": "list with expires_at",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_list",
@@ -315,6 +342,7 @@
       },
       {
         "name": "list with a grant id",
+        "why": "list with a grant id",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_list",
@@ -323,6 +351,7 @@
       },
       {
         "name": "list with an empty key",
+        "why": "list with an empty key",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_list",
@@ -545,6 +574,7 @@
     "invalid": [
       {
         "name": "write mode",
+        "why": "write mode",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -563,6 +593,7 @@
       },
       {
         "name": "added grant already removed",
+        "why": "added grant already removed",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -581,6 +612,7 @@
       },
       {
         "name": "removed grant without removed_at",
+        "why": "removed grant without removed_at",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_remove",
@@ -599,6 +631,7 @@
       },
       {
         "name": "listed grant already removed",
+        "why": "listed grant already removed",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_list",
@@ -621,6 +654,7 @@
       },
       {
         "name": "created_at with a fraction",
+        "why": "created_at with a fraction",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -639,6 +673,7 @@
       },
       {
         "name": "created_at with an offset",
+        "why": "created_at with an offset",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -657,6 +692,7 @@
       },
       {
         "name": "expires_at with a fraction",
+        "why": "expires_at with a fraction",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -675,6 +711,7 @@
       },
       {
         "name": "31-hex grant id",
+        "why": "31-hex grant id",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -693,6 +730,7 @@
       },
       {
         "name": "scope of another kind",
+        "why": "scope of another kind",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -711,6 +749,7 @@
       },
       {
         "name": "bench scope with a short id",
+        "why": "bench scope with a short id",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -729,6 +768,7 @@
       },
       {
         "name": "label scope with a wildcard",
+        "why": "label scope with a wildcard",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -747,6 +787,7 @@
       },
       {
         "name": "creator of an unknown kind",
+        "why": "creator of an unknown kind",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -765,6 +806,7 @@
       },
       {
         "name": "operator creator with a leading zero",
+        "why": "operator creator with a leading zero",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -783,6 +825,7 @@
       },
       {
         "name": "missing created_by",
+        "why": "missing created_by",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -800,6 +843,7 @@
       },
       {
         "name": "extra grant field",
+        "why": "extra grant field",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -819,6 +863,7 @@
       },
       {
         "name": "list without grants",
+        "why": "list without grants",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_list",
@@ -828,6 +873,7 @@
       },
       {
         "name": "list with an extra field",
+        "why": "list with an extra field",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_list",
@@ -840,6 +886,7 @@
       },
       {
         "name": "list result for an add",
+        "why": "list result for an add",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -851,6 +898,7 @@
       },
       {
         "name": "grant result for a list",
+        "why": "grant result for a list",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_list",
@@ -869,6 +917,7 @@
       },
       {
         "name": "ok reply with an empty operation",
+        "why": "ok reply with an empty operation",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "",
@@ -887,6 +936,7 @@
       },
       {
         "name": "operation of another route",
+        "why": "operation of another route",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -905,6 +955,7 @@
       },
       {
         "name": "ok reply with an error",
+        "why": "ok reply with an error",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -927,6 +978,7 @@
       },
       {
         "name": "error reply with a result",
+        "why": "error reply with a result",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -949,6 +1001,7 @@
       },
       {
         "name": "unknown error code",
+        "why": "unknown error code",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -961,6 +1014,7 @@
       },
       {
         "name": "empty error message",
+        "why": "empty error message",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -973,6 +1027,7 @@
       },
       {
         "name": "error without a code",
+        "why": "error without a code",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -984,6 +1039,7 @@
       },
       {
         "name": "ok reply without a result",
+        "why": "ok reply without a result",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_add",
@@ -992,6 +1048,7 @@
       },
       {
         "name": "wrong version",
+        "why": "wrong version",
         "body": {
           "version": "superbench.remote.v2",
           "operation": "grant_add",
@@ -1051,6 +1108,7 @@
     "invalid": [
       {
         "name": "unknown field",
+        "why": "unknown field",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1062,6 +1120,7 @@
       },
       {
         "name": "lease token",
+        "why": "lease token",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1073,6 +1132,7 @@
       },
       {
         "name": "grant id",
+        "why": "grant id",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1084,6 +1144,7 @@
       },
       {
         "name": "mode field",
+        "why": "mode field",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1095,6 +1156,7 @@
       },
       {
         "name": "missing principal",
+        "why": "missing principal",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1104,6 +1166,7 @@
       },
       {
         "name": "missing key",
+        "why": "missing key",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1113,6 +1176,7 @@
       },
       {
         "name": "missing public key",
+        "why": "missing public key",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1122,6 +1186,7 @@
       },
       {
         "name": "wrong operation",
+        "why": "wrong operation",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "writer_certificate",
@@ -1132,6 +1197,7 @@
       },
       {
         "name": "wrong version",
+        "why": "wrong version",
         "body": {
           "version": "superbench.v2",
           "operation": "watcher_certificate",
@@ -1142,6 +1208,7 @@
       },
       {
         "name": "key with a slash",
+        "why": "key with a slash",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1152,6 +1219,7 @@
       },
       {
         "name": "81-character key",
+        "why": "81-character key",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1162,6 +1230,7 @@
       },
       {
         "name": "principal with a space",
+        "why": "principal with a space",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1172,6 +1241,7 @@
       },
       {
         "name": "empty principal",
+        "why": "empty principal",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1182,6 +1252,7 @@
       },
       {
         "name": "empty public key",
+        "why": "empty public key",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1192,6 +1263,7 @@
       },
       {
         "name": "public key with a newline",
+        "why": "public key with a newline",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1202,6 +1274,7 @@
       },
       {
         "name": "public key over 8192 characters",
+        "why": "public key over 8192 characters",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1403,6 +1476,7 @@
     "invalid": [
       {
         "name": "user with a colon",
+        "why": "user with a colon",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1423,6 +1497,7 @@
       },
       {
         "name": "user without the b- prefix",
+        "why": "user without the b- prefix",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1443,6 +1518,7 @@
       },
       {
         "name": "31-hex user",
+        "why": "31-hex user",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1463,6 +1539,7 @@
       },
       {
         "name": "31-hex grant id",
+        "why": "31-hex grant id",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1483,6 +1560,7 @@
       },
       {
         "name": "uppercase grant id",
+        "why": "uppercase grant id",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1503,6 +1581,7 @@
       },
       {
         "name": "missing grant_id",
+        "why": "missing grant_id",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1522,6 +1601,7 @@
       },
       {
         "name": "missing grant_expires_at",
+        "why": "missing grant_expires_at",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1541,6 +1621,7 @@
       },
       {
         "name": "missing working_directory",
+        "why": "missing working_directory",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1560,6 +1641,7 @@
       },
       {
         "name": "missing principal",
+        "why": "missing principal",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1579,6 +1661,7 @@
       },
       {
         "name": "lease id",
+        "why": "lease id",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1600,6 +1683,7 @@
       },
       {
         "name": "generation",
+        "why": "generation",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1621,6 +1705,7 @@
       },
       {
         "name": "valid_before with a fraction",
+        "why": "valid_before with a fraction",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1641,6 +1726,7 @@
       },
       {
         "name": "valid_before with an offset",
+        "why": "valid_before with an offset",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1661,6 +1747,7 @@
       },
       {
         "name": "grant_expires_at with a fraction",
+        "why": "grant_expires_at with a fraction",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1681,6 +1768,7 @@
       },
       {
         "name": "grant_expires_at with an offset",
+        "why": "grant_expires_at with an offset",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1701,6 +1789,7 @@
       },
       {
         "name": "certificate of an unaccepted key type",
+        "why": "certificate of an unaccepted key type",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1721,6 +1810,7 @@
       },
       {
         "name": "relative working directory",
+        "why": "relative working directory",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1741,6 +1831,7 @@
       },
       {
         "name": "address without a port",
+        "why": "address without a port",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1761,6 +1852,7 @@
       },
       {
         "name": "host key fingerprint of another kind",
+        "why": "host key fingerprint of another kind",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1781,6 +1873,7 @@
       },
       {
         "name": "empty result",
+        "why": "empty result",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1790,6 +1883,7 @@
       },
       {
         "name": "operation of another route",
+        "why": "operation of another route",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "writer_certificate",
@@ -1810,6 +1904,7 @@
       },
       {
         "name": "empty operation",
+        "why": "empty operation",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "",
@@ -1830,6 +1925,7 @@
       },
       {
         "name": "error reply with a result",
+        "why": "error reply with a result",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1854,6 +1950,7 @@
       },
       {
         "name": "ok reply with an error",
+        "why": "ok reply with an error",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1878,6 +1975,7 @@
       },
       {
         "name": "ok reply without a result",
+        "why": "ok reply without a result",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1886,6 +1984,7 @@
       },
       {
         "name": "unknown error code",
+        "why": "unknown error code",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -1898,6 +1997,7 @@
       },
       {
         "name": "empty error message",
+        "why": "empty error message",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -2292,6 +2392,7 @@
     "invalid": [
       {
         "name": "missing features",
+        "why": "missing features",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "remote_status",
@@ -2307,6 +2408,7 @@
       },
       {
         "name": "empty result",
+        "why": "empty result",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "remote_status",
@@ -2316,6 +2418,7 @@
       },
       {
         "name": "duplicate features",
+        "why": "duplicate features",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "remote_status",
@@ -2335,6 +2438,7 @@
       },
       {
         "name": "uppercase feature",
+        "why": "uppercase feature",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "remote_status",
@@ -2353,6 +2457,7 @@
       },
       {
         "name": "feature starting with a digit",
+        "why": "feature starting with a digit",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "remote_status",
@@ -2371,6 +2476,7 @@
       },
       {
         "name": "feature with a dash",
+        "why": "feature with a dash",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "remote_status",
@@ -2389,6 +2495,7 @@
       },
       {
         "name": "33-character feature",
+        "why": "33-character feature",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "remote_status",
@@ -2407,6 +2514,7 @@
       },
       {
         "name": "empty feature",
+        "why": "empty feature",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "remote_status",
@@ -2425,6 +2533,7 @@
       },
       {
         "name": "non-string feature",
+        "why": "non-string feature",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "remote_status",
@@ -2443,6 +2552,7 @@
       },
       {
         "name": "features not an array",
+        "why": "features not an array",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "remote_status",
@@ -2459,6 +2569,7 @@
       },
       {
         "name": "null features",
+        "why": "null features",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "remote_status",
@@ -2475,6 +2586,7 @@
       },
       {
         "name": "workspace with null labels",
+        "why": "workspace with null labels",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "remote_status",
@@ -2500,6 +2612,7 @@
       },
       {
         "name": "workspace with nine labels",
+        "why": "workspace with nine labels",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "remote_status",
@@ -2535,6 +2648,7 @@
       },
       {
         "name": "workspace with an uppercase label key",
+        "why": "workspace with an uppercase label key",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "remote_status",
@@ -2562,6 +2676,7 @@
       },
       {
         "name": "workspace with an empty label value",
+        "why": "workspace with an empty label value",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "remote_status",
@@ -2589,6 +2704,7 @@
       },
       {
         "name": "workspace without labels_by",
+        "why": "workspace without labels_by",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "remote_status",
@@ -2613,6 +2729,7 @@
       },
       {
         "name": "operation of another route",
+        "why": "operation of another route",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_list",
@@ -2632,6 +2749,7 @@
       },
       {
         "name": "ok reply without a result",
+        "why": "ok reply without a result",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "remote_status",
@@ -2640,6 +2758,7 @@
       },
       {
         "name": "error reply with a result",
+        "why": "error reply with a result",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "remote_status",
@@ -2663,6 +2782,7 @@
       },
       {
         "name": "unknown error code",
+        "why": "unknown error code",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "remote_status",
@@ -2675,6 +2795,7 @@
       },
       {
         "name": "session access admin",
+        "why": "session access admin",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "remote_status",
@@ -2713,6 +2834,7 @@
       },
       {
         "name": "session without access",
+        "why": "session without access",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "remote_status",
@@ -2750,6 +2872,7 @@
       },
       {
         "name": "session without grant_id",
+        "why": "session without grant_id",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "remote_status",
@@ -2787,6 +2910,7 @@
       },
       {
         "name": "session without principal",
+        "why": "session without principal",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "remote_status",
@@ -2824,6 +2948,7 @@
       },
       {
         "name": "watcher session with a 31-hex grant",
+        "why": "watcher session with a 31-hex grant",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "remote_status",
@@ -2862,6 +2987,7 @@
       },
       {
         "name": "session with an uppercase grant_id",
+        "why": "session with an uppercase grant_id",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "remote_status",
@@ -2900,6 +3026,7 @@
       },
       {
         "name": "session with a principal with a space",
+        "why": "session with a principal with a space",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "remote_status",
@@ -2938,6 +3065,7 @@
       },
       {
         "name": "web session carries its handle",
+        "why": "web session carries its handle",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "remote_status",
@@ -2973,6 +3101,7 @@
       },
       {
         "name": "web session unknown method",
+        "why": "web session unknown method",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "remote_status",
@@ -3007,6 +3136,7 @@
       },
       {
         "name": "web session without started_at",
+        "why": "web session without started_at",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "remote_status",
@@ -3040,6 +3170,7 @@
       },
       {
         "name": "web session source not an IP literal",
+        "why": "web session source not an IP literal",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "remote_status",

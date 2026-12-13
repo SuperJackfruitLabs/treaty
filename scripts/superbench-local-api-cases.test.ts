@@ -68,7 +68,7 @@ const contractSchemas = (crossing?.contract ?? []).filter((p) =>
 
 describe("superbench.local-api cases", () => {
   test("every schema of the crossing has its cases in the registry", () => {
-    expect(contractSchemas.length).toBe(16);
+    expect(contractSchemas.length).toBe(31);
     expect(
       contractSchemas.filter((p) => crossing?.cases?.[p] === undefined),
     ).toEqual([]);

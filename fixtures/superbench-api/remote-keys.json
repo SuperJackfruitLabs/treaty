@@ -11,66 +11,82 @@
     "invalid": [
       {
         "name": "two spaces",
+        "why": "two spaces",
         "body": "read  card-1"
       },
       {
         "name": "unknown mode",
+        "why": "unknown mode",
         "body": "admin card-1"
       },
       {
         "name": "uppercase mode",
+        "why": "uppercase mode",
         "body": "Read card-1"
       },
       {
         "name": "trailing newline",
+        "why": "trailing newline",
         "body": "read card-1\n"
       },
       {
         "name": "trailing carriage return",
+        "why": "trailing carriage return",
         "body": "write card-1\r"
       },
       {
         "name": "trailing space",
+        "why": "trailing space",
         "body": "read card-1 "
       },
       {
         "name": "leading space",
+        "why": "leading space",
         "body": " read card-1"
       },
       {
         "name": "tab separator",
+        "why": "tab separator",
         "body": "read\tcard-1"
       },
       {
         "name": "mode without a key",
+        "why": "mode without a key",
         "body": "read"
       },
       {
         "name": "mode and a space without a key",
+        "why": "mode and a space without a key",
         "body": "write "
       },
       {
         "name": "a second argument",
+        "why": "a second argument",
         "body": "read card-1 extra"
       },
       {
         "name": "key with a slash",
+        "why": "key with a slash",
         "body": "read card/1"
       },
       {
         "name": "key starting with a dash",
+        "why": "key starting with a dash",
         "body": "read -card"
       },
       {
         "name": "81-character key",
+        "why": "81-character key",
         "body": "read aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
       },
       {
         "name": "empty command",
+        "why": "empty command",
         "body": ""
       },
       {
         "name": "a JSON object instead of a command",
+        "why": "a JSON object instead of a command",
         "body": {
           "mode": "read",
           "key": "card-1"
@@ -246,6 +262,7 @@
     "invalid": [
       {
         "name": "lease token in the result",
+        "why": "lease token in the result",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "key_credential",
@@ -268,6 +285,7 @@
       },
       {
         "name": "mode admin",
+        "why": "mode admin",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "key_credential",
@@ -289,6 +307,7 @@
       },
       {
         "name": "missing mode",
+        "why": "missing mode",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "key_credential",
@@ -309,6 +328,7 @@
       },
       {
         "name": "missing principal",
+        "why": "missing principal",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "key_credential",
@@ -329,6 +349,7 @@
       },
       {
         "name": "missing grant_id",
+        "why": "missing grant_id",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "key_credential",
@@ -349,6 +370,7 @@
       },
       {
         "name": "missing grant_expires_at",
+        "why": "missing grant_expires_at",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "key_credential",
@@ -369,6 +391,7 @@
       },
       {
         "name": "missing working_directory",
+        "why": "missing working_directory",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "key_credential",
@@ -389,6 +412,7 @@
       },
       {
         "name": "lease id",
+        "why": "lease id",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "key_credential",
@@ -411,6 +435,7 @@
       },
       {
         "name": "generation",
+        "why": "generation",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "key_credential",
@@ -433,6 +458,7 @@
       },
       {
         "name": "public key in the result",
+        "why": "public key in the result",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "key_credential",
@@ -455,6 +481,7 @@
       },
       {
         "name": "user without the b- prefix",
+        "why": "user without the b- prefix",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "key_credential",
@@ -476,6 +503,7 @@
       },
       {
         "name": "31-hex grant id",
+        "why": "31-hex grant id",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "key_credential",
@@ -497,6 +525,7 @@
       },
       {
         "name": "uppercase grant id",
+        "why": "uppercase grant id",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "key_credential",
@@ -518,6 +547,7 @@
       },
       {
         "name": "valid_before with a fraction",
+        "why": "valid_before with a fraction",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "key_credential",
@@ -539,6 +569,7 @@
       },
       {
         "name": "valid_before with an offset",
+        "why": "valid_before with an offset",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "key_credential",
@@ -560,6 +591,7 @@
       },
       {
         "name": "grant_expires_at with an offset",
+        "why": "grant_expires_at with an offset",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "key_credential",
@@ -581,6 +613,7 @@
       },
       {
         "name": "certificate of an unaccepted key type",
+        "why": "certificate of an unaccepted key type",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "key_credential",
@@ -602,6 +635,7 @@
       },
       {
         "name": "relative working directory",
+        "why": "relative working directory",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "key_credential",
@@ -623,6 +657,7 @@
       },
       {
         "name": "principal with a space",
+        "why": "principal with a space",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "key_credential",
@@ -644,6 +679,7 @@
       },
       {
         "name": "empty result",
+        "why": "empty result",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "key_credential",
@@ -653,6 +689,7 @@
       },
       {
         "name": "operation of another route",
+        "why": "operation of another route",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "watcher_certificate",
@@ -674,6 +711,7 @@
       },
       {
         "name": "empty operation",
+        "why": "empty operation",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "",
@@ -686,6 +724,7 @@
       },
       {
         "name": "wrong version",
+        "why": "wrong version",
         "body": {
           "version": "superbench.remote.v2",
           "operation": "key_credential",
@@ -707,6 +746,7 @@
       },
       {
         "name": "ok reply with an error",
+        "why": "ok reply with an error",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "key_credential",
@@ -732,6 +772,7 @@
       },
       {
         "name": "error reply with a result",
+        "why": "error reply with a result",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "key_credential",
@@ -757,6 +798,7 @@
       },
       {
         "name": "ok reply without a result",
+        "why": "ok reply without a result",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "key_credential",
@@ -765,6 +807,7 @@
       },
       {
         "name": "not_found is not a door code",
+        "why": "not_found is not a door code",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "key_credential",
@@ -777,6 +820,7 @@
       },
       {
         "name": "policy_off is not a door code",
+        "why": "policy_off is not a door code",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "key_credential",
@@ -789,6 +833,7 @@
       },
       {
         "name": "empty error message",
+        "why": "empty error message",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "key_credential",
@@ -801,6 +846,7 @@
       },
       {
         "name": "error without a code",
+        "why": "error without a code",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "key_credential",
@@ -826,6 +872,7 @@
     "invalid": [
       {
         "name": "unknown operation",
+        "why": "unknown operation",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "policy_edit"
@@ -833,6 +880,7 @@
       },
       {
         "name": "operation of another route",
+        "why": "operation of another route",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_list"
@@ -840,6 +888,7 @@
       },
       {
         "name": "wrong version",
+        "why": "wrong version",
         "body": {
           "version": "superbench.remote.v2",
           "operation": "policy_show"
@@ -847,18 +896,21 @@
       },
       {
         "name": "missing operation",
+        "why": "missing operation",
         "body": {
           "version": "superbench.remote.v1"
         }
       },
       {
         "name": "missing version",
+        "why": "missing version",
         "body": {
           "operation": "policy_reload"
         }
       },
       {
         "name": "a key field",
+        "why": "a key field",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "policy_show",
@@ -867,6 +919,7 @@
       },
       {
         "name": "a public key line",
+        "why": "a public key line",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "policy_reload",
@@ -875,6 +928,7 @@
       },
       {
         "name": "a policy body",
+        "why": "a policy body",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "policy_reload",
@@ -1165,6 +1219,7 @@
     "invalid": [
       {
         "name": "a public key line on a key",
+        "why": "a public key line on a key",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "policy_show",
@@ -1210,6 +1265,7 @@
       },
       {
         "name": "fingerprint in MD5 form",
+        "why": "fingerprint in MD5 form",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "policy_show",
@@ -1254,6 +1310,7 @@
       },
       {
         "name": "42-character fingerprint",
+        "why": "42-character fingerprint",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "policy_show",
@@ -1298,6 +1355,7 @@
       },
       {
         "name": "fingerprint with padding",
+        "why": "fingerprint with padding",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "policy_show",
@@ -1342,6 +1400,7 @@
       },
       {
         "name": "key name with an uppercase letter",
+        "why": "key name with an uppercase letter",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "policy_show",
@@ -1386,6 +1445,7 @@
       },
       {
         "name": "key principal with a space",
+        "why": "key principal with a space",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "policy_show",
@@ -1430,6 +1490,7 @@
       },
       {
         "name": "key without grants",
+        "why": "key without grants",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "policy_show",
@@ -1462,6 +1523,7 @@
       },
       {
         "name": "key with null grants",
+        "why": "key with null grants",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "policy_show",
@@ -1495,6 +1557,7 @@
       },
       {
         "name": "grant mode admin",
+        "why": "grant mode admin",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "policy_show",
@@ -1534,6 +1597,7 @@
       },
       {
         "name": "31-hex grant id",
+        "why": "31-hex grant id",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "policy_show",
@@ -1573,6 +1637,7 @@
       },
       {
         "name": "grant scope with a wildcard",
+        "why": "grant scope with a wildcard",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "policy_show",
@@ -1612,6 +1677,7 @@
       },
       {
         "name": "grant without a scope",
+        "why": "grant without a scope",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "policy_show",
@@ -1650,6 +1716,7 @@
       },
       {
         "name": "grant with a created_by",
+        "why": "grant with a created_by",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "policy_show",
@@ -1690,6 +1757,7 @@
       },
       {
         "name": "coordinator uid 0",
+        "why": "coordinator uid 0",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "policy_show",
@@ -1740,6 +1808,7 @@
       },
       {
         "name": "coordinator uid 4294967295",
+        "why": "coordinator uid 4294967295",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "policy_show",
@@ -1790,6 +1859,7 @@
       },
       {
         "name": "coordinator max_grant_hours 169",
+        "why": "coordinator max_grant_hours 169",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "policy_show",
@@ -1840,6 +1910,7 @@
       },
       {
         "name": "coordinator with an empty ceiling",
+        "why": "coordinator with an empty ceiling",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "policy_show",
@@ -1887,6 +1958,7 @@
       },
       {
         "name": "ceiling selector without a value",
+        "why": "ceiling selector without a value",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "policy_show",
@@ -1936,6 +2008,7 @@
       },
       {
         "name": "coordinator name with an underscore",
+        "why": "coordinator name with an underscore",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "policy_show",
@@ -1986,6 +2059,7 @@
       },
       {
         "name": "missing keys",
+        "why": "missing keys",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "policy_show",
@@ -2011,6 +2085,7 @@
       },
       {
         "name": "missing keys_enabled",
+        "why": "missing keys_enabled",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "policy_show",
@@ -2058,6 +2133,7 @@
       },
       {
         "name": "keys_enabled as a string",
+        "why": "keys_enabled as a string",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "policy_show",
@@ -2108,6 +2184,7 @@
       },
       {
         "name": "an extra summary field",
+        "why": "an extra summary field",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "policy_show",
@@ -2159,6 +2236,7 @@
       },
       {
         "name": "ok reply with an empty operation",
+        "why": "ok reply with an empty operation",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "",
@@ -2209,6 +2287,7 @@
       },
       {
         "name": "operation of another route",
+        "why": "operation of another route",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "grant_list",
@@ -2259,6 +2338,7 @@
       },
       {
         "name": "watchers_off is not a policy code",
+        "why": "watchers_off is not a policy code",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "policy_show",
@@ -2271,6 +2351,7 @@
       },
       {
         "name": "invalid_policy without its prefix",
+        "why": "invalid_policy without its prefix",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "policy_reload",
@@ -2283,6 +2364,7 @@
       },
       {
         "name": "ok reply with an error",
+        "why": "ok reply with an error",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "policy_show",
@@ -2337,6 +2419,7 @@
       },
       {
         "name": "error reply with a result",
+        "why": "error reply with a result",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "policy_show",
@@ -2391,6 +2474,7 @@
       },
       {
         "name": "ok reply without a result",
+        "why": "ok reply without a result",
         "body": {
           "version": "superbench.remote.v1",
           "operation": "policy_show",
