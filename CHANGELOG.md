@@ -5,6 +5,8 @@ deploys the event relay to production.
 
 ## Unreleased
 
+## v0.0.29 — 2026-12-13
+
 ### Added
 
 - **Access grants in the plane API: `GET /api/access/grants`, `listAccessGrants`** (`schemas/http/accounts/plane.v1.openapi.json`, scope `access:read`). SuperToolkit, which caches them, asks for the grants of 1 to 200 principals (`principal`, repeated) and reads, per principal, its `status` (`active`, `suspended` or `unknown`), its own `accounts` in outside systems and its `grants` (system, resource, verbs, `expiresAt`, `source`), with the workspace's `policyVersion` and `generatedAt`. A principal that is not active carries no grants and no accounts, held by the schema. An individual grant (`source` `grant:…`) must carry an expiry, held by the schema; the answer is capped at 200 principals and has one entry per distinct principal asked about. The reader's rules (nesting verbs, `/*` prefixes, expiry) are in the operation's description. Response cases are in `fixtures/http/accounts/plane.v1.cases.json`, query cases in `fixtures/http/accounts/access-grants.v1.cases.json` (checked by `scripts/openapi.test.ts` only for now; Go does not read them until an `operations.<id>.parameters` slot exists). Access is authority in Accounts and enforced by SuperToolkit: see the charter record `decisions/2026-12-13-access-is-authority-in-accounts-enforced-by-supertoolkit.md`.

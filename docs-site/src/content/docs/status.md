@@ -1,9 +1,9 @@
 ---
 title: Status
-description: "Where Treaty stands: v0.0.28, what ships in it, what is not decided yet, and what is still to come."
+description: "Where Treaty stands: v0.0.29, what ships in it, what is not decided yet, and what is still to come."
 ---
 
-**Current version: v0.0.28**, released 2026-12-02. Treaty is early and moves quickly, so start here
+**Current version: v0.0.29**, released 2026-12-13. Treaty is early and moves quickly, so start here
 when you need to know what is solid and what is still open. You can trace every release in the
 [changelog](https://github.com/SuperJackfruitLabs/treaty/blob/main/CHANGELOG.md) and on the [GitHub
 releases page](https://github.com/SuperJackfruitLabs/treaty/releases).
@@ -14,9 +14,18 @@ releases page](https://github.com/SuperJackfruitLabs/treaty/releases).
   [`treaty-cloudevents`](/packages/cloudevents/), [`treaty-contracts`](/packages/contracts/),
   [`treaty-event-schemas`](/packages/event-schemas/), [`treaty-matrix-events`](/packages/matrix-events/),
   [`treaty-ecosystem-identity`](/packages/ecosystem-identity/) and [`treaty-outbox`](/packages/outbox/).
+- **[A Go module](/packages/go/)**, `github.com/SuperJackfruitLabs/treaty`, released by the same
+  tag since v0.0.29: every schema and case embedded, with a validator and a case runner.
 - **HTTP contracts** as OpenAPI 3.1, with cases: SuperPipeline's agent work loop, decisions,
-  approvals, push registration, board reads and placement; the Accounts API; AgentPod's Live
-  Activity tokens, capability catalog, fleet list and run evidence; SuperLibrary's API.
+  approvals, push registration, board reads and placement; the Accounts API, with the access
+  grants SuperToolkit reads since v0.0.29; AgentPod's Live
+  Activity tokens, capability catalog, fleet list and run evidence; SuperLibrary's API;
+  SuperWitness's runs; Salaam's operator socket, for AgentPod on the same host.
+- **The AgentPod–Salaam station**: the station file helper, host configuration, pins, the managed
+  MCP profile and the corpora both sides read, since v0.0.29.
+- **SuperToolkit's CLI output and policy file**, the JSON AgentPod reads from `stk`, and its
+  built-in service names, since v0.0.29.
+- **SuperBench's local API**, every schema with cases, since v0.0.29.
 - **SuperPipeline's MCP tools** as a tool catalog, **the suite's telemetry conventions**, and
   **the account-link URLs** as URL shapes: three forms, each plain data any language can read.
 - **The event schemas** for what SuperPipeline sends; the newest, `work.available` and
@@ -48,9 +57,10 @@ These contracts are planned, but you cannot depend on them yet:
 - **An audit event schema**, with the shared audit trail. The relay already keeps an `AUDIT`
   stream for `audit.>` subjects.
 - **A policy schema**, with governance policy.
-- **Salaam's station protocol** with AgentPod, and **SuperToolkit's managed protocols**, which
-  are not enabled anywhere yet.
-- **Packages for other languages.** Go, Rust and Swift readers vendor Treaty's data with
-  `treaty sync` and check it with `treaty verify`; generated packages come later.
+- **SuperToolkit's managed protocols**, which are not enabled anywhere yet. Their corpora are in
+  Treaty as data, marked proposed.
+- **Packages for Rust and Swift.** Those readers vendor Treaty's data with `treaty sync` and check
+  it with `treaty verify`; generated packages come later.
 
-Run reports are the exception, not a missing Treaty contract: SuperWitness owns and publishes their schema.
+Run reports are held byte for byte at the address SuperWitness publishes them under, and
+SuperWitness still owns their schema.
