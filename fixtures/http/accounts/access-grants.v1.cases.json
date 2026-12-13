@@ -1,4 +1,5 @@
 {
+  "description": "Query-parameter cases for listAccessGrants. Each case body is a map of query parameter name to its repeated values (valid: label -> map; invalid: {why, body: map}). Checked by scripts/openapi.test.ts only for now; Go does not read it. Pending a conventional operations.<id>.parameters slot in the operation's cases file that Go also reads.",
   "valid": {
     "one principal": {
       "principal": [
