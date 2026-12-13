@@ -1,0 +1,785 @@
+{
+  "version": "superbench.remote-public-fixtures.v1",
+  "status": "proposed; structural conformance is not runtime evidence",
+  "status-response": {
+    "valid": {
+      "public listener serving": {
+        "version": "superbench.remote.v1",
+        "operation": "remote_status",
+        "ok": true,
+        "result": {
+          "address": "10.0.0.5:2222",
+          "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+          "remote": [],
+          "certificates": [],
+          "sessions": [],
+          "features": [
+            "keys",
+            "labels",
+            "oidc",
+            "public",
+            "watchers"
+          ],
+          "public_address": "203.0.113.7:2223"
+        }
+      },
+      "public listener on an ipv6 address": {
+        "version": "superbench.remote.v1",
+        "operation": "remote_status",
+        "ok": true,
+        "result": {
+          "address": "10.0.0.5:2222",
+          "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+          "remote": [],
+          "certificates": [],
+          "sessions": [],
+          "features": [
+            "labels",
+            "public"
+          ],
+          "public_address": "[2001:db8::7]:2223"
+        }
+      },
+      "public listener off": {
+        "version": "superbench.remote.v1",
+        "operation": "remote_status",
+        "ok": true,
+        "result": {
+          "address": "10.0.0.5:2222",
+          "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+          "remote": [],
+          "certificates": [],
+          "sessions": [],
+          "features": [
+            "keys",
+            "labels",
+            "oidc",
+            "watchers"
+          ]
+        }
+      },
+      "flags off": {
+        "version": "superbench.remote.v1",
+        "operation": "remote_status",
+        "ok": true,
+        "result": {
+          "address": "10.0.0.5:2222",
+          "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+          "remote": [],
+          "certificates": [],
+          "sessions": [],
+          "features": [
+            "labels"
+          ]
+        }
+      }
+    },
+    "invalid": [
+      {
+        "name": "public_address without a port",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "remote_status",
+          "ok": true,
+          "result": {
+            "address": "10.0.0.5:2222",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "remote": [],
+            "certificates": [],
+            "sessions": [],
+            "features": [
+              "labels",
+              "public"
+            ],
+            "public_address": "203.0.113.7"
+          }
+        }
+      },
+      {
+        "name": "public_address that is a hostname",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "remote_status",
+          "ok": true,
+          "result": {
+            "address": "10.0.0.5:2222",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "remote": [],
+            "certificates": [],
+            "sessions": [],
+            "features": [
+              "labels",
+              "public"
+            ],
+            "public_address": "bench.example.com:2223"
+          }
+        }
+      },
+      {
+        "name": "public_address with a scheme",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "remote_status",
+          "ok": true,
+          "result": {
+            "address": "10.0.0.5:2222",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "remote": [],
+            "certificates": [],
+            "sessions": [],
+            "features": [
+              "labels",
+              "public"
+            ],
+            "public_address": "tcp://203.0.113.7:2223"
+          }
+        }
+      },
+      {
+        "name": "empty public_address",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "remote_status",
+          "ok": true,
+          "result": {
+            "address": "10.0.0.5:2222",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "remote": [],
+            "certificates": [],
+            "sessions": [],
+            "features": [
+              "labels",
+              "public"
+            ],
+            "public_address": ""
+          }
+        }
+      },
+      {
+        "name": "public_address that is not a string",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "remote_status",
+          "ok": true,
+          "result": {
+            "address": "10.0.0.5:2222",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "remote": [],
+            "certificates": [],
+            "sessions": [],
+            "features": [
+              "labels",
+              "public"
+            ],
+            "public_address": 2223
+          }
+        }
+      },
+      {
+        "name": "an uppercase feature",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "remote_status",
+          "ok": true,
+          "result": {
+            "address": "10.0.0.5:2222",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "remote": [],
+            "certificates": [],
+            "sessions": [],
+            "features": [
+              "Public"
+            ]
+          }
+        }
+      },
+      {
+        "name": "a feature starting with a digit",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "remote_status",
+          "ok": true,
+          "result": {
+            "address": "10.0.0.5:2222",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "remote": [],
+            "certificates": [],
+            "sessions": [],
+            "features": [
+              "1public"
+            ]
+          }
+        }
+      },
+      {
+        "name": "a feature with a hyphen",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "remote_status",
+          "ok": true,
+          "result": {
+            "address": "10.0.0.5:2222",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "remote": [],
+            "certificates": [],
+            "sessions": [],
+            "features": [
+              "public-listener"
+            ]
+          }
+        }
+      },
+      {
+        "name": "a feature over 32 characters",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "remote_status",
+          "ok": true,
+          "result": {
+            "address": "10.0.0.5:2222",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "remote": [],
+            "certificates": [],
+            "sessions": [],
+            "features": [
+              "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            ]
+          }
+        }
+      },
+      {
+        "name": "a repeated feature",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "remote_status",
+          "ok": true,
+          "result": {
+            "address": "10.0.0.5:2222",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "remote": [],
+            "certificates": [],
+            "sessions": [],
+            "features": [
+              "public",
+              "public"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "credential-response": {
+    "valid": {
+      "issued with a public address": {
+        "version": "superbench.remote.v1",
+        "operation": "writer_certificate",
+        "ok": true,
+        "result": {
+          "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+          "user": "b-11111111111111111111111111111111",
+          "address": "10.0.0.5:2222",
+          "public_address": "203.0.113.7:2223",
+          "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+          "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+          "lease_id": "22222222222222222222222222222222",
+          "generation": 3,
+          "valid_before": "2026-11-25T12:30:00.123456789Z",
+          "working_directory": "/bounded/benches/card-1"
+        }
+      },
+      "issued without a public address": {
+        "version": "superbench.remote.v1",
+        "operation": "writer_certificate",
+        "ok": true,
+        "result": {
+          "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+          "user": "b-11111111111111111111111111111111",
+          "address": "10.0.0.5:2222",
+          "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+          "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+          "lease_id": "22222222222222222222222222222222",
+          "generation": 3,
+          "valid_before": "2026-11-25T12:30:00.123456789Z",
+          "working_directory": "/bounded/benches/card-1"
+        }
+      },
+      "issued with an ipv6 public address": {
+        "version": "superbench.remote.v1",
+        "operation": "writer_certificate",
+        "ok": true,
+        "result": {
+          "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+          "user": "b-11111111111111111111111111111111",
+          "address": "10.0.0.5:2222",
+          "public_address": "[2001:db8::7]:2223",
+          "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+          "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+          "lease_id": "22222222222222222222222222222222",
+          "generation": 3,
+          "valid_before": "2026-11-25T12:30:00.123456789Z",
+          "working_directory": "/bounded/benches/card-1"
+        }
+      }
+    },
+    "invalid": [
+      {
+        "name": "public_address without a port",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "writer_certificate",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-11111111111111111111111111111111",
+            "address": "10.0.0.5:2222",
+            "public_address": "203.0.113.7",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "lease_id": "22222222222222222222222222222222",
+            "generation": 3,
+            "valid_before": "2026-11-25T12:30:00.123456789Z",
+            "working_directory": "/bounded/benches/card-1"
+          }
+        }
+      },
+      {
+        "name": "public_address that is a hostname",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "writer_certificate",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-11111111111111111111111111111111",
+            "address": "10.0.0.5:2222",
+            "public_address": "bench.example.com:2223",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "lease_id": "22222222222222222222222222222222",
+            "generation": 3,
+            "valid_before": "2026-11-25T12:30:00.123456789Z",
+            "working_directory": "/bounded/benches/card-1"
+          }
+        }
+      },
+      {
+        "name": "public_address with a scheme",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "writer_certificate",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-11111111111111111111111111111111",
+            "address": "10.0.0.5:2222",
+            "public_address": "tcp://203.0.113.7:2223",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "lease_id": "22222222222222222222222222222222",
+            "generation": 3,
+            "valid_before": "2026-11-25T12:30:00.123456789Z",
+            "working_directory": "/bounded/benches/card-1"
+          }
+        }
+      },
+      {
+        "name": "empty public_address",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "writer_certificate",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-11111111111111111111111111111111",
+            "address": "10.0.0.5:2222",
+            "public_address": "",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "lease_id": "22222222222222222222222222222222",
+            "generation": 3,
+            "valid_before": "2026-11-25T12:30:00.123456789Z",
+            "working_directory": "/bounded/benches/card-1"
+          }
+        }
+      },
+      {
+        "name": "public_address that is not a string",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "writer_certificate",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-11111111111111111111111111111111",
+            "address": "10.0.0.5:2222",
+            "public_address": 2223,
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "lease_id": "22222222222222222222222222222222",
+            "generation": 3,
+            "valid_before": "2026-11-25T12:30:00.123456789Z",
+            "working_directory": "/bounded/benches/card-1"
+          }
+        }
+      }
+    ]
+  },
+  "watch-response": {
+    "valid": {
+      "issued with a public address": {
+        "version": "superbench.remote.v1",
+        "operation": "watcher_certificate",
+        "ok": true,
+        "result": {
+          "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+          "user": "b-0123456789abcdef0123456789abcdef",
+          "address": "10.0.0.5:2222",
+          "public_address": "203.0.113.7:2223",
+          "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+          "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+          "grant_id": "89abcdef0123456789abcdef01234567",
+          "principal": "agentpod:usr_1",
+          "valid_before": "2026-11-29T12:15:00Z",
+          "working_directory": "/bounded/benches/card-1",
+          "grant_expires_at": "2026-11-29T20:00:00Z"
+        }
+      },
+      "issued without a public address": {
+        "version": "superbench.remote.v1",
+        "operation": "watcher_certificate",
+        "ok": true,
+        "result": {
+          "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+          "user": "b-0123456789abcdef0123456789abcdef",
+          "address": "10.0.0.5:2222",
+          "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+          "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+          "grant_id": "89abcdef0123456789abcdef01234567",
+          "principal": "agentpod:usr_1",
+          "valid_before": "2026-11-29T12:15:00Z",
+          "working_directory": "/bounded/benches/card-1",
+          "grant_expires_at": "2026-11-29T20:00:00Z"
+        }
+      }
+    },
+    "invalid": [
+      {
+        "name": "public_address without a port",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "watcher_certificate",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "public_address": "203.0.113.7",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "grant_id": "89abcdef0123456789abcdef01234567",
+            "principal": "agentpod:usr_1",
+            "valid_before": "2026-11-29T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": "2026-11-29T20:00:00Z"
+          }
+        }
+      },
+      {
+        "name": "public_address that is a hostname",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "watcher_certificate",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "public_address": "bench.example.com:2223",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "grant_id": "89abcdef0123456789abcdef01234567",
+            "principal": "agentpod:usr_1",
+            "valid_before": "2026-11-29T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": "2026-11-29T20:00:00Z"
+          }
+        }
+      },
+      {
+        "name": "public_address with a scheme",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "watcher_certificate",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "public_address": "tcp://203.0.113.7:2223",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "grant_id": "89abcdef0123456789abcdef01234567",
+            "principal": "agentpod:usr_1",
+            "valid_before": "2026-11-29T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": "2026-11-29T20:00:00Z"
+          }
+        }
+      },
+      {
+        "name": "empty public_address",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "watcher_certificate",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "public_address": "",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "grant_id": "89abcdef0123456789abcdef01234567",
+            "principal": "agentpod:usr_1",
+            "valid_before": "2026-11-29T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": "2026-11-29T20:00:00Z"
+          }
+        }
+      },
+      {
+        "name": "public_address that is not a string",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "watcher_certificate",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "public_address": 2223,
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "grant_id": "89abcdef0123456789abcdef01234567",
+            "principal": "agentpod:usr_1",
+            "valid_before": "2026-11-29T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": "2026-11-29T20:00:00Z"
+          }
+        }
+      }
+    ]
+  },
+  "door-response": {
+    "valid": {
+      "key_credential with a public address": {
+        "version": "superbench.remote.v1",
+        "operation": "key_credential",
+        "ok": true,
+        "result": {
+          "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+          "user": "b-0123456789abcdef0123456789abcdef",
+          "address": "10.0.0.5:2222",
+          "public_address": "203.0.113.7:2223",
+          "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+          "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+          "mode": "read",
+          "principal": "alice",
+          "grant_id": "89abcdef0123456789abcdef01234567",
+          "valid_before": "2026-11-30T12:15:00Z",
+          "working_directory": "/bounded/benches/card-1",
+          "grant_expires_at": ""
+        }
+      },
+      "key_credential without a public address": {
+        "version": "superbench.remote.v1",
+        "operation": "key_credential",
+        "ok": true,
+        "result": {
+          "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+          "user": "b-0123456789abcdef0123456789abcdef",
+          "address": "10.0.0.5:2222",
+          "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+          "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+          "mode": "read",
+          "principal": "alice",
+          "grant_id": "89abcdef0123456789abcdef01234567",
+          "valid_before": "2026-11-30T12:15:00Z",
+          "working_directory": "/bounded/benches/card-1",
+          "grant_expires_at": ""
+        }
+      },
+      "oidc_credential with a public address": {
+        "version": "superbench.remote.v1",
+        "operation": "oidc_credential",
+        "ok": true,
+        "result": {
+          "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+          "user": "b-0123456789abcdef0123456789abcdef",
+          "address": "10.0.0.5:2222",
+          "public_address": "203.0.113.7:2223",
+          "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+          "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+          "mode": "read",
+          "principal": "accounts:prn_abc",
+          "grant_id": "0123456789abcdef0123456789abcdef",
+          "valid_before": "2026-11-30T12:15:00Z",
+          "working_directory": "/bounded/benches/card-1",
+          "grant_expires_at": ""
+        }
+      },
+      "oidc_credential without a public address": {
+        "version": "superbench.remote.v1",
+        "operation": "oidc_credential",
+        "ok": true,
+        "result": {
+          "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+          "user": "b-0123456789abcdef0123456789abcdef",
+          "address": "10.0.0.5:2222",
+          "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+          "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+          "mode": "read",
+          "principal": "accounts:prn_abc",
+          "grant_id": "0123456789abcdef0123456789abcdef",
+          "valid_before": "2026-11-30T12:15:00Z",
+          "working_directory": "/bounded/benches/card-1",
+          "grant_expires_at": ""
+        }
+      }
+    },
+    "invalid": [
+      {
+        "name": "public_address without a port",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "key_credential",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "public_address": "203.0.113.7",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "mode": "read",
+            "principal": "alice",
+            "grant_id": "89abcdef0123456789abcdef01234567",
+            "valid_before": "2026-11-30T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": ""
+          }
+        }
+      },
+      {
+        "name": "public_address that is a hostname",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "key_credential",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "public_address": "bench.example.com:2223",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "mode": "read",
+            "principal": "alice",
+            "grant_id": "89abcdef0123456789abcdef01234567",
+            "valid_before": "2026-11-30T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": ""
+          }
+        }
+      },
+      {
+        "name": "public_address with a scheme",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "key_credential",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "public_address": "tcp://203.0.113.7:2223",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "mode": "read",
+            "principal": "alice",
+            "grant_id": "89abcdef0123456789abcdef01234567",
+            "valid_before": "2026-11-30T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": ""
+          }
+        }
+      },
+      {
+        "name": "empty public_address",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "key_credential",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "public_address": "",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "mode": "read",
+            "principal": "alice",
+            "grant_id": "89abcdef0123456789abcdef01234567",
+            "valid_before": "2026-11-30T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": ""
+          }
+        }
+      },
+      {
+        "name": "public_address that is not a string",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "key_credential",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "public_address": 2223,
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "mode": "read",
+            "principal": "alice",
+            "grant_id": "89abcdef0123456789abcdef01234567",
+            "valid_before": "2026-11-30T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": ""
+          }
+        }
+      },
+      {
+        "name": "oidc_credential with a bad public_address",
+        "body": {
+          "version": "superbench.remote.v1",
+          "operation": "oidc_credential",
+          "ok": true,
+          "result": {
+            "certificate": "ssh-ed25519-cert-v01@openssh.com AAAAIHNzaC1lZDI1NTE5LWNlcnQtdjAxQG9wZW5zc2guY29t",
+            "user": "b-0123456789abcdef0123456789abcdef",
+            "address": "10.0.0.5:2222",
+            "public_address": "203.0.113.7:",
+            "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGhvc3Qta2V5LWZpeHR1cmU",
+            "host_key_fingerprint": "SHA256:abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG",
+            "mode": "read",
+            "principal": "accounts:prn_abc",
+            "grant_id": "0123456789abcdef0123456789abcdef",
+            "valid_before": "2026-11-30T12:15:00Z",
+            "working_directory": "/bounded/benches/card-1",
+            "grant_expires_at": ""
+          }
+        }
+      }
+    ]
+  }
+}

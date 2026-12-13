@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/SuperJackfruitLabs/treaty/main/schemas/treaty/error-codes.v3.json",
   "title": "treaty error codes",
-  "description": "Every error code a suite product's API returns, with its status and the envelope it travels in. v3 adds the code-error.v1 envelope, for local IPC only; v2 (error.v1, flat-error.v1, matrix-error.v1) and v1 (error.v1, flat-error.v1) stay beside it for readers pinned to them.",
+  "description": "Every error code a suite product's API returns, with its status and the envelope it travels in. v3 adds the code-error.v1 envelope; v1 and v2, whose envelope enums are closed, stay beside it for readers pinned to them.",
   "type": "object",
   "required": ["registry", "version", "codes"],
   "properties": {

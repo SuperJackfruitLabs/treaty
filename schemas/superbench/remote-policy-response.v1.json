@@ -1,0 +1,337 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/SuperJackfruitLabs/treaty/main/schemas/superbench/remote-policy-response.v1.json",
+  "title": "PROPOSED SuperBench remote policy reply",
+  "description": "Reply to /v2/remote/policy: ok true with the policy in force (HTTP 200), after a reload the new one, or ok false with an error. The result names each listed key by its SHA256 fingerprint, never its public key line, and each key grant by the ID its certificates name, and each trusted token issuer by name, issuer, audience and JWKS source (a jwks_uri, or \"inline (N keys)\"), never key material; no array is null. HTTP status carries the refusal class: 400 invalid_request (a malformed request) or invalid_policy (the reload's file was refused; the message is \"remote policy refused: <reason>\" and the running policy is kept), 403 forbidden (not an operator, or a uid the policy names as a coordinator), 404 policy_off (remote watchers, remote keys and remote OIDC are all off), 503 unavailable. The method, media-type and size checks come first: 405, 415 and 413 are invalid_request with operation \"\". After that a refusal carries the operation if the body names policy_show or policy_reload, and \"\" if it does not. The reply schema is closed.",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "operation", "ok", "result"],
+      "properties": {
+        "version": {
+          "const": "superbench.remote.v1"
+        },
+        "operation": {
+          "enum": ["policy_show", "policy_reload"]
+        },
+        "ok": {
+          "const": true
+        },
+        "result": {
+          "$ref": "#/$defs/summary"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "operation", "ok", "error"],
+      "properties": {
+        "version": {
+          "const": "superbench.remote.v1"
+        },
+        "operation": {
+          "enum": ["policy_show", "policy_reload", ""]
+        },
+        "ok": {
+          "const": false
+        },
+        "error": {
+          "$ref": "#/$defs/error"
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "keys_enabled",
+        "watchers_enabled",
+        "oidc_enabled",
+        "coordinators",
+        "keys",
+        "issuers"
+      ],
+      "properties": {
+        "keys_enabled": {
+          "type": "boolean"
+        },
+        "watchers_enabled": {
+          "type": "boolean"
+        },
+        "coordinators": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/coordinator"
+          }
+        },
+        "keys": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/$defs/key"
+          }
+        },
+        "oidc_enabled": {
+          "type": "boolean"
+        },
+        "issuers": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/issuer"
+          }
+        }
+      }
+    },
+    "coordinator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "uid", "ceiling", "max_grant_hours"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,31}$"
+        },
+        "uid": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967294
+        },
+        "ceiling": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]{0,31}=(\\*|[A-Za-z0-9][A-Za-z0-9_.:-]{0,127})$"
+          }
+        },
+        "max_grant_hours": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 168
+        }
+      }
+    },
+    "key": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "principal", "fingerprint", "grants"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,31}$"
+        },
+        "principal": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._@:+-]{0,127}$"
+        },
+        "fingerprint": {
+          "type": "string",
+          "minLength": 50,
+          "maxLength": 50,
+          "pattern": "^SHA256:[A-Za-z0-9+/]{43}$"
+        },
+        "grants": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/grant"
+          }
+        }
+      }
+    },
+    "grant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["grant_id", "mode", "scope"],
+      "properties": {
+        "grant_id": {
+          "type": "string",
+          "minLength": 32,
+          "maxLength": 32,
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "mode": {
+          "enum": ["read", "write"]
+        },
+        "scope": {
+          "type": "string",
+          "pattern": "^(bench:[a-f0-9]{32}|label:[a-z][a-z0-9_.-]{0,31}=[A-Za-z0-9][A-Za-z0-9_.:-]{0,127})$"
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message"],
+      "properties": {
+        "code": {
+          "enum": [
+            "invalid_request",
+            "invalid_policy",
+            "forbidden",
+            "policy_off",
+            "unavailable"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "if": {
+        "properties": {
+          "code": {
+            "const": "invalid_policy"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "message": {
+            "pattern": "^remote policy refused: "
+          }
+        }
+      }
+    },
+    "issuer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "issuer",
+        "audience",
+        "jwks",
+        "max_token_seconds",
+        "rules",
+        "status"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,31}$"
+        },
+        "issuer": {
+          "type": "string",
+          "minLength": 9,
+          "pattern": "^https://"
+        },
+        "audience": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^[\\u0020-\\u007e]+$"
+        },
+        "jwks": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(https://.+|inline \\([0-9]+ keys?\\))$"
+        },
+        "max_token_seconds": {
+          "type": "integer",
+          "minimum": 60,
+          "maximum": 3600
+        },
+        "rules": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/rule"
+          }
+        },
+        "status": {
+          "$ref": "#/$defs/issuer_status"
+        }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "match", "grants"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 16,
+          "pattern": "^[a-f0-9]{16}$"
+        },
+        "match": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 8,
+          "propertyNames": {
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$",
+            "not": {
+              "enum": ["iss", "aud", "exp", "nbf", "iat", "jti"]
+            }
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "grants": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/grant_scope"
+          }
+        }
+      }
+    },
+    "grant_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "scope"],
+      "properties": {
+        "mode": {
+          "enum": ["read", "write"]
+        },
+        "scope": {
+          "type": "string",
+          "pattern": "^(bench:[a-f0-9]{32}|label:[a-z][a-z0-9_.-]{0,31}=[A-Za-z0-9][A-Za-z0-9_.:-]{0,127})$"
+        }
+      }
+    },
+    "issuer_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["last_fetched", "keys", "last_error"],
+      "description": "last_fetched is \"\" for an inline set or one never fetched; keys is the usable key count; last_error is the class of the last failed fetch, \"\" for none.",
+      "properties": {
+        "last_fetched": {
+          "oneOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "string",
+              "minLength": 20,
+              "maxLength": 20,
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+            }
+          ]
+        },
+        "keys": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "last_error": {
+          "type": "string",
+          "maxLength": 64
+        }
+      }
+    }
+  }
+}

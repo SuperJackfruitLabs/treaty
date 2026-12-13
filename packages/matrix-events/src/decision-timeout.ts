@@ -15,6 +15,7 @@ import {
   type DecisionKind,
   type DecisionTimeoutDelivery,
 } from "./deliveries.ts";
+import { cutText } from "./cut.ts";
 
 /** The structured half of an escalation notice, so a client can render it (charter §3). */
 export const DECISION_ESCALATED_SUITE_TYPE =
@@ -122,8 +123,7 @@ const WAITING_FOR: Record<DecisionKind, string> = {
 };
 
 /** Cut to `max` characters, marking the cut. `gate-wire`'s, restated so that file can import this one. */
-const cut = (max: number) => (v: string) =>
-  v.length > max ? `${v.slice(0, max - 1)}…` : v;
+const cut = (max: number) => (v: string) => cutText(v, max);
 
 const TITLE_MAX = 120;
 const STAGE_MAX = 80;

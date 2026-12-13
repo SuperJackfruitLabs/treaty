@@ -290,6 +290,112 @@
             }
           ],
           "ts": "2026-11-10T09:30:00.000Z"
+        },
+        "run-and-references": {
+          "event": "gate.pending",
+          "boardId": "brd_134a0ddb6d434478",
+          "boardName": "Developer Experience",
+          "cardId": "crd_0f3c9a2b7d4e4a11",
+          "gateId": "gte_5a1b2c3d4e5f6071",
+          "stageKey": "review",
+          "returnStageKey": "research",
+          "cardTitle": "Research this",
+          "producedBy": "agt_9e8d7c6b5a493827",
+          "handoffSummary": "Two sources.",
+          "options": [
+            {
+              "id": "approve",
+              "label": "Approve",
+              "meaning": "approve",
+              "needsComment": false
+            },
+            {
+              "id": "request_changes",
+              "label": "Request changes",
+              "meaning": "revise",
+              "needsComment": true
+            },
+            {
+              "id": "reject",
+              "label": "Reject",
+              "meaning": "reject",
+              "needsComment": false
+            }
+          ],
+          "ts": "2026-11-10T09:30:00.000Z",
+          "runId": "run_12",
+          "references": [
+            {
+              "id": "ref_01",
+              "cardId": "crd_0f3c9a2b7d4e4a11",
+              "url": "https://app.superlibrary.dev/a/itm_0123456789abcdef/v/3",
+              "title": "Release evidence",
+              "subtitle": null,
+              "provider": "superlibrary",
+              "sourceType": "artifact",
+              "externalId": "itm_0123456789abcdef",
+              "metadata": null,
+              "syncState": "synced",
+              "lastSyncedAt": null,
+              "addedBy": "agent",
+              "runId": "run_12",
+              "createdAt": "2026-11-10T09:30:00.000Z",
+              "updatedAt": null,
+              "version": "3"
+            },
+            {
+              "id": "ref_02",
+              "cardId": "crd_0f3c9a2b7d4e4a11",
+              "url": "https://github.com/acme/app/pull/42",
+              "title": "Fix the login redirect",
+              "subtitle": null,
+              "provider": "github",
+              "sourceType": "pull_request",
+              "externalId": "acme/app#42",
+              "metadata": null,
+              "syncState": "synced",
+              "lastSyncedAt": null,
+              "addedBy": "agent",
+              "runId": "run_12",
+              "createdAt": "2026-11-10T09:30:00.000Z",
+              "updatedAt": null
+            }
+          ]
+        },
+        "no-run-no-references": {
+          "event": "gate.pending",
+          "boardId": "brd_134a0ddb6d434478",
+          "boardName": "Developer Experience",
+          "cardId": "crd_0f3c9a2b7d4e4a11",
+          "gateId": "gte_5a1b2c3d4e5f6071",
+          "stageKey": "review",
+          "returnStageKey": "research",
+          "cardTitle": "Research this",
+          "producedBy": "agt_9e8d7c6b5a493827",
+          "handoffSummary": "Two sources.",
+          "options": [
+            {
+              "id": "approve",
+              "label": "Approve",
+              "meaning": "approve",
+              "needsComment": false
+            },
+            {
+              "id": "request_changes",
+              "label": "Request changes",
+              "meaning": "revise",
+              "needsComment": true
+            },
+            {
+              "id": "reject",
+              "label": "Reject",
+              "meaning": "reject",
+              "needsComment": false
+            }
+          ],
+          "ts": "2026-11-10T09:30:00.000Z",
+          "runId": null,
+          "references": []
         }
       },
       "invalid": [
@@ -584,6 +690,84 @@
               }
             ],
             "ts": "2026-11-10T09:30:00.000Z"
+          }
+        },
+        {
+          "why": "a reference with no url",
+          "body": {
+            "event": "gate.pending",
+            "boardId": "brd_134a0ddb6d434478",
+            "boardName": "Developer Experience",
+            "cardId": "crd_0f3c9a2b7d4e4a11",
+            "gateId": "gte_5a1b2c3d4e5f6071",
+            "stageKey": "review",
+            "returnStageKey": "research",
+            "cardTitle": "Research this",
+            "producedBy": "agt_9e8d7c6b5a493827",
+            "handoffSummary": "Two sources.",
+            "options": [
+              {
+                "id": "approve",
+                "label": "Approve",
+                "meaning": "approve",
+                "needsComment": false
+              },
+              {
+                "id": "request_changes",
+                "label": "Request changes",
+                "meaning": "revise",
+                "needsComment": true
+              },
+              {
+                "id": "reject",
+                "label": "Reject",
+                "meaning": "reject",
+                "needsComment": false
+              }
+            ],
+            "ts": "2026-11-10T09:30:00.000Z",
+            "references": [
+              {
+                "title": "no url"
+              }
+            ]
+          }
+        },
+        {
+          "why": "a run id that is a number",
+          "body": {
+            "event": "gate.pending",
+            "boardId": "brd_134a0ddb6d434478",
+            "boardName": "Developer Experience",
+            "cardId": "crd_0f3c9a2b7d4e4a11",
+            "gateId": "gte_5a1b2c3d4e5f6071",
+            "stageKey": "review",
+            "returnStageKey": "research",
+            "cardTitle": "Research this",
+            "producedBy": "agt_9e8d7c6b5a493827",
+            "handoffSummary": "Two sources.",
+            "options": [
+              {
+                "id": "approve",
+                "label": "Approve",
+                "meaning": "approve",
+                "needsComment": false
+              },
+              {
+                "id": "request_changes",
+                "label": "Request changes",
+                "meaning": "revise",
+                "needsComment": true
+              },
+              {
+                "id": "reject",
+                "label": "Reject",
+                "meaning": "reject",
+                "needsComment": false
+              }
+            ],
+            "ts": "2026-11-10T09:30:00.000Z",
+            "runId": 12
           }
         }
       ]

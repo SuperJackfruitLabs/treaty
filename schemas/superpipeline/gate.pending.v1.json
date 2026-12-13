@@ -51,6 +51,39 @@
       "type": ["string", "null"],
       "description": "What the reviewer is asked to approve; null for a gate with no handoff."
     },
+    "runId": {
+      "type": ["string", "null"],
+      "description": "The run whose work the gate judges (the gate's run_id); null for a gate no run opened. Carried on gate.v2 as run_id."
+    },
+    "references": {
+      "type": "array",
+      "description": "What the run that opened the gate linked, oldest first: the board's ReferenceView for each. Empty when that run linked nothing or no run opened the gate. Carried on gate.v2 for reference only.",
+      "items": {
+        "type": "object",
+        "required": ["url"],
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "title": {
+            "type": ["string", "null"]
+          },
+          "provider": {
+            "type": "string"
+          },
+          "sourceType": {
+            "type": "string"
+          },
+          "externalId": {
+            "type": ["string", "null"]
+          },
+          "version": {
+            "type": "string",
+            "description": "The fixed version the URL names (a SuperLibrary item's /v/<n>, a commit's sha), only when it names one."
+          }
+        }
+      }
+    },
     "approvalSubject": {
       "oneOf": [
         {

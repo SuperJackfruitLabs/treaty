@@ -7,9 +7,9 @@ publishes at its own URL, held here byte for byte with that `$id`; `contracts/pu
 lists it (`superwitness/run-report.v1.json`).
 
 - `common/`: pieces other contracts reference, such as the error envelopes (`error.v1`,
-  `flat-error.v1`, `matrix-error.v1`, and RFC 6750's `oauth-bearer-error.v1`). `code-error.v1`,
-  Salaam's `{code, error}`, is for local IPC only: a socket or helper on one host, never an HTTP
-  API between products.
+  `flat-error.v1`, `matrix-error.v1`, `code-error.v1`, and RFC 6750's `oauth-bearer-error.v1`).
+  `socket-error.v1`, Salaam's `{code, error}`, is for local IPC only: a socket or helper on one
+  host, never an HTTP API between products.
 - `agentpod-salaam/`: what AgentPod and Salaam exchange on one station beside the operator
   socket: the station file helper's stdio, the host configuration commands, the pins file, the
   managed MCP profile and the ACP extension shapes. Cases in `fixtures/agentpod-salaam/cases.json`;
@@ -137,6 +137,12 @@ TypeScript that builds and reads them.
 - `subject.expires_at` (gate.v2, question.v2, delivery.v2, permission.v2) is an RFC 3339 date-time with
   seconds and an explicit offset, or null. It carries both `"format": "date-time"` and a `pattern`,
   because a validator need not assert `format`; `isSubjectExpiry` is the same rule in TypeScript.
+- A gate's `references[].url` and the `deep_link` on permission.v2 and turn.v1 carry one URL
+  `pattern`, the link rule (`SAFE_HTTPS_LINK_PATTERN`, `isSafeHttpsLink` in TypeScript); a
+  reference's `label` refuses control, format and line or paragraph separator characters with
+  `^[^\p{Cc}\p{Cf}\p{Zl}\p{Zp}]+$`. **A `\p{…}` pattern needs a Unicode-aware validator:** ECMA-262
+  with the `u` flag, as JSON Schema 2020-12 specifies, Go's `regexp` or Rust's `regex`. Python's
+  standard `re` does not know `\p{…}`; a Python reader uses the `regex` module or skips the pattern.
 - `x-uniqueBy` lists the paths whose values must not repeat, the one rule JSON Schema cannot state:
   `options[].id` is the `id` of every option.
 - `fixtures/matrix-events/examples.json` is the corpus they are checked against, built by

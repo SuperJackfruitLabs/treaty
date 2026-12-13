@@ -17,6 +17,7 @@ import type {
   DecisionPulledBackDelivery,
   DecisionReleasedDelivery,
 } from "./deliveries.ts";
+import { cutText } from "./cut.ts";
 import { isIsoTime } from "./decision-timeout.ts";
 
 /** A person pulling a held approval back from chat: an `m.room.message` carrying this marker. */
@@ -155,8 +156,7 @@ function cutBytes(v: string, max: number): string {
   return out;
 }
 
-const cutChars = (v: string, max: number) =>
-  v.length > max ? `${v.slice(0, max - 1)}…` : v;
+const cutChars = (v: string, max: number) => cutText(v, max);
 
 /**
  * Is this a `decision.released` this hub can act on? Used on the signed push, because authenticated

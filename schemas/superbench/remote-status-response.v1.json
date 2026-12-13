@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/SuperJackfruitLabs/treaty/main/schemas/superbench/remote-status-response.v1.json",
-  "title": "PROPOSED SuperBench remote status reply",
-  "description": "Reply to /v2/remote/status: ok true with a result (HTTP 200), or ok false with an error. HTTP status carries the refusal class: 400, 405, 413 and 415 invalid_request, 403 forbidden, 503 unavailable. The result lists the live remote executions by lease identity, sorted by key, and the newest certificate and session audit rows (at most 50 each). Serials are random 63-bit values, sent as decimal strings. A session still open has an empty ended_at and end_reason. Closed: a new field needs a new version. A peer the service does not authorize at all is refused before this route, in response.v2's envelope.",
+  "title": "PROPOSED SuperBench remote status reply: features and workspace labels",
+  "description": "Reply to /v2/remote/status. Only what a client needs to decide what a host supports is pinned: the result requires features, an open array of unique strings that each match ^[a-z][a-z0-9_]{0,31}$. It is a pattern, not an enum, so a later milestone adds a feature without a new version, and a client ignores a feature it does not know. Today a host lists \"labels\", \"keys\" while the operator key list is on, \"oidc\" while remote OIDC is on, \"public\" while the public listener serves, \"watchers\" while remote watchers are on, and \"web\" while the web front end is on. The result allows other properties (the address, the host key fingerprint and the audit rows). public_address is optional: the public listener's ip:port, present only while that listener serves (the same moment as the \"public\" feature). When the request named a key, workspace carries that workspace's immutable labels and the uid that set them; labels is {} for a workspace with none. HTTP status carries the refusal class: 400 invalid_request, 403 forbidden, 404 not_found, 503 unavailable; 405, 415 and 413 carry operation remote_status. web_sessions is optional: the open web sessions (principal, method oidc or key, source, started_at), never a handle or token; it is present only while web is on. Each session row carries access (write or read), grant_id and principal; grant_id and principal are each empty or set, whatever the access.",
   "oneOf": [
     {
       "type": "object",
@@ -19,7 +19,7 @@
           "const": true
         },
         "result": {
-          "$ref": "#/$defs/status"
+          "$ref": "#/$defs/result"
         }
       }
     },
@@ -44,260 +44,71 @@
     }
   ],
   "$defs": {
-    "key": {
-      "type": "string",
-      "minLength": 1,
-      "maxLength": 80,
-      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$"
-    },
-    "id": {
-      "type": "string",
-      "pattern": "^[a-f0-9]{32}$"
-    },
-    "time": {
-      "type": "string",
-      "minLength": 1,
-      "maxLength": 40,
-      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?Z$"
-    },
-    "serial": {
-      "type": "string",
-      "pattern": "^(0|[1-9][0-9]{0,18})$"
-    },
-    "generation": {
-      "type": "integer",
-      "minimum": 1,
-      "maximum": 9007199254740991
-    },
-    "count": {
-      "type": "integer",
-      "minimum": 0
-    },
-    "fingerprint": {
-      "type": "string",
-      "minLength": 1,
-      "pattern": "^SHA256:"
-    },
-    "holder": {
-      "type": "string",
-      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,199}$"
-    },
-    "status": {
+    "result": {
       "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "address",
-        "host_key_fingerprint",
-        "remote",
-        "certificates",
-        "sessions"
-      ],
+      "required": ["features"],
       "properties": {
-        "address": {
+        "public_address": {
           "type": "string",
           "minLength": 1,
           "pattern": "^([0-9]{1,3}(\\.[0-9]{1,3}){3}|\\[[0-9A-Fa-f:.]+\\]):[0-9]{1,5}$"
         },
-        "host_key_fingerprint": {
-          "$ref": "#/$defs/fingerprint"
-        },
-        "remote": {
+        "features": {
           "type": "array",
+          "uniqueItems": true,
           "items": {
-            "$ref": "#/$defs/execution"
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,31}$"
           }
         },
-        "certificates": {
-          "type": "array",
-          "maxItems": 50,
-          "items": {
-            "$ref": "#/$defs/certificate"
+        "workspace": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["key", "bench_id", "labels", "labels_by"],
+          "properties": {
+            "key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$"
+            },
+            "bench_id": {
+              "type": "string",
+              "minLength": 32,
+              "maxLength": 32,
+              "pattern": "^[a-f0-9]{32}$"
+            },
+            "labels": {
+              "type": "object",
+              "maxProperties": 8,
+              "propertyNames": {
+                "pattern": "^[a-z][a-z0-9_.-]{0,31}$"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              }
+            },
+            "labels_by": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            }
           }
         },
         "sessions": {
           "type": "array",
-          "maxItems": 50,
           "items": {
             "$ref": "#/$defs/session"
           }
-        }
-      }
-    },
-    "execution": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "key",
-        "bench_id",
-        "holder",
-        "lease_id",
-        "execution_id",
-        "generation"
-      ],
-      "properties": {
-        "key": {
-          "$ref": "#/$defs/key"
         },
-        "bench_id": {
-          "$ref": "#/$defs/id"
-        },
-        "holder": {
-          "$ref": "#/$defs/holder"
-        },
-        "lease_id": {
-          "$ref": "#/$defs/id"
-        },
-        "execution_id": {
-          "$ref": "#/$defs/id"
-        },
-        "generation": {
-          "$ref": "#/$defs/generation"
-        }
-      }
-    },
-    "certificate": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "serial",
-        "key",
-        "bench_id",
-        "lease_id",
-        "generation",
-        "execution_id",
-        "holder",
-        "fingerprint",
-        "issued_at",
-        "valid_before"
-      ],
-      "properties": {
-        "serial": {
-          "$ref": "#/$defs/serial"
-        },
-        "key": {
-          "$ref": "#/$defs/key"
-        },
-        "bench_id": {
-          "$ref": "#/$defs/id"
-        },
-        "lease_id": {
-          "$ref": "#/$defs/id"
-        },
-        "generation": {
-          "$ref": "#/$defs/generation"
-        },
-        "execution_id": {
-          "$ref": "#/$defs/id"
-        },
-        "holder": {
-          "$ref": "#/$defs/holder"
-        },
-        "fingerprint": {
-          "$ref": "#/$defs/fingerprint"
-        },
-        "issued_at": {
-          "$ref": "#/$defs/time"
-        },
-        "valid_before": {
-          "$ref": "#/$defs/time"
-        }
-      }
-    },
-    "session": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "id",
-        "serial",
-        "key",
-        "bench_id",
-        "fingerprint",
-        "source",
-        "kind",
-        "command_name",
-        "started_at",
-        "ended_at",
-        "bytes_in",
-        "bytes_out",
-        "end_reason"
-      ],
-      "properties": {
-        "id": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "serial": {
-          "$ref": "#/$defs/serial"
-        },
-        "key": {
-          "$ref": "#/$defs/key"
-        },
-        "bench_id": {
-          "$ref": "#/$defs/id"
-        },
-        "fingerprint": {
-          "type": "string"
-        },
-        "source": {
-          "type": "string"
-        },
-        "kind": {
-          "enum": ["shell", "exec", "sftp"]
-        },
-        "command_name": {
-          "type": "string",
-          "maxLength": 64,
-          "pattern": "^[^\\u0000-\\u0020\\u007f]*$"
-        },
-        "started_at": {
-          "$ref": "#/$defs/time"
-        },
-        "ended_at": {
-          "anyOf": [
-            {
-              "const": ""
-            },
-            {
-              "$ref": "#/$defs/time"
-            }
-          ]
-        },
-        "bytes_in": {
-          "$ref": "#/$defs/count"
-        },
-        "bytes_out": {
-          "$ref": "#/$defs/count"
-        },
-        "end_reason": {
-          "enum": [
-            "",
-            "exit",
-            "closed",
-            "fenced",
-            "expired",
-            "revoked",
-            "refused"
-          ]
-        }
-      },
-      "if": {
-        "properties": {
-          "end_reason": {
-            "const": ""
-          }
-        }
-      },
-      "then": {
-        "properties": {
-          "ended_at": {
-            "const": ""
-          }
-        }
-      },
-      "else": {
-        "properties": {
-          "ended_at": {
-            "$ref": "#/$defs/time"
+        "web_sessions": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/webSession"
           }
         }
       }
@@ -308,11 +119,59 @@
       "required": ["code", "message"],
       "properties": {
         "code": {
-          "enum": ["invalid_request", "forbidden", "unavailable"]
+          "enum": ["invalid_request", "forbidden", "not_found", "unavailable"]
         },
         "message": {
           "type": "string",
           "minLength": 1
+        }
+      }
+    },
+    "session": {
+      "type": "object",
+      "required": ["access", "grant_id", "principal"],
+      "description": "One session audit row. Only the access fields are pinned here, each on its own, and the row allows other properties. access is write or read. grant_id is \"\" or a 32-hex grant id, and principal is \"\" or a principal; neither is tied to access, so a later milestone's write grants can name them.",
+      "properties": {
+        "access": {
+          "enum": ["write", "read"]
+        },
+        "grant_id": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^([a-f0-9]{32})?$"
+        },
+        "principal": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^([A-Za-z0-9][A-Za-z0-9._@:+-]{0,127})?$"
+        }
+      }
+    },
+    "webSession": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["principal", "method", "source", "started_at"],
+      "description": "One open web session: who, how they signed in, the source the relay reported and when it started. Never the session handle or a token.",
+      "properties": {
+        "principal": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._@:+-]{0,127}$"
+        },
+        "method": {
+          "enum": ["oidc", "key"]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 45,
+          "pattern": "^(?:[0-9]{1,3}(?:\\.[0-9]{1,3}){3}|[0-9A-Fa-f.]*:[0-9A-Fa-f:.]*:[0-9A-Fa-f.]*)$"
+        },
+        "started_at": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
         }
       }
     }

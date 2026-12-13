@@ -1,0 +1,153 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Accounts Matrix link status",
+    "version": "1",
+    "description": "Whether the Matrix id an OpenID token belongs to is linked to an account (issuer contract §3.7). A Matrix app asks it so its account screen can say \"Linked\" instead of offering to link again; SuperMessage asks it from crates/supermessage-core/src/account_link.rs (`is_linked`). Written from Accounts' route on main (src/me/matrix-link-status-routes.ts, mounted at /api/matrix/link-status in src/app.ts). The token is the only proof: Accounts reads no session or cookie, asks the named homeserver whose token it is exactly as a self-link does (`GET /_matrix/federation/v1/openid/userinfo` at the configured base URL only), and does not spend it. The answer says nothing about the principal. Every refusal is code-error.v1, `{ \"code\": \"<SCREAMING_SNAKE>\" }`. The checks run in this order: the content type is application/json and the body is exactly { token, serverName } (400 INVALID_REQUEST), the rate limit (429 RATE_LIMITED), the server name is a configured homeserver (400 UNKNOWN_HOMESERVER), the homeserver answers (503 HOMESERVER_UNREACHABLE) and vouches for an mxid on that server (400 MATRIX_TOKEN_INVALID). Every answer carries `cache-control: no-store`."
+  },
+  "x-treaty-error-envelope": "code-error.v1",
+  "servers": [
+    {
+      "url": "https://accounts.superjackfruit.com"
+    }
+  ],
+  "paths": {
+    "/api/matrix/link-status": {
+      "post": {
+        "operationId": "matrixLinkStatus",
+        "summary": "Is this token's own Matrix id linked, and when does a held link act",
+        "description": "No authentication beyond the token in the body; a caller learns about its own Matrix id and no other. The server name is compared lower-cased. Reads only: nothing is written but the rate limit, and the token is never logged, stored or echoed. Rate limited to 60 checks an hour per client address and 600 an hour per configured homeserver; past either, 429 and the homeserver is not asked.",
+        "security": [],
+        "x-treaty-error-codes": [
+          "INVALID_REQUEST",
+          "UNKNOWN_HOMESERVER",
+          "MATRIX_TOKEN_INVALID",
+          "HOMESERVER_UNREACHABLE",
+          "RATE_LIMITED"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LinkStatusRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Whether the token's own Matrix id is linked",
+            "headers": {
+              "cache-control": {
+                "schema": {
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LinkStatus"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_REQUEST, UNKNOWN_HOMESERVER or MATRIX_TOKEN_INVALID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../../common/code-error.v1.json"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED: past 60 an hour per address or 600 an hour per homeserver",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../../common/code-error.v1.json"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "HOMESERVER_UNREACHABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../../common/code-error.v1.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "LinkStatusRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["token", "serverName"],
+        "properties": {
+          "token": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "description": "The OpenID access token the homeserver minted for the account (`POST /_matrix/client/v3/user/{userId}/openid/request_token`). A fresh one: the link page takes another."
+          },
+          "serverName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255,
+            "description": "The homeserver's own name for itself (`matrix_server_name`). Only a homeserver Accounts is configured with is asked."
+          }
+        }
+      },
+      "LinkStatus": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["mxid", "linked", "usableAt"],
+        "properties": {
+          "mxid": {
+            "type": "string",
+            "maxLength": 255,
+            "pattern": "^@[!-9;-~]+:[a-z0-9.-]+(:[0-9]{1,5})?$",
+            "description": "The Matrix id the homeserver says the token belongs to. Its server part is the request's serverName. A reader treats an answer about another id as not linked."
+          },
+          "linked": {
+            "type": "boolean",
+            "description": "Whether any principal holds this Matrix id. Nothing says which."
+          },
+          "usableAt": {
+            "type": ["string", "null"],
+            "format": "date-time",
+            "description": "When a person's link made in the last 15 minutes starts to act (the hold), as an RFC 3339 UTC time. null when the link already acts, when the link belongs to an agent or was imported, and when nothing is linked."
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "linked": {
+                  "const": false
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "usableAt": {
+                  "const": null
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

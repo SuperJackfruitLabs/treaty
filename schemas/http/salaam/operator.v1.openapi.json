@@ -3,9 +3,9 @@
   "info": {
     "title": "Salaam operator socket",
     "version": "1",
-    "description": "The private control socket a Salaam daemon serves to AgentPod's node-agent on the same host: HTTP/1.1 over the Unix socket `<state>/operator.sock`, owner-only, no credential (salaam:src/service/routes.ts operatorRoutes; agentpod:apps/node-agent/internal/salaam/client.go, work.go, mcp.go, skills.go). This document holds the 24 `POST /v1/agentpod/<action>` routes and the 3 reads the node-agent makes; the socket's other routes are Salaam's own. Every body is JSON of at most 1 MiB. A refusal is code-error.v1, `{code, error}`, for local IPC only (phase 4, ruling 1): the node-agent reads only `code`, and only a code of at most 64 characters. Every AgentPod route first needs the daemon started with reviewed AgentPod pins (`authority_disabled` otherwise). An unknown `/v1/agentpod/<action>` with a `request_id` answers 404 `not_found`. Each operation's `x-treaty-error-codes` lists the codes its handler and the functions it calls name; Salaam's codes are in contracts/error-codes.json."
+    "description": "The private control socket a Salaam daemon serves to AgentPod's node-agent on the same host: HTTP/1.1 over the Unix socket `<state>/operator.sock`, owner-only, no credential (salaam:src/service/routes.ts operatorRoutes; agentpod:apps/node-agent/internal/salaam/client.go, work.go, mcp.go, skills.go). This document holds the 24 `POST /v1/agentpod/<action>` routes and the 3 reads the node-agent makes; the socket's other routes are Salaam's own. Every body is JSON of at most 1 MiB. A refusal is socket-error.v1, `{code, error}`, for local IPC only (phase 4, ruling 1): the node-agent reads only `code`, and only a code of at most 64 characters. Every AgentPod route first needs the daemon started with reviewed AgentPod pins (`authority_disabled` otherwise). An unknown `/v1/agentpod/<action>` with a `request_id` answers 404 `not_found`. Each operation's `x-treaty-error-codes` lists the codes its handler and the functions it calls name; Salaam's codes are in contracts/error-codes.json."
   },
-  "x-treaty-error-envelope": "code-error.v1",
+  "x-treaty-error-envelope": "socket-error.v1",
   "servers": [
     {
       "url": "http://salaam",
@@ -71,7 +71,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -81,7 +81,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -91,7 +91,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -101,7 +101,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -111,7 +111,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -121,7 +121,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -131,7 +131,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -188,7 +188,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -198,7 +198,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -208,7 +208,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -218,7 +218,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -228,7 +228,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -238,7 +238,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -317,7 +317,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -327,7 +327,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -337,7 +337,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -347,7 +347,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -357,7 +357,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -367,7 +367,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -442,7 +442,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -452,7 +452,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -462,7 +462,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -472,7 +472,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -482,7 +482,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -492,7 +492,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -561,7 +561,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -571,7 +571,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -581,7 +581,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -591,7 +591,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -601,7 +601,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -611,7 +611,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -679,7 +679,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -689,7 +689,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -699,7 +699,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -709,7 +709,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -719,7 +719,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -729,7 +729,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -739,7 +739,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -797,7 +797,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -807,7 +807,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -817,7 +817,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -827,7 +827,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -837,7 +837,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -932,7 +932,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -942,7 +942,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -952,7 +952,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -962,7 +962,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -972,7 +972,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -982,7 +982,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1045,7 +1045,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1055,7 +1055,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1065,7 +1065,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1075,7 +1075,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1085,7 +1085,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1095,7 +1095,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1165,7 +1165,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1175,7 +1175,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1185,7 +1185,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1195,7 +1195,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1205,7 +1205,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1215,7 +1215,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1278,7 +1278,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1288,7 +1288,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1298,7 +1298,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1308,7 +1308,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1318,7 +1318,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1328,7 +1328,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1426,7 +1426,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1436,7 +1436,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1446,7 +1446,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1456,7 +1456,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1466,7 +1466,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1476,7 +1476,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1535,7 +1535,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1545,7 +1545,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1555,7 +1555,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1565,7 +1565,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1575,7 +1575,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1585,7 +1585,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1645,7 +1645,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1655,7 +1655,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1665,7 +1665,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1675,7 +1675,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1685,7 +1685,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1695,7 +1695,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1755,7 +1755,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1765,7 +1765,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1775,7 +1775,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1785,7 +1785,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1795,7 +1795,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1805,7 +1805,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1864,7 +1864,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1874,7 +1874,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1884,7 +1884,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1894,7 +1894,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1904,7 +1904,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1914,7 +1914,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1986,7 +1986,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -1996,7 +1996,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2006,7 +2006,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2016,7 +2016,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2026,7 +2026,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2036,7 +2036,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2116,7 +2116,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2126,7 +2126,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2136,7 +2136,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2146,7 +2146,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2156,7 +2156,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2166,7 +2166,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2233,7 +2233,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2243,7 +2243,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2253,7 +2253,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2263,7 +2263,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2273,7 +2273,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2283,7 +2283,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2354,7 +2354,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2364,7 +2364,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2374,7 +2374,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2384,7 +2384,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2394,7 +2394,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2404,7 +2404,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2472,7 +2472,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2482,7 +2482,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2492,7 +2492,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2502,7 +2502,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2512,7 +2512,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2522,7 +2522,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2590,7 +2590,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2600,7 +2600,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2610,7 +2610,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2620,7 +2620,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2630,7 +2630,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2640,7 +2640,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2713,7 +2713,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2723,7 +2723,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2733,7 +2733,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2743,7 +2743,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2753,7 +2753,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2763,7 +2763,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2831,7 +2831,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2841,7 +2841,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2851,7 +2851,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2861,7 +2861,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2871,7 +2871,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2881,7 +2881,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2911,7 +2911,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2921,7 +2921,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2951,7 +2951,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -2961,7 +2961,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -3003,7 +3003,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -3013,7 +3013,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }
@@ -3023,7 +3023,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "../../common/code-error.v1.json"
+                  "$ref": "../../common/socket-error.v1.json"
                 }
               }
             }

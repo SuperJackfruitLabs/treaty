@@ -49,10 +49,6 @@ function walk(dir: string): string[] {
 const UNLISTED: Record<string, string> = {
   "schemas/superbench-consumers/":
     "docs/2026-11-16-superbench-consumer-bindings.md",
-  "schemas/superbench/observation-request.v1.json":
-    "docs/2026-11-16-superbench-reader-observations.md",
-  "schemas/superbench/observation-response.v1.json":
-    "docs/2026-11-16-superbench-reader-observations.md",
 };
 const UNLISTED_PROPOSALS = Object.keys(UNLISTED);
 

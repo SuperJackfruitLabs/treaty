@@ -296,6 +296,95 @@ describe("checkOpenApi", () => {
     expect(checkOpenApi(bundle, accountsDoc, reg)).toEqual([]);
   });
 
+  describe("a code-error.v1 API", () => {
+    const accountsDoc = "schemas/http/accounts/sample.v1.openapi.json";
+    const refused = {
+      description: "refused",
+      content: {
+        "application/json": {
+          schema: { $ref: "../../common/code-error.v1.json" },
+        },
+      },
+    };
+    const check = (codes: string[], gateBody: unknown) => {
+      const doc = {
+        openapi: "3.1.0",
+        "x-treaty-error-envelope": "code-error.v1",
+        "x-treaty-gate-refusals": {
+          "429": {
+            description: "The rate limit, before the route.",
+            envelope: "code-error.v1",
+            codes: ["RATE_LIMITED"],
+            schema: { $ref: "../../common/code-error.v1.json" },
+          },
+        },
+        paths: {
+          "/api/matrix/link-status": {
+            post: {
+              operationId: "matrixLinkStatus",
+              "x-treaty-error-codes": codes,
+              responses: { "400": refused },
+            },
+          },
+        },
+      };
+      const bundle = createBundle({
+        "schemas/common/code-error.v1.json": json(
+          join(root, "schemas/common/code-error.v1.json"),
+        ),
+        "contracts/error-codes.json": json(
+          join(root, "contracts/error-codes.json"),
+        ),
+        [accountsDoc]: doc,
+        ["fixtures/http/accounts/sample.v1.cases.json"]: {
+          operations: {},
+          gateRefusals: {
+            "429": {
+              valid: { "rate limited": gateBody },
+              invalid: [{ why: "no code", body: {} }],
+            },
+          },
+        },
+      });
+      const [first] = registry.crossings;
+      if (!first) throw new Error("the sample registry is empty");
+      const reg: Registry = {
+        ...registry,
+        crossings: [
+          {
+            ...first,
+            id: "accounts.sample",
+            owner: "accounts",
+            contract: [accountsDoc],
+          },
+        ],
+      };
+      return checkOpenApi(bundle, accountsDoc, reg);
+    };
+
+    test("passes with code-error responses and its owner's code-error codes", () => {
+      expect(check(["MATRIX_TOKEN_INVALID"], { code: "RATE_LIMITED" })).toEqual(
+        [],
+      );
+    });
+
+    test("refuses a flat code in it", () => {
+      expect(
+        check(["invalid_request"], { code: "RATE_LIMITED" }).join("\n"),
+      ).toContain(
+        "error code invalid_request travels in flat-error.v1, not code-error.v1",
+      );
+    });
+
+    test("reads a gate refusal's code from `code`", () => {
+      expect(
+        check(["MATRIX_TOKEN_INVALID"], { code: "UNKNOWN_HOMESERVER" }).join(
+          "\n",
+        ),
+      ).toContain('carries "UNKNOWN_HOMESERVER", not a code the gate names');
+    });
+  });
+
   describe("a matrix-error.v1 API", () => {
     const agentpodDoc = "schemas/http/agentpod/sample.v1.openapi.json";
     const bundleFor = (envelope: string) =>
@@ -418,7 +507,7 @@ describe("checkOpenApi", () => {
     });
   });
 
-  describe("a code-error.v1 API, for local IPC only", () => {
+  describe("a socket-error.v1 API, for local IPC only", () => {
     const salaamDoc = "schemas/http/salaam/sample.v1.openapi.json";
     const codes = {
       registry: "treaty error codes",
@@ -427,7 +516,7 @@ describe("checkOpenApi", () => {
         {
           code: "work_disabled",
           owner: "salaam",
-          envelope: "code-error.v1",
+          envelope: "socket-error.v1",
           status: 409,
           meaning: "strict work is off",
         },
@@ -445,11 +534,11 @@ describe("checkOpenApi", () => {
       if (!first) throw new Error("the sample registry is empty");
       return checkOpenApi(
         createBundle({
-          "schemas/common/code-error.v1.json": json(
-            join(root, "schemas/common/code-error.v1.json"),
+          "schemas/common/socket-error.v1.json": json(
+            join(root, "schemas/common/socket-error.v1.json"),
           ),
           "contracts/error-codes.json": codes,
-          [salaamDoc]: docFor("code-error.v1", errorCodes),
+          [salaamDoc]: docFor("socket-error.v1", errorCodes),
           ["fixtures/http/salaam/sample.v1.cases.json"]: { operations: {} },
         }),
         salaamDoc,
@@ -469,7 +558,7 @@ describe("checkOpenApi", () => {
       );
     };
 
-    test("passes with code-error responses, its owner's codes and an ipc crossing", () => {
+    test("passes with socket-error responses, its owner's codes and an ipc crossing", () => {
       expect(check("ipc", ["work_disabled"])).toEqual([]);
     });
 
@@ -479,9 +568,9 @@ describe("checkOpenApi", () => {
       );
     });
 
-    test("names only codes recorded in code-error.v1", () => {
+    test("names only codes recorded in socket-error.v1", () => {
       expect(check("ipc", ["not_found"]).join("\n")).toContain(
-        "error code not_found travels in flat-error.v1, not code-error.v1",
+        "error code not_found travels in flat-error.v1, not socket-error.v1",
       );
     });
   });

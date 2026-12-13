@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/SuperJackfruitLabs/treaty/main/schemas/superbench/remote-policy-request.v1.json",
+  "title": "PROPOSED SuperBench remote policy request",
+  "description": "POST /v2/remote/policy, operators only. Exactly two string fields: the version and policy_show (the policy benchd serves) or policy_reload (re-read the policy file, then show it). Unknown, duplicate or missing fields are refused, and the body is at most 16 KiB. The request carries no policy: a reload reads benchd's own file.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "operation"],
+  "properties": {
+    "version": {
+      "const": "superbench.remote.v1"
+    },
+    "operation": {
+      "enum": ["policy_show", "policy_reload"]
+    }
+  }
+}

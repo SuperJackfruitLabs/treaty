@@ -17,6 +17,7 @@ export const ERROR_ENVELOPES = [
   "matrix-error.v1",
   "oauth-bearer-error.v1",
   "code-error.v1",
+  "socket-error.v1",
 ] as const;
 export type ErrorEnvelope = (typeof ERROR_ENVELOPES)[number];
 
@@ -32,7 +33,7 @@ export const STANDARD_ENVELOPES: Partial<Record<ErrorEnvelope, ErrorEnvelope>> =
  * Envelopes for local IPC only: a socket or helper on one host, never an HTTP API between
  * products (phase 4, ruling 1). A document in one is named by an `ipc` crossing, not an `http` one.
  */
-export const LOCAL_ENVELOPES: readonly ErrorEnvelope[] = ["code-error.v1"];
+export const LOCAL_ENVELOPES: readonly ErrorEnvelope[] = ["socket-error.v1"];
 
 /** The envelope a document declares, error.v1 when it declares none, or undefined when unknown. */
 export function envelopeOf(doc: unknown): ErrorEnvelope | undefined {
@@ -157,7 +158,8 @@ function checkCases(
 function codeOf(envelope: ErrorEnvelope, body: unknown): unknown {
   if (!isObject(body)) return undefined;
   if (envelope === "matrix-error.v1") return body.errcode;
-  if (envelope === "code-error.v1") return body.code;
+  if (envelope === "code-error.v1" || envelope === "socket-error.v1")
+    return body.code;
   if (envelope === "error.v1")
     return isObject(body.error) ? body.error.code : undefined;
   return body.error;
