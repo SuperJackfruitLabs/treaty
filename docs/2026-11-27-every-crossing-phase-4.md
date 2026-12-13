@@ -92,11 +92,13 @@ stkclient.go`). Seven print JSON with `--json`: `handover key`, `handover open`,
 
 These are defaults. Each is a line in a contract, so changing one later is a versioned change.
 
-1. **Salaam's `{code, error}` is recorded as `code-error.v1`, for local IPC only.** Phase 3's
+1. **Salaam's `{code, error}` is recorded as `socket-error.v1`, for local IPC only.** Phase 3's
    ruling 2 (no new envelopes for product APIs) stands: this envelope is for a socket and a
    helper on one host, never an HTTP API between products. `code` follows `flat-error.v1`'s code
    pattern, `error` is the message, extra fields are allowed. Salaam's codes join
-   `contracts/error-codes.json` under `salaam`. The alternative, moving Salaam to `error.v1`,
+   `contracts/error-codes.json` under `salaam`, in `error-codes.v4.json`. (The name
+   `code-error.v1` went to Accounts' Matrix link envelope, `{code, message?}` with an upper-case
+   code, published in v0.0.24.) The alternative, moving Salaam to `error.v1`,
    touches 239 codes and both parsers for no reader's gain.
 2. **SuperWitness moves to `error.v1`.** Its errors already nest as `error.v1` does; only the
    codes' case differs. SuperWitness sends UPPER_SNAKE codes, its gate refusal is declared as an
@@ -125,7 +127,8 @@ These are defaults. Each is a line in a contract, so changing one later is a ver
    (`contracts/README.md`); a proposal is not one.
 6. **SuperBench's local API is contracted at one treaty release.** Both sides drop their scattered
    pins for `treaty.json`, `treaty sync` and `treaty verify` at one version, and every one of the
-   16 schemas gets cases. The pilot host is the deployment the phase 3 blocker asked for; estate
+   schemas gets cases (16 when this plan was written, 31 after SuperBench's M3 to M6 and web
+   schemas). The pilot host is the deployment the phase 3 blocker asked for; estate
    writes it down before the proof (task 7).
 7. **The Go module comes before the Rust crate, and carries no generated types yet.** Four Go
    consumers read treaty this phase (AgentPod's node-agent, stk, SuperWitness, SuperBench); one
@@ -186,10 +189,10 @@ enables it.
 
 **Files:**
 
-- Create `schemas/common/code-error.v1.json` (ruling 1); its codes join
+- Create `schemas/common/socket-error.v1.json` (ruling 1); its codes join
   `contracts/error-codes.json` under the owner `salaam`.
 - Create `schemas/http/salaam/operator.v1.openapi.json` (`x-treaty-error-envelope:
-code-error.v1`, server: the Unix socket `<state>/operator.sock`): the 24 `POST
+socket-error.v1`, server: the Unix socket `<state>/operator.sock`): the 24 `POST
 /v1/agentpod/<action>` routes and the 3 GETs, each request and response written from Salaam's
   validators (`src/core/agentpod-work-protocol.ts`, `agentpod-protocol.ts`) and checked against
   AgentPod's zod (`packages/contract/src/salaam-*.ts`).
@@ -228,8 +231,11 @@ builtin-services.json`, the names a forge grant may not take.
 
 ## Task 4 (treaty): SuperBench
 
-- Add cases for the 14 schemas under `schemas/superbench/` that have none; reference
-  `registrations/observe` from a request.
+- Add cases for the schemas under `schemas/superbench/` that have none; reference
+  `registrations/observe` from a request. The reader observations stay on the crossing:
+  SuperBench serves them as `POST /v2/web/observe` since v0.0.28, so they are not a ruling 5
+  case. Their cases are the entries of `fixtures/superbench-api/observations.json` the schema
+  alone decides; the rest need SuperBench's lexical checks.
 - Correct the registry entry (six pinned revisions, not five), then make it `contracted`.
 - Remove `superbench.consumer-bindings` from the registry; its proposal doc says it returns when
   code implements it (ruling 5).
