@@ -1000,6 +1000,58 @@
           }
         }
       }
+    },
+    "/api/access/decide": {
+      "post": {
+        "operationId": "decideAccess",
+        "summary": "May this agent use this verb on each of up to 32 resources in outside systems",
+        "description": "Deny by default: a resource is allowed only when a grant permits the verb and no denial removes it. Verbs nest as in `listAccessGrants`. `closed` says whether the outside system marks the resource closed to agents; a caller that cannot see the outside system omits it, the answer then treats the resource as open, and enforcement on the wire still refuses a closed one. Reasons: the ids of the grants that allowed it, or of the denials that refused it, or `no-grant`, `no-policy`, `unknown-subject`, `suspended`, `policy-error`. With no policy every decision is a refusal and `decisionId` is null.",
+        "security": [
+          {
+            "serviceCredential": ["policy:decide"]
+          }
+        ],
+        "x-treaty-error-codes": [
+          "invalid_credential",
+          "suspended",
+          "insufficient_scope",
+          "invalid_request"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccessDecideRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "One decision per resource asked about",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessDecisions"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/InvalidCredential"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "423": {
+            "$ref": "#/components/responses/Suspended"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1646,6 +1698,101 @@
               "$ref": "#/components/schemas/AccessPrincipal"
             },
             "maxItems": 200
+          }
+        }
+      },
+      "AccessDecideRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["subject", "verb", "resources"],
+        "properties": {
+          "subject": {
+            "$ref": "#/components/schemas/PrincipalId"
+          },
+          "verb": {
+            "type": "string",
+            "enum": ["read", "comment", "propose", "publish", "admin"]
+          },
+          "resources": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 32,
+            "description": "1 to 32 resources; the answer holds one decision for each, in the same order.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["system", "path"],
+              "properties": {
+                "system": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "pattern": "^[a-z][a-z0-9-]*$",
+                  "description": "The outside system. Open: known values are in x-treaty-known-values.",
+                  "x-treaty-known-values": ["forge", "github"]
+                },
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^*]+$",
+                  "description": "One exact resource, such as a repository `acme/web`. A question never holds a wildcard."
+                },
+                "closed": {
+                  "type": "boolean",
+                  "description": "Whether the outside system marks the resource closed to agents (on a forge, the repository topic `agents-closed`). Omitted by a caller that cannot see it."
+                }
+              }
+            }
+          }
+        }
+      },
+      "AccessDecisions": {
+        "type": "object",
+        "required": ["policyVersion", "decisions"],
+        "properties": {
+          "policyVersion": {
+            "type": ["integer", "null"],
+            "description": "null when the workspace has no policy."
+          },
+          "decisions": {
+            "type": "array",
+            "maxItems": 32,
+            "description": "One for each resource asked about, in the same order and of the same length.",
+            "items": {
+              "type": "object",
+              "required": ["system", "path", "allow", "reasons", "decisionId"],
+              "properties": {
+                "system": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "pattern": "^[a-z][a-z0-9-]*$",
+                  "x-treaty-known-values": ["forge", "github"]
+                },
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "^[^*]+$"
+                },
+                "allow": {
+                  "type": "boolean"
+                },
+                "reasons": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "The ids of the grants that allowed it, or of the denials that refused it, or `no-grant`, `no-policy`, `unknown-subject`, `suspended`, `policy-error`."
+                },
+                "decisionId": {
+                  "type": ["string", "null"],
+                  "pattern": "^pdc_[0-9a-f]{20}$",
+                  "description": "The recorded decision; null with no policy."
+                }
+              }
+            }
           }
         }
       }

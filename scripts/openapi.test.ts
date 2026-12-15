@@ -1,7 +1,12 @@
 import { describe, expect, test } from "bun:test";
 import { join } from "node:path";
 import { checkOpenApi } from "../packages/contracts/src/openapi-check.ts";
-import { openApi, validateParameters } from "../packages/contracts/src/http.ts";
+import {
+  openApi,
+  validateParameters,
+  validateRequest,
+  validateResponse,
+} from "../packages/contracts/src/http.ts";
 import { isCases } from "../packages/contracts/src/cases.ts";
 import { loadBundle } from "../packages/contracts/src/node.ts";
 import { readRegistry } from "../packages/contracts/src/registry.ts";
@@ -117,8 +122,171 @@ describe("schemas/http", () => {
   });
 });
 
+describe("accounts plane: decideAccess", () => {
+  const plane = "schemas/http/accounts/plane.v1.openapi.json";
+  const file = "fixtures/http/accounts/access-decide.v1.cases.json";
+  const api = openApi(bundle, plane);
+  const op = api.operations.find((o) => o.id === "decideAccess");
+  const node = JSON.stringify(bundle.files.get(plane));
+  const cases = bundle.files.get(file);
+  const part = (name: string): unknown => {
+    if (!isRecord(cases)) return undefined;
+    if (name === "request") return cases.request;
+    return isRecord(cases.responses) ? cases.responses[name] : undefined;
+  };
+
+  test("is a POST with the policy:decide scope and the four error codes", () => {
+    expect(op?.method).toBe("post");
+    expect(op?.path).toBe("/api/access/decide");
+    expect(op?.errorCodes).toEqual([
+      "invalid_credential",
+      "suspended",
+      "insufficient_scope",
+      "invalid_request",
+    ]);
+    const raw = bundle.files.get(plane);
+    const post =
+      isRecord(raw) && isRecord(raw.paths)
+        ? raw.paths["/api/access/decide"]
+        : undefined;
+    const security =
+      isRecord(post) && isRecord(post.post) ? post.post.security : undefined;
+    expect(security).toEqual([{ serviceCredential: ["policy:decide"] }]);
+  });
+
+  test("its description carries the decision rules verbatim", () => {
+    const rule =
+      "Deny by default: a resource is allowed only when a grant permits the verb and no denial removes it. Verbs nest as in `listAccessGrants`. `closed` says whether the outside system marks the resource closed to agents; a caller that cannot see the outside system omits it, the answer then treats the resource as open, and enforcement on the wire still refuses a closed one. Reasons: the ids of the grants that allowed it, or of the denials that refused it, or `no-grant`, `no-policy`, `unknown-subject`, `suspended`, `policy-error`. With no policy every decision is a refusal and `decisionId` is null.";
+    expect(node).toContain(JSON.stringify(rule).slice(1, -1));
+  });
+
+  test("the accounts.plane-api crossing names the cases file", () => {
+    const crossing = registry.crossings.find(
+      (c) => c.id === "accounts.plane-api",
+    );
+    expect(crossing?.contract).toContain(file);
+  });
+
+  test("the cases file is the document's own decideAccess cases, unchanged", () => {
+    const own = bundle.files.get("fixtures/http/accounts/plane.v1.cases.json");
+    const conventional =
+      isRecord(own) && isRecord(own.operations)
+        ? own.operations.decideAccess
+        : undefined;
+    expect(isRecord(cases)).toBe(true);
+    expect(conventional).toEqual({
+      request: part("request"),
+      responses: { "200": part("200") },
+    });
+  });
+
+  test("the request cases hold", () => {
+    const request = part("request");
+    expect(isCases(request)).toBe(true);
+    if (!isCases(request)) return;
+    for (const [label, body] of Object.entries(request.valid))
+      expect([
+        label,
+        validateRequest(bundle, api, "decideAccess", body).errors,
+      ]).toEqual([label, []]);
+    for (const { why, body } of request.invalid)
+      expect([
+        why,
+        validateRequest(bundle, api, "decideAccess", body).valid,
+      ]).toEqual([why, false]);
+  });
+
+  test("the response cases hold", () => {
+    const ok = part("200");
+    expect(isCases(ok)).toBe(true);
+    if (!isCases(ok)) return;
+    for (const [label, body] of Object.entries(ok.valid))
+      expect([
+        label,
+        validateResponse(bundle, api, "decideAccess", 200, body).errors,
+      ]).toEqual([label, []]);
+    for (const { why, body } of ok.invalid)
+      expect([
+        why,
+        validateResponse(bundle, api, "decideAccess", 200, body).valid,
+      ]).toEqual([why, false]);
+  });
+
+  test("the cases cover what the contract promises", () => {
+    const request = part("request");
+    const ok = part("200");
+    if (!isCases(request) || !isCases(ok)) throw new Error("no cases");
+    const valid = Object.values(request.valid);
+    expect(
+      valid.some((b) =>
+        resourcesOf(b).some((r) => isRecord(r) && !("closed" in r)),
+      ),
+    ).toBe(true);
+    expect(
+      valid.some(
+        (b) =>
+          resourcesOf(b).some((r) => isRecord(r) && r.closed === true) &&
+          resourcesOf(b).some((r) => isRecord(r) && r.closed === false),
+      ),
+    ).toBe(true);
+    expect(
+      Object.values(ok.valid).some(
+        (b) =>
+          isRecord(b) &&
+          b.policyVersion === null &&
+          Array.isArray(b.decisions) &&
+          b.decisions.length > 0 &&
+          b.decisions.every(
+            (d: unknown) =>
+              isRecord(d) &&
+              d.allow === false &&
+              JSON.stringify(d.reasons) === '["no-policy"]' &&
+              d.decisionId === null,
+          ),
+      ),
+    ).toBe(true);
+    const whys = [...request.invalid, ...ok.invalid].map((c) => c.why);
+    for (const needle of [
+      "`resources: []`",
+      "33 resources",
+      "`acme/*`",
+      "`write`",
+      "`Forge`",
+      "extra top-level field",
+      "`pdc_x`",
+    ])
+      expect([needle, whys.some((w) => w.includes(needle))]).toEqual([
+        needle,
+        true,
+      ]);
+  });
+});
+
+describe("superpipeline claim reasons", () => {
+  const sentence =
+    "`access_denied`: the workspace does not let the claimant propose on a repository the card writes to. `access_unavailable`: the board could not get that answer.";
+  for (const path of [
+    "schemas/http/superpipeline/agent-work.v1.openapi.json",
+    "schemas/http/superpipeline/placement.v1.openapi.json",
+  ])
+    test(`${path} knows access_denied and access_unavailable`, () => {
+      const raw = bundle.files.get(path);
+      const components = isRecord(raw) ? raw.components : undefined;
+      const schemas = isRecord(components) ? components.schemas : undefined;
+      const reason = isRecord(schemas) ? schemas.ClaimReason : undefined;
+      if (!isRecord(reason)) throw new Error("no ClaimReason");
+      expect(reason["x-treaty-known-values"]).toContain("access_denied");
+      expect(reason["x-treaty-known-values"]).toContain("access_unavailable");
+      expect(String(reason.description)).toContain(sentence);
+    });
+});
+
 function isRecord(v: unknown): v is Record<string, unknown> {
   return v !== null && typeof v === "object" && !Array.isArray(v);
+}
+
+function resourcesOf(body: unknown): unknown[] {
+  return isRecord(body) && Array.isArray(body.resources) ? body.resources : [];
 }
 
 function queryOf(body: unknown): Record<string, string[]> {

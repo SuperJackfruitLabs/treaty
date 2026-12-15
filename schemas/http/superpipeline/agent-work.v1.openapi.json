@@ -2602,7 +2602,7 @@
       },
       "ClaimReason": {
         "type": "string",
-        "description": "Why a claim handed out nothing: the first reason the claim filter met. Open: the board adds reasons, and a reader treats one it does not know as \"nothing to claim now\". The reasons on 2026-11-22 are in x-treaty-known-values.",
+        "description": "Why a claim handed out nothing: the first reason the claim filter met. Open: the board adds reasons, and a reader treats one it does not know as \"nothing to claim now\". The reasons on 2026-11-22 are in x-treaty-known-values. `access_denied`: the workspace does not let the claimant propose on a repository the card writes to. `access_unavailable`: the board could not get that answer.",
         "pattern": "^[a-z][a-z0-9_]*$",
         "x-treaty-known-values": [
           "board_not_initialized",
@@ -2615,7 +2615,9 @@
           "card_held_back",
           "stage_not_agent_claimable",
           "card_reserved",
-          "placement_window"
+          "placement_window",
+          "access_denied",
+          "access_unavailable"
         ]
       },
       "ClaimResult": {

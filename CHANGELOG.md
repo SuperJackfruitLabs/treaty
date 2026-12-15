@@ -5,6 +5,10 @@ deploys the event relay to production.
 
 ## Unreleased
 
+### Added
+
+- **Access decisions in the plane API.** `POST /api/access/decide` (`decideAccess`, scope `policy:decide`) answers, for one agent and one verb, up to 32 resources at once; SuperPipeline asks it before handing a card's repositories to an agent. Claim reasons gain `access_denied` and `access_unavailable`.
+
 ## v0.0.30 — 2026-12-13
 
 v0.0.29 was tagged but never published: its release gate stopped on the fault fixed below. v0.0.30 carries everything listed under v0.0.29.
