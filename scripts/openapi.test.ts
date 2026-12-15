@@ -124,11 +124,14 @@ describe("schemas/http", () => {
 
 describe("accounts plane: decideAccess", () => {
   const plane = "schemas/http/accounts/plane.v1.openapi.json";
-  const file = "fixtures/http/accounts/access-decide.v1.cases.json";
   const api = openApi(bundle, plane);
   const op = api.operations.find((o) => o.id === "decideAccess");
   const node = JSON.stringify(bundle.files.get(plane));
-  const cases = bundle.files.get(file);
+  const own = bundle.files.get("fixtures/http/accounts/plane.v1.cases.json");
+  const cases =
+    isRecord(own) && isRecord(own.operations)
+      ? own.operations.decideAccess
+      : undefined;
   const part = (name: string): unknown => {
     if (!isRecord(cases)) return undefined;
     if (name === "request") return cases.request;
@@ -160,24 +163,17 @@ describe("accounts plane: decideAccess", () => {
     expect(node).toContain(JSON.stringify(rule).slice(1, -1));
   });
 
-  test("the accounts.plane-api crossing names the cases file", () => {
+  test("the accounts.plane-api crossing names the document", () => {
     const crossing = registry.crossings.find(
       (c) => c.id === "accounts.plane-api",
     );
-    expect(crossing?.contract).toContain(file);
+    expect(crossing?.contract).toContain(plane);
   });
 
-  test("the cases file is the document's own decideAccess cases, unchanged", () => {
-    const own = bundle.files.get("fixtures/http/accounts/plane.v1.cases.json");
-    const conventional =
-      isRecord(own) && isRecord(own.operations)
-        ? own.operations.decideAccess
-        : undefined;
-    expect(isRecord(cases)).toBe(true);
-    expect(conventional).toEqual({
-      request: part("request"),
-      responses: { "200": part("200") },
-    });
+  test("a reader holds the answer to the question, index by index", () => {
+    expect(node).toContain(
+      "A reader that finds a different length, or a system or path that differs at any index, treats the answer as unavailable.",
+    );
   });
 
   test("the request cases hold", () => {
@@ -254,6 +250,8 @@ describe("accounts plane: decideAccess", () => {
       "`Forge`",
       "extra top-level field",
       "`pdc_x`",
+      "`decisions: []`",
+      "`reasons: []`",
     ])
       expect([needle, whys.some((w) => w.includes(needle))]).toEqual([
         needle,

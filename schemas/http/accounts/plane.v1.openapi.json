@@ -1757,8 +1757,9 @@
           },
           "decisions": {
             "type": "array",
+            "minItems": 1,
             "maxItems": 32,
-            "description": "One for each resource asked about, in the same order and of the same length.",
+            "description": "One for each resource asked about, in the same order and of the same length. A reader that finds a different length, or a system or path that differs at any index, treats the answer as unavailable.",
             "items": {
               "type": "object",
               "required": ["system", "path", "allow", "reasons", "decisionId"],
@@ -1781,6 +1782,7 @@
                 },
                 "reasons": {
                   "type": "array",
+                  "minItems": 1,
                   "items": {
                     "type": "string"
                   },

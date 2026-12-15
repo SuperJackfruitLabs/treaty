@@ -2075,6 +2075,28 @@
                   }
                 ]
               }
+            },
+            {
+              "why": "no decision at all, `decisions: []`",
+              "body": {
+                "policyVersion": 7,
+                "decisions": []
+              }
+            },
+            {
+              "why": "a decision with no reason, `reasons: []`",
+              "body": {
+                "policyVersion": 7,
+                "decisions": [
+                  {
+                    "system": "forge",
+                    "path": "acme/web",
+                    "allow": false,
+                    "reasons": [],
+                    "decisionId": "pdc_0a1b2c3d4e5f60718293"
+                  }
+                ]
+              }
             }
           ]
         }
