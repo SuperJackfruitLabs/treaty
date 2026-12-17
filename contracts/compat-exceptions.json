@@ -270,6 +270,36 @@
       "rule": "new-case-refused-by-old: diff_files_continuation_response",
       "against": "v0.0.28",
       "reason": "SuperBench's web read access extends the proposed reader observation contract, which v0.0.28 and earlier releases published and nothing consumes, in place while it is still proposed (the SuperBench web design extends superbench.observation.v1 before it is accepted). The request gains the operations now, host and timeline and an optional diff compare (worktree_base, checkpoint_base, worktree_checkpoint); diff's base_checkpoint becomes required except for worktree_base, which refuses it. The response gains the now, host and timeline results, the failure's operation enum lists them, inventory items gain optional held_since and needs_person, tree entries optional hidden and ignored, and diff results optional compare, path, truncated and a files list, with base_checkpoint required as in the request and data_base64 with content_sha256 required only when there is no files list. Adding the oneOf branches is what compat reports; every body valid under v0.0.28's schema is still valid, and checkpoints is kept beside timeline. One meaning changes: a diff without path now answers the changes list, not bytes, so a v0.0.28 reply carrying bytes for a diff without path no longer passes the corpus's semantic check. No consumer is pinned to the contract (the registry lists superbench.local-api as partial), and SuperBench's producer and its own web front end change together. No charter decision covers growing a proposed contract yet. The entry lapses once the release that holds the change is the base. These cases, from fixtures/superbench-api/observations.json, exercise that growth; phase 4 registers them on superbench.local-api, so compat now reads them."
+    },
+    {
+      "path": "schemas/http/superpipeline/approvals.v1.openapi.json",
+      "rule": "ref-changed",
+      "against": "v0.0.30",
+      "reason": "CreateApprovalRequest.subject becomes one of StkCapabilitySubject and the new AccessRequestSubject (schema access-request/v1), so Accounts can host an agent's access request on a board. Every request valid under v0.0.30 is still valid; the only new requests carry an access-request/v1 subject. The reader of this request body is SuperPipeline, which validates the subject's schema: a SuperPipeline on the v0.0.30 contract refuses an access-request subject and hosts nothing, so it fails closed and no reader acts wrongly on the addition. An addition within the version under charter decisions/2026-12-01-schema-version-rises-only-when-ignoring-an-addition-could-let-a-reader-act-wrongly.md. The entry lapses once a release holding the change is the base."
+    },
+    {
+      "path": "schemas/http/superpipeline/approvals.v1.openapi.json",
+      "rule": "composition-changed:oneOf",
+      "against": "v0.0.30",
+      "reason": "CreateApprovalRequest.subject becomes one of StkCapabilitySubject and the new AccessRequestSubject (schema access-request/v1), so Accounts can host an agent's access request on a board. Every request valid under v0.0.30 is still valid; the only new requests carry an access-request/v1 subject. The reader of this request body is SuperPipeline, which validates the subject's schema: a SuperPipeline on the v0.0.30 contract refuses an access-request subject and hosts nothing, so it fails closed and no reader acts wrongly on the addition. An addition within the version under charter decisions/2026-12-01-schema-version-rises-only-when-ignoring-an-addition-could-let-a-reader-act-wrongly.md. The entry lapses once a release holding the change is the base."
+    },
+    {
+      "path": "schemas/http/superpipeline/approvals.v1.openapi.json",
+      "rule": "new-case-refused-by-old createApprovalRequest request: an access request from accounts",
+      "against": "v0.0.30",
+      "reason": "CreateApprovalRequest.subject becomes one of StkCapabilitySubject and the new AccessRequestSubject (schema access-request/v1), so Accounts can host an agent's access request on a board. Every request valid under v0.0.30 is still valid; the only new requests carry an access-request/v1 subject. The reader of this request body is SuperPipeline, which validates the subject's schema: a SuperPipeline on the v0.0.30 contract refuses an access-request subject and hosts nothing, so it fails closed and no reader acts wrongly on the addition. An addition within the version under charter decisions/2026-12-01-schema-version-rises-only-when-ignoring-an-addition-could-let-a-reader-act-wrongly.md. The entry lapses once a release holding the change is the base."
+    },
+    {
+      "path": "schemas/matrix/dev.superpipeline.question.v2.json",
+      "rule": "constraint-changed:then",
+      "against": "v0.0.30",
+      "reason": "dev.superpipeline.question.v2's no-card branch admits subject.schema access-request/v1 beside stk-capability/v1, for an agent's access request hosted on a board. Every event valid under v0.0.30 is still valid. Such a question exists only once SuperPipeline accepts access-request subjects (it refuses them on the v0.0.30 contract), and a SuperExchange on v0.0.30 that carries one only heads it with the older approval-request line; the options, the subject binding and the workspace-admin requirement are unchanged, so no reader acts wrongly on the addition. An addition within the version under charter decisions/2026-12-01-schema-version-rises-only-when-ignoring-an-addition-could-let-a-reader-act-wrongly.md. The entry lapses once a release holding the change is the base."
+    },
+    {
+      "path": "schemas/matrix/dev.superpipeline.question.v2.json",
+      "rule": "new-case-refused-by-old: built: an access request",
+      "against": "v0.0.30",
+      "reason": "dev.superpipeline.question.v2's no-card branch admits subject.schema access-request/v1 beside stk-capability/v1, for an agent's access request hosted on a board. Every event valid under v0.0.30 is still valid. Such a question exists only once SuperPipeline accepts access-request subjects (it refuses them on the v0.0.30 contract), and a SuperExchange on v0.0.30 that carries one only heads it with the older approval-request line; the options, the subject binding and the workspace-admin requirement are unchanged, so no reader acts wrongly on the addition. An addition within the version under charter decisions/2026-12-01-schema-version-rises-only-when-ignoring-an-addition-could-let-a-reader-act-wrongly.md. The entry lapses once a release holding the change is the base."
     }
   ]
 }
