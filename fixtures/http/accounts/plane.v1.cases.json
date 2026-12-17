@@ -2782,6 +2782,55 @@
               }
             }
           ]
+        },
+        "400": {
+          "valid": {
+            "a body that does not match CreateAccessRequest": {
+              "error": "invalid_request"
+            }
+          },
+          "invalid": [
+            {
+              "why": "no error code",
+              "body": {}
+            }
+          ]
+        },
+        "422": {
+          "valid": {
+            "the agent is not an active agent of the workspace": {
+              "error": "unknown_principal"
+            },
+            "publish asked on the forge": {
+              "error": "verb_not_grantable"
+            },
+            "more hours than the workspace allows": {
+              "error": "duration_too_long"
+            }
+          },
+          "invalid": [
+            {
+              "why": "an error code in capitals, UNKNOWN_PRINCIPAL",
+              "body": {
+                "error": "UNKNOWN_PRINCIPAL"
+              }
+            }
+          ]
+        },
+        "429": {
+          "valid": {
+            "five requests already pending": {
+              "error": "too_many_pending"
+            }
+          },
+          "invalid": [
+            {
+              "why": "no error code",
+              "body": {
+                "reason": "too many"
+              }
+            }
+          ]
         }
       }
     },
@@ -2925,6 +2974,33 @@
               "decidedAt": null,
               "decidedBy": null,
               "grant": null,
+              "refusal": null
+            },
+            "an approved request whose decider has no label": {
+              "id": "acr_0123456789abcdef",
+              "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+              "system": "forge",
+              "resource": "acme/web",
+              "verbs": [
+                "propose",
+                "read"
+              ],
+              "reason": "review the fix to the sign-in flow",
+              "card": "https://pipeline.example.test/c/1",
+              "durationHours": 24,
+              "status": "approved",
+              "hostedOn": "superpipeline",
+              "decideBy": "2026-12-18T10:00:00.000Z",
+              "createdAt": "2026-12-17T10:00:00.000Z",
+              "decidedAt": "2026-12-17T10:05:00.000Z",
+              "decidedBy": {
+                "principalId": "prn_0a1b2c3d4e5f60718293",
+                "label": ""
+              },
+              "grant": {
+                "id": "ar-0123456789ab",
+                "expiresAt": "2026-12-18T10:05:00.000Z"
+              },
               "refusal": null
             }
           },
@@ -3398,6 +3474,34 @@
                 "decidedBy": null,
                 "grant": null,
                 "refusal": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+              }
+            }
+          ]
+        },
+        "400": {
+          "valid": {
+            "no principal, or a malformed one": {
+              "error": "invalid_request"
+            }
+          },
+          "invalid": [
+            {
+              "why": "no error code",
+              "body": {}
+            }
+          ]
+        },
+        "404": {
+          "valid": {
+            "another agent's request, another workspace's, or a malformed id": {
+              "error": "not_found"
+            }
+          },
+          "invalid": [
+            {
+              "why": "an error code with a space",
+              "body": {
+                "error": "not found"
               }
             }
           ]

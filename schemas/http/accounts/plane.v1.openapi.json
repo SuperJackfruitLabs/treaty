@@ -2170,7 +2170,7 @@
                   },
                   "label": {
                     "type": "string",
-                    "minLength": 1
+                    "description": "How the decider is shown, as the deciding side recorded it; may be empty."
                   }
                 }
               }

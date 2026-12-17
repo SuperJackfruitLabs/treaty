@@ -204,7 +204,7 @@ export function built(out: Examples): void {
         cardTitle: "Access request",
         elicitationId: "apr_0e7b3a9c51d24f68",
         approvalRequestId: "apr_0e7b3a9c51d24f68",
-        agentId: "prn_00000000000000000002",
+        agentId: "prn_00000000000000000001",
         question: "Grant coder-7 propose, read on forge:acme/web for 24h?",
         options: [
           {
@@ -239,6 +239,16 @@ export function built(out: Examples): void {
               url: "https://pipeline.example.test/c/1",
             },
             { type: "field", label: "Requested via", value: "access-requests" },
+            {
+              type: "field",
+              label: "Decide by",
+              value: "2026-12-18T10:00:00.000Z",
+            },
+            {
+              type: "field",
+              label: "Request id",
+              value: "acr_0123456789abcdef",
+            },
             { type: "text", label: "Reason", text: "review the fix" },
           ],
         },

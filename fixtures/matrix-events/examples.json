@@ -15081,7 +15081,7 @@
         },
         "built: an access request": {
           "msgtype": "m.text",
-          "body": "An access request is waiting on a workspace owner or admin.\n\nGrant coder-7 propose, read on forge:acme/web for 24h?\n\nAgent: coder-7 (prn_00000000000000000001)\n\nSystem: forge\n\nResource: acme/web\n\nAccess: propose, read\n\nFor: 24 hours after approval\n\nCard: <https://pipeline.example.test/c/1>\n\nRequested via: access-requests\n\nReason:\n```\nreview the fix\n```\n\n1. Grant access\n2. Deny\n\nOnly workspace owners and admins can allow this. Allow it in an updated app, which shows exactly what it does. A reply here can only deny it.",
+          "body": "An access request is waiting on a workspace owner or admin.\n\nGrant coder-7 propose, read on forge:acme/web for 24h?\n\nAgent: coder-7 (prn_00000000000000000001)\n\nSystem: forge\n\nResource: acme/web\n\nAccess: propose, read\n\nFor: 24 hours after approval\n\nCard: <https://pipeline.example.test/c/1>\n\nRequested via: access-requests\n\nDecide by: 2026-12-18T10:00:00.000Z\n\nRequest id: acr_0123456789abcdef\n\nReason:\n```\nreview the fix\n```\n\n1. Grant access\n2. Deny\n\nOnly workspace owners and admins can allow this. Allow it in an updated app, which shows exactly what it does. A reply here can only deny it.",
           "suite_event_type": "dev.superpipeline.question.v2",
           "schema_version": 1,
           "elicitation_id": "apr_0e7b3a9c51d24f68",
@@ -15090,7 +15090,7 @@
           "run_id": "",
           "stage_key": "",
           "card_title": "Access request",
-          "asked_by": "prn_00000000000000000002",
+          "asked_by": "prn_00000000000000000001",
           "question": "Grant coder-7 propose, read on forge:acme/web for 24h?",
           "options": [
             {
@@ -15150,6 +15150,16 @@
                 "type": "field",
                 "label": "Requested via",
                 "value": "access-requests"
+              },
+              {
+                "type": "field",
+                "label": "Decide by",
+                "value": "2026-12-18T10:00:00.000Z"
+              },
+              {
+                "type": "field",
+                "label": "Request id",
+                "value": "acr_0123456789abcdef"
               },
               {
                 "type": "text",
@@ -16592,7 +16602,7 @@
           "refusedBy": "schema",
           "body": {
             "msgtype": "m.text",
-            "body": "An access request is waiting on a workspace owner or admin.\n\nGrant coder-7 propose, read on forge:acme/web for 24h?\n\nAgent: coder-7 (prn_00000000000000000001)\n\nSystem: forge\n\nResource: acme/web\n\nAccess: propose, read\n\nFor: 24 hours after approval\n\nCard: <https://pipeline.example.test/c/1>\n\nRequested via: access-requests\n\nReason:\n```\nreview the fix\n```\n\n1. Grant access\n2. Deny\n\nOnly workspace owners and admins can allow this. Allow it in an updated app, which shows exactly what it does. A reply here can only deny it.",
+            "body": "An access request is waiting on a workspace owner or admin.\n\nGrant coder-7 propose, read on forge:acme/web for 24h?\n\nAgent: coder-7 (prn_00000000000000000001)\n\nSystem: forge\n\nResource: acme/web\n\nAccess: propose, read\n\nFor: 24 hours after approval\n\nCard: <https://pipeline.example.test/c/1>\n\nRequested via: access-requests\n\nDecide by: 2026-12-18T10:00:00.000Z\n\nRequest id: acr_0123456789abcdef\n\nReason:\n```\nreview the fix\n```\n\n1. Grant access\n2. Deny\n\nOnly workspace owners and admins can allow this. Allow it in an updated app, which shows exactly what it does. A reply here can only deny it.",
             "suite_event_type": "dev.superpipeline.question.v2",
             "schema_version": 1,
             "elicitation_id": "apr_0e7b3a9c51d24f68",
@@ -16601,7 +16611,7 @@
             "run_id": "",
             "stage_key": "",
             "card_title": "Access request",
-            "asked_by": "prn_00000000000000000002",
+            "asked_by": "prn_00000000000000000001",
             "question": "Grant coder-7 propose, read on forge:acme/web for 24h?",
             "options": [
               {
@@ -16661,6 +16671,16 @@
                   "type": "field",
                   "label": "Requested via",
                   "value": "access-requests"
+                },
+                {
+                  "type": "field",
+                  "label": "Decide by",
+                  "value": "2026-12-18T10:00:00.000Z"
+                },
+                {
+                  "type": "field",
+                  "label": "Request id",
+                  "value": "acr_0123456789abcdef"
                 },
                 {
                   "type": "text",

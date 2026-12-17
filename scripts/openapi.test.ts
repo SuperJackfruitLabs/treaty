@@ -335,6 +335,17 @@ describe("accounts plane: access requests", () => {
     ).toBe(true);
   });
 
+  test("every refusal status has a case for its codes", () => {
+    for (const [id, statuses] of [
+      ["createAccessRequest", ["400", "409", "422", "429"]],
+      ["getAccessRequest", ["400", "404"]],
+    ] as const)
+      for (const status of statuses)
+        holdCases(`${id} ${status}`, responseCases(id, status), (b) =>
+          validateResponse(bundle, api, id, Number(status), b),
+        );
+  });
+
   test("the digest and the grant's expiry are stated verbatim", () => {
     const rule =
       "The digest is `sha256:` and the hex SHA-256 of the RFC 8785 canonical JSON of `{schema, id, principal, system, resource (lowercased), verbs (sorted), durationHours, reason, card}`. A grant written from an approval expires `durationHours` after `decidedAt`.";
