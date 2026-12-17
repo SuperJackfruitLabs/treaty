@@ -324,6 +324,17 @@ describe("accounts plane: access requests", () => {
     expect(get.security).toEqual([{ serviceCredential: ["access:request"] }]);
   });
 
+  test("a request key stands for the fields accounts compares", () => {
+    expect(node).toContain(
+      "The ask a key stands for is the request's system, resource (in any case), verbs, reason, card and durationHours: the same key with the same ask answers the request it made (200); the same key with any of those changed answers 409 `request_key_conflict`. A client derives its key from those same fields, so a changed ask gets a new key.",
+    );
+    const conflict = responseCases("createAccessRequest", "409");
+    expect(
+      isCases(conflict) &&
+        Object.keys(conflict.valid).some((l) => l.includes("changed reason")),
+    ).toBe(true);
+  });
+
   test("the digest and the grant's expiry are stated verbatim", () => {
     const rule =
       "The digest is `sha256:` and the hex SHA-256 of the RFC 8785 canonical JSON of `{schema, id, principal, system, resource (lowercased), verbs (sorted), durationHours, reason, card}`. A grant written from an approval expires `durationHours` after `decidedAt`.";

@@ -2017,7 +2017,7 @@
             "minLength": 1,
             "maxLength": 128,
             "pattern": "^[A-Za-z0-9._:-]+$",
-            "description": "The caller's idempotency key, per principal: the same key with the same ask answers the request it made (200), with another ask `request_key_conflict`."
+            "description": "The caller's idempotency key, per principal. The ask a key stands for is the request's system, resource (in any case), verbs, reason, card and durationHours: the same key with the same ask answers the request it made (200); the same key with any of those changed answers 409 `request_key_conflict`. A client derives its key from those same fields, so a changed ask gets a new key."
           },
           "system": {
             "type": "string",
