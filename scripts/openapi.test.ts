@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { checkOpenApi } from "../packages/contracts/src/openapi-check.ts";
 import {
@@ -260,6 +261,193 @@ describe("accounts plane: decideAccess", () => {
   });
 });
 
+describe("accounts plane: access requests", () => {
+  const plane = "schemas/http/accounts/plane.v1.openapi.json";
+  const api = openApi(bundle, plane);
+  const raw = bundle.files.get(plane);
+  const node = JSON.stringify(raw);
+  const own = bundle.files.get("fixtures/http/accounts/plane.v1.cases.json");
+  const side = bundle.files.get(
+    "fixtures/http/accounts/access-requests.v1.cases.json",
+  );
+  const opCases = (id: string): Record<string, unknown> => {
+    const ops = isRecord(own) && isRecord(own.operations) ? own.operations : {};
+    const op = ops[id];
+    return isRecord(op) ? op : {};
+  };
+  const responseCases = (id: string, status: string): unknown => {
+    const responses = opCases(id).responses;
+    return isRecord(responses) ? responses[status] : undefined;
+  };
+  const operationAt = (path: string, method: string) => {
+    const paths = isRecord(raw) && isRecord(raw.paths) ? raw.paths : {};
+    const item = paths[path];
+    const op = isRecord(item) ? item[method] : undefined;
+    return isRecord(op) ? op : {};
+  };
+
+  test("createAccessRequest is a POST with the access:request scope and its codes", () => {
+    const op = api.operations.find((o) => o.id === "createAccessRequest");
+    expect(op?.method).toBe("post");
+    expect(op?.path).toBe("/api/access/requests");
+    expect(op?.errorCodes).toEqual([
+      "invalid_credential",
+      "suspended",
+      "insufficient_scope",
+      "invalid_request",
+      "unknown_principal",
+      "verb_not_grantable",
+      "duration_too_long",
+      "request_key_conflict",
+      "already_granted",
+      "too_many_pending",
+    ]);
+    const post = operationAt("/api/access/requests", "post");
+    expect(post.security).toEqual([{ serviceCredential: ["access:request"] }]);
+    expect(Object.keys(isRecord(post.responses) ? post.responses : {})).toEqual(
+      ["200", "201", "400", "401", "403", "409", "422", "423", "429"],
+    );
+  });
+
+  test("getAccessRequest is a GET with the same scope, not_found for another agent", () => {
+    const op = api.operations.find((o) => o.id === "getAccessRequest");
+    expect(op?.method).toBe("get");
+    expect(op?.path).toBe("/api/access/requests/{requestId}");
+    expect(op?.errorCodes).toEqual([
+      "invalid_credential",
+      "suspended",
+      "insufficient_scope",
+      "invalid_request",
+      "not_found",
+    ]);
+    const get = operationAt("/api/access/requests/{requestId}", "get");
+    expect(get.security).toEqual([{ serviceCredential: ["access:request"] }]);
+  });
+
+  test("the digest and the grant's expiry are stated verbatim", () => {
+    const rule =
+      "The digest is `sha256:` and the hex SHA-256 of the RFC 8785 canonical JSON of `{schema, id, principal, system, resource (lowercased), verbs (sorted), durationHours, reason, card}`. A grant written from an approval expires `durationHours` after `decidedAt`.";
+    expect(node).toContain(JSON.stringify(rule).slice(1, -1));
+  });
+
+  test("the request, response and conflict cases hold", () => {
+    holdCases("request", opCases("createAccessRequest").request, (b) =>
+      validateRequest(bundle, api, "createAccessRequest", b),
+    );
+    for (const status of [200, 201, 409])
+      holdCases(
+        `create ${status}`,
+        responseCases("createAccessRequest", String(status)),
+        (b) => validateResponse(bundle, api, "createAccessRequest", status, b),
+      );
+    holdCases("get 200", responseCases("getAccessRequest", "200"), (b) =>
+      validateResponse(bundle, api, "getAccessRequest", 200, b),
+    );
+  });
+
+  test("the cases cover what the contract promises", () => {
+    const request = opCases("createAccessRequest").request;
+    const read = responseCases("getAccessRequest", "200");
+    const replay = responseCases("createAccessRequest", "200");
+    const conflict = responseCases("createAccessRequest", "409");
+    if (!isCases(request) || !isCases(read) || !isCases(replay))
+      throw new Error("no cases");
+    if (!isCases(conflict)) throw new Error("no conflict cases");
+    const statuses = Object.values(read.valid).map((b) =>
+      isRecord(b) ? b.status : undefined,
+    );
+    for (const s of ["pending", "approved", "denied", "expired", "refused"])
+      expect([s, statuses.includes(s)]).toEqual([s, true]);
+    expect(
+      Object.values(read.valid).some(
+        (b) => isRecord(b) && b.status === "approved" && isRecord(b.grant),
+      ),
+    ).toBe(true);
+    expect(
+      Object.values(read.valid).some(
+        (b) =>
+          isRecord(b) &&
+          b.status === "refused" &&
+          typeof b.refusal === "string",
+      ),
+    ).toBe(true);
+    expect(Object.keys(replay.valid).some((l) => l.includes("replayed"))).toBe(
+      true,
+    );
+    expect(
+      Object.values(conflict.valid).some(
+        (b) => isRecord(b) && b.error === "already_granted",
+      ),
+    ).toBe(true);
+    const whys = [...request.invalid, ...read.invalid, ...conflict.invalid].map(
+      (c) => c.why,
+    );
+    for (const needle of [
+      "`acme/*`",
+      "`verbs: []`",
+      "`durationHours: 0`",
+      "`durationHours: 721`",
+      "`requestKey` with a space",
+      "`approved` without `grant`",
+      "`pending` with `decidedBy`",
+      "`acr_123`",
+      "`already_granted` without the grant",
+    ])
+      expect([needle, whys.some((w) => w.includes(needle))]).toEqual([
+        needle,
+        true,
+      ]);
+  });
+
+  test("the query cases hold: one principal id", () => {
+    const query = isRecord(side) ? side.query : undefined;
+    expect(isCases(query)).toBe(true);
+    if (!isCases(query)) return;
+    holdCases("query", query, (body) =>
+      validateParameters(bundle, api, "getAccessRequest", {
+        query: queryOf(body),
+        path: { requestId: "acr_0123456789abcdef" },
+      }),
+    );
+  });
+
+  test("every digest vector is the RFC 8785 digest of its request", () => {
+    const vectors =
+      isRecord(side) && Array.isArray(side.digest) ? side.digest : [];
+    expect(vectors.length).toBeGreaterThan(0);
+    for (const v of vectors) {
+      if (!isRecord(v) || !isRecord(v.request)) throw new Error("bad vector");
+      const r = v.request;
+      const verbs = Array.isArray(r.verbs) ? r.verbs.map(String) : [];
+      const subject = {
+        schema: "access-request/v1",
+        id: r.id,
+        principal: r.principal,
+        system: r.system,
+        resource: String(r.resource).toLowerCase(),
+        verbs: verbs.toSorted(),
+        durationHours: r.durationHours,
+        reason: r.reason,
+        card: r.card,
+      };
+      const canonical = canonicalJson(subject);
+      expect(canonical).toBe(String(v.canonical));
+      expect(
+        `sha256:${createHash("sha256").update(canonical).digest("hex")}`,
+      ).toBe(String(v.digest));
+    }
+  });
+
+  test("the accounts.plane-api crossing names the query and digest cases", () => {
+    const crossing = registry.crossings.find(
+      (c) => c.id === "accounts.plane-api",
+    );
+    expect(crossing?.contract).toContain(
+      "fixtures/http/accounts/access-requests.v1.cases.json",
+    );
+  });
+});
+
 describe("superpipeline claim reasons", () => {
   const sentence =
     "`access_denied`: the workspace does not let the claimant propose on a repository the card writes to. `access_unavailable`: the board could not get that answer.";
@@ -281,6 +469,31 @@ describe("superpipeline claim reasons", () => {
 
 function isRecord(v: unknown): v is Record<string, unknown> {
   return v !== null && typeof v === "object" && !Array.isArray(v);
+}
+
+/** RFC 8785 canonical JSON of strings, integers, arrays and plain objects (all a subject holds). */
+function canonicalJson(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(",")}]`;
+  if (isRecord(value))
+    return `{${Object.keys(value)
+      .toSorted()
+      .map((k) => `${JSON.stringify(k)}:${canonicalJson(value[k])}`)
+      .join(",")}}`;
+  return JSON.stringify(value);
+}
+
+/** Every valid case passes `validate` and every invalid one fails it. */
+function holdCases(
+  label: string,
+  cases: unknown,
+  validate: (body: unknown) => { valid: boolean; errors: string[] },
+): void {
+  expect([label, isCases(cases)]).toEqual([label, true]);
+  if (!isCases(cases)) return;
+  for (const [l, body] of Object.entries(cases.valid))
+    expect([l, validate(body).errors]).toEqual([l, []]);
+  for (const { why, body } of cases.invalid)
+    expect([why, validate(body).valid]).toEqual([why, false]);
 }
 
 function resourcesOf(body: unknown): unknown[] {

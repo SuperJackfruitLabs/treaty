@@ -1052,6 +1052,202 @@
           }
         }
       }
+    },
+    "/api/access/requests": {
+      "post": {
+        "operationId": "createAccessRequest",
+        "summary": "Ask, for one agent, for verbs on one resource for a while",
+        "description": "A broker asks on behalf of an agent of its own workspace; a person decides. Only an exact, unexpired grant counts as already held: a request for a resource under a wildcard grant is taken. The checks run in this order: the body (`invalid_request`), the agent (`unknown_principal`: not an active agent of the workspace), the verbs (`verb_not_grantable`), the duration (`duration_too_long`), a replayed `requestKey` (200 with that request, or `request_key_conflict` when the ask differs), an equivalent request already pending (same agent, system, verbs and resource in any case: 200 with that request), a grant that already holds it (`already_granted`), and at most 5 pending requests per agent (`too_many_pending`). Otherwise 201 with a new `pending` request. Resources are compared without regard to case; the request keeps the agent's spelling. When the workspace hosts its decisions on SuperPipeline, Accounts posts an approval request with an `access-request/v1` subject whose `id` is the request's id and whose `expires_at` is its `decideBy`. The digest is `sha256:` and the hex SHA-256 of the RFC 8785 canonical JSON of `{schema, id, principal, system, resource (lowercased), verbs (sorted), durationHours, reason, card}`. A grant written from an approval expires `durationHours` after `decidedAt`.",
+        "security": [
+          {
+            "serviceCredential": ["access:request"]
+          }
+        ],
+        "x-treaty-error-codes": [
+          "invalid_credential",
+          "suspended",
+          "insufficient_scope",
+          "invalid_request",
+          "unknown_principal",
+          "verb_not_grantable",
+          "duration_too_long",
+          "request_key_conflict",
+          "already_granted",
+          "too_many_pending"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAccessRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The same request: a replayed key, or an equivalent request already pending, in whatever state it is in now",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessRequest"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "A new request, pending",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessRequest"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/InvalidCredential"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "description": "request_key_conflict: the key was used for another ask; already_granted: a grant already gives everything asked",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../../common/flat-error.v1.json",
+                  "description": "already_granted names the grant that already gives everything asked as `grant`: its `source` as `listAccessGrants` reports it and its `expiresAt`.",
+                  "allOf": [
+                    {
+                      "if": {
+                        "properties": {
+                          "error": {
+                            "const": "already_granted"
+                          }
+                        },
+                        "required": ["error"]
+                      },
+                      "then": {
+                        "required": ["grant"],
+                        "properties": {
+                          "grant": {
+                            "type": "object",
+                            "required": ["source", "expiresAt"],
+                            "properties": {
+                              "source": {
+                                "type": "string",
+                                "pattern": "^(post|grant):[a-z][a-z0-9-]{0,62}$"
+                              },
+                              "expiresAt": {
+                                "type": ["string", "null"],
+                                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "unknown_principal, verb_not_grantable or duration_too_long",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../../common/flat-error.v1.json"
+                }
+              }
+            }
+          },
+          "423": {
+            "$ref": "#/components/responses/Suspended"
+          },
+          "429": {
+            "description": "too_many_pending: the agent already has 5 pending requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../../common/flat-error.v1.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/access/requests/{requestId}": {
+      "get": {
+        "operationId": "getAccessRequest",
+        "summary": "Read one agent's access request back",
+        "description": "The request, for the agent it was made for, in the caller's workspace. A request in another workspace, one made for another agent, and an id that is not `acr_` and 16 lowercase hex are all `not_found`. A pending request past its `decideBy` reads `expired`.",
+        "security": [
+          {
+            "serviceCredential": ["access:request"]
+          }
+        ],
+        "x-treaty-error-codes": [
+          "invalid_credential",
+          "suspended",
+          "insufficient_scope",
+          "invalid_request",
+          "not_found"
+        ],
+        "parameters": [
+          {
+            "name": "requestId",
+            "in": "path",
+            "required": true,
+            "description": "The request's id, `acr_` and 16 lowercase hex.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "principal",
+            "in": "query",
+            "required": true,
+            "description": "The agent the request was made for. Missing or malformed is `invalid_request`.",
+            "schema": {
+              "$ref": "#/components/schemas/PrincipalId"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessRequest"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/InvalidCredential"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "423": {
+            "$ref": "#/components/responses/Suspended"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1797,6 +1993,316 @@
             }
           }
         }
+      },
+      "CreateAccessRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "principal",
+          "requestKey",
+          "system",
+          "resource",
+          "verbs",
+          "reason",
+          "card",
+          "durationHours"
+        ],
+        "properties": {
+          "principal": {
+            "$ref": "#/components/schemas/PrincipalId",
+            "description": "The agent the access is for: an active agent of the caller's workspace. A broker names the agent it identified, never one the agent claimed."
+          },
+          "requestKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "description": "The caller's idempotency key, per principal: the same key with the same ask answers the request it made (200), with another ask `request_key_conflict`."
+          },
+          "system": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "description": "The outside system. Open: known values are in x-treaty-known-values.",
+            "x-treaty-known-values": ["forge", "github"]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^*]+$",
+            "description": "One exact resource, such as a repository `acme/web`, as the agent wrote it. A request never names a wildcard: a wildcard is a change to the workspace's policy."
+          },
+          "verbs": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 5,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": ["read", "comment", "propose", "publish", "admin"]
+            },
+            "description": "1 to 5 distinct verbs. `publish` and `admin` on `forge` or `github` are never granted, so never requestable there (`verb_not_grantable`)."
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "description": "Why the agent needs it; the decider reads it."
+          },
+          "card": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "The work it is for: a card link or reference."
+          },
+          "durationHours": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 720,
+            "description": "How long the grant lasts after approval, in hours. The workspace caps it (`maxHours`, 168 unless set): longer is `duration_too_long`."
+          }
+        }
+      },
+      "AccessRequest": {
+        "type": "object",
+        "description": "One access request as Accounts holds it. `grant` is set exactly when `approved`, `refusal` exactly when `refused`; `decidedAt` and `decidedBy` are null while `pending` and when `expired`, `decidedAt` is set once `approved`, `denied` or `refused`, and `decidedBy` once `approved` or `denied` (a refusal may have no decider).",
+        "required": [
+          "id",
+          "principal",
+          "system",
+          "resource",
+          "verbs",
+          "reason",
+          "card",
+          "durationHours",
+          "status",
+          "hostedOn",
+          "decideBy",
+          "createdAt",
+          "decidedAt",
+          "decidedBy",
+          "grant",
+          "refusal"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^acr_[0-9a-f]{16}$"
+          },
+          "principal": {
+            "$ref": "#/components/schemas/PrincipalId"
+          },
+          "system": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "description": "The outside system. Open: known values are in x-treaty-known-values.",
+            "x-treaty-known-values": ["forge", "github"]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^*]+$",
+            "description": "One exact resource, such as a repository `acme/web`, as the agent wrote it. A request never names a wildcard: a wildcard is a change to the workspace's policy."
+          },
+          "verbs": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 5,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": ["read", "comment", "propose", "publish", "admin"]
+            },
+            "description": "The verbs asked for, sorted."
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "card": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "durationHours": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 720
+          },
+          "status": {
+            "enum": ["pending", "approved", "denied", "expired", "refused"],
+            "description": "`pending` until decided; `expired` when nobody decided by `decideBy`; `refused` when Accounts would not act on an approval (its decider is not a workspace owner or admin, its subject or digest differs, or the grant could not be written)."
+          },
+          "hostedOn": {
+            "enum": ["superpipeline", "accounts"],
+            "description": "Where a person decides it: as an approval request on the workspace's access board in SuperPipeline, or in Accounts when no board is configured."
+          },
+          "decideBy": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+            "description": "RFC 3339 UTC: the request lapses to `expired` if undecided by then."
+          },
+          "createdAt": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+          },
+          "decidedAt": {
+            "type": ["string", "null"],
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+          },
+          "decidedBy": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "required": ["principalId", "label"],
+                "properties": {
+                  "principalId": {
+                    "$ref": "#/components/schemas/PrincipalId"
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            ]
+          },
+          "grant": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "required": ["id", "expiresAt"],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,62}$",
+                    "description": "The individual grant's id in the policy; `listAccessGrants` reports it as `grant:<id>`."
+                  },
+                  "expiresAt": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+                  }
+                }
+              }
+            ]
+          },
+          "refusal": {
+            "type": ["string", "null"],
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "required": ["status"],
+              "properties": {
+                "status": {
+                  "const": "approved"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "grant": {
+                  "type": "object"
+                },
+                "decidedAt": {
+                  "type": "string"
+                },
+                "decidedBy": {
+                  "type": "object"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "grant": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": ["status"],
+              "properties": {
+                "status": {
+                  "const": "refused"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "refusal": {
+                  "type": "string"
+                },
+                "decidedAt": {
+                  "type": "string"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "refusal": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": ["status"],
+              "properties": {
+                "status": {
+                  "enum": ["pending", "expired"]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "decidedAt": {
+                  "type": "null"
+                },
+                "decidedBy": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": ["status"],
+              "properties": {
+                "status": {
+                  "const": "denied"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "decidedAt": {
+                  "type": "string"
+                },
+                "decidedBy": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        ]
       }
     }
   }

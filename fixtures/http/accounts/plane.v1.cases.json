@@ -2101,6 +2101,1308 @@
           ]
         }
       }
+    },
+    "createAccessRequest": {
+      "request": {
+        "valid": {
+          "a coding agent asks to read and propose on one repository for a day": {
+            "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+            "requestKey": "cli-5d41402abc4b2a76b9719d911017c592",
+            "system": "forge",
+            "resource": "acme/web",
+            "verbs": [
+              "read",
+              "propose"
+            ],
+            "reason": "review the fix to the sign-in flow",
+            "card": "https://pipeline.example.test/c/1",
+            "durationHours": 24
+          },
+          "one verb, the longest duration, the resource as the agent spelled it": {
+            "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+            "requestKey": "cli-5d41402abc4b2a76b9719d911017c592",
+            "system": "forge",
+            "resource": "Acme/Web",
+            "verbs": [
+              "read"
+            ],
+            "reason": "review the fix to the sign-in flow",
+            "card": "https://pipeline.example.test/c/1",
+            "durationHours": 720
+          },
+          "a system that is not a forge may be asked for publish": {
+            "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+            "requestKey": "cli-5d41402abc4b2a76b9719d911017c592",
+            "system": "docs-site",
+            "resource": "handbook",
+            "verbs": [
+              "publish"
+            ],
+            "reason": "review the fix to the sign-in flow",
+            "card": "https://pipeline.example.test/c/1",
+            "durationHours": 24
+          },
+          "a key with dots, colons and dashes; a card that is not a link": {
+            "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+            "requestKey": "run.7:attempt-2",
+            "system": "forge",
+            "resource": "acme/web",
+            "verbs": [
+              "read",
+              "propose"
+            ],
+            "reason": "review the fix to the sign-in flow",
+            "card": "card 42",
+            "durationHours": 24
+          }
+        },
+        "invalid": [
+          {
+            "why": "a wildcard resource `acme/*`: a request names one resource",
+            "body": {
+              "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+              "requestKey": "cli-5d41402abc4b2a76b9719d911017c592",
+              "system": "forge",
+              "resource": "acme/*",
+              "verbs": [
+                "read",
+                "propose"
+              ],
+              "reason": "review the fix to the sign-in flow",
+              "card": "https://pipeline.example.test/c/1",
+              "durationHours": 24
+            }
+          },
+          {
+            "why": "`verbs: []`",
+            "body": {
+              "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+              "requestKey": "cli-5d41402abc4b2a76b9719d911017c592",
+              "system": "forge",
+              "resource": "acme/web",
+              "verbs": [],
+              "reason": "review the fix to the sign-in flow",
+              "card": "https://pipeline.example.test/c/1",
+              "durationHours": 24
+            }
+          },
+          {
+            "why": "a duplicate verb",
+            "body": {
+              "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+              "requestKey": "cli-5d41402abc4b2a76b9719d911017c592",
+              "system": "forge",
+              "resource": "acme/web",
+              "verbs": [
+                "read",
+                "read"
+              ],
+              "reason": "review the fix to the sign-in flow",
+              "card": "https://pipeline.example.test/c/1",
+              "durationHours": 24
+            }
+          },
+          {
+            "why": "a verb outside the five, `write`",
+            "body": {
+              "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+              "requestKey": "cli-5d41402abc4b2a76b9719d911017c592",
+              "system": "forge",
+              "resource": "acme/web",
+              "verbs": [
+                "write"
+              ],
+              "reason": "review the fix to the sign-in flow",
+              "card": "https://pipeline.example.test/c/1",
+              "durationHours": 24
+            }
+          },
+          {
+            "why": "`durationHours: 0`",
+            "body": {
+              "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+              "requestKey": "cli-5d41402abc4b2a76b9719d911017c592",
+              "system": "forge",
+              "resource": "acme/web",
+              "verbs": [
+                "read",
+                "propose"
+              ],
+              "reason": "review the fix to the sign-in flow",
+              "card": "https://pipeline.example.test/c/1",
+              "durationHours": 0
+            }
+          },
+          {
+            "why": "`durationHours: 721`, past 30 days",
+            "body": {
+              "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+              "requestKey": "cli-5d41402abc4b2a76b9719d911017c592",
+              "system": "forge",
+              "resource": "acme/web",
+              "verbs": [
+                "read",
+                "propose"
+              ],
+              "reason": "review the fix to the sign-in flow",
+              "card": "https://pipeline.example.test/c/1",
+              "durationHours": 721
+            }
+          },
+          {
+            "why": "`durationHours: 1.5`, not whole hours",
+            "body": {
+              "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+              "requestKey": "cli-5d41402abc4b2a76b9719d911017c592",
+              "system": "forge",
+              "resource": "acme/web",
+              "verbs": [
+                "read",
+                "propose"
+              ],
+              "reason": "review the fix to the sign-in flow",
+              "card": "https://pipeline.example.test/c/1",
+              "durationHours": 1.5
+            }
+          },
+          {
+            "why": "a `requestKey` with a space",
+            "body": {
+              "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+              "requestKey": "cli key",
+              "system": "forge",
+              "resource": "acme/web",
+              "verbs": [
+                "read",
+                "propose"
+              ],
+              "reason": "review the fix to the sign-in flow",
+              "card": "https://pipeline.example.test/c/1",
+              "durationHours": 24
+            }
+          },
+          {
+            "why": "a `requestKey` over 128 characters",
+            "body": {
+              "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+              "requestKey": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+              "system": "forge",
+              "resource": "acme/web",
+              "verbs": [
+                "read",
+                "propose"
+              ],
+              "reason": "review the fix to the sign-in flow",
+              "card": "https://pipeline.example.test/c/1",
+              "durationHours": 24
+            }
+          },
+          {
+            "why": "an empty `requestKey`",
+            "body": {
+              "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+              "requestKey": "",
+              "system": "forge",
+              "resource": "acme/web",
+              "verbs": [
+                "read",
+                "propose"
+              ],
+              "reason": "review the fix to the sign-in flow",
+              "card": "https://pipeline.example.test/c/1",
+              "durationHours": 24
+            }
+          },
+          {
+            "why": "a system in capitals, `Forge`",
+            "body": {
+              "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+              "requestKey": "cli-5d41402abc4b2a76b9719d911017c592",
+              "system": "Forge",
+              "resource": "acme/web",
+              "verbs": [
+                "read",
+                "propose"
+              ],
+              "reason": "review the fix to the sign-in flow",
+              "card": "https://pipeline.example.test/c/1",
+              "durationHours": 24
+            }
+          },
+          {
+            "why": "an empty reason",
+            "body": {
+              "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+              "requestKey": "cli-5d41402abc4b2a76b9719d911017c592",
+              "system": "forge",
+              "resource": "acme/web",
+              "verbs": [
+                "read",
+                "propose"
+              ],
+              "reason": "",
+              "card": "https://pipeline.example.test/c/1",
+              "durationHours": 24
+            }
+          },
+          {
+            "why": "a reason over 500 characters",
+            "body": {
+              "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+              "requestKey": "cli-5d41402abc4b2a76b9719d911017c592",
+              "system": "forge",
+              "resource": "acme/web",
+              "verbs": [
+                "read",
+                "propose"
+              ],
+              "reason": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
+              "card": "https://pipeline.example.test/c/1",
+              "durationHours": 24
+            }
+          },
+          {
+            "why": "a card over 200 characters",
+            "body": {
+              "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+              "requestKey": "cli-5d41402abc4b2a76b9719d911017c592",
+              "system": "forge",
+              "resource": "acme/web",
+              "verbs": [
+                "read",
+                "propose"
+              ],
+              "reason": "review the fix to the sign-in flow",
+              "card": "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "durationHours": 24
+            }
+          },
+          {
+            "why": "a resource over 512 characters",
+            "body": {
+              "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+              "requestKey": "cli-5d41402abc4b2a76b9719d911017c592",
+              "system": "forge",
+              "resource": "a/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "verbs": [
+                "read",
+                "propose"
+              ],
+              "reason": "review the fix to the sign-in flow",
+              "card": "https://pipeline.example.test/c/1",
+              "durationHours": 24
+            }
+          },
+          {
+            "why": "no principal",
+            "body": {
+              "requestKey": "cli-5d41402abc4b2a76b9719d911017c592",
+              "system": "forge",
+              "resource": "acme/web",
+              "verbs": [
+                "read",
+                "propose"
+              ],
+              "reason": "review the fix to the sign-in flow",
+              "card": "https://pipeline.example.test/c/1",
+              "durationHours": 24
+            }
+          },
+          {
+            "why": "a principal that is not a principal id",
+            "body": {
+              "principal": "agent-7",
+              "requestKey": "cli-5d41402abc4b2a76b9719d911017c592",
+              "system": "forge",
+              "resource": "acme/web",
+              "verbs": [
+                "read",
+                "propose"
+              ],
+              "reason": "review the fix to the sign-in flow",
+              "card": "https://pipeline.example.test/c/1",
+              "durationHours": 24
+            }
+          },
+          {
+            "why": "no card",
+            "body": {
+              "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+              "requestKey": "cli-5d41402abc4b2a76b9719d911017c592",
+              "system": "forge",
+              "resource": "acme/web",
+              "verbs": [
+                "read",
+                "propose"
+              ],
+              "reason": "review the fix to the sign-in flow",
+              "durationHours": 24
+            }
+          },
+          {
+            "why": "an extra top-level field: the body is strict",
+            "body": {
+              "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+              "requestKey": "cli-5d41402abc4b2a76b9719d911017c592",
+              "system": "forge",
+              "resource": "acme/web",
+              "verbs": [
+                "read",
+                "propose"
+              ],
+              "reason": "review the fix to the sign-in flow",
+              "card": "https://pipeline.example.test/c/1",
+              "durationHours": 24,
+              "scope": "always"
+            }
+          }
+        ]
+      },
+      "responses": {
+        "201": {
+          "valid": {
+            "a pending request hosted on a board": {
+              "id": "acr_0123456789abcdef",
+              "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+              "system": "forge",
+              "resource": "acme/web",
+              "verbs": [
+                "propose",
+                "read"
+              ],
+              "reason": "review the fix to the sign-in flow",
+              "card": "https://pipeline.example.test/c/1",
+              "durationHours": 24,
+              "status": "pending",
+              "hostedOn": "superpipeline",
+              "decideBy": "2026-12-18T10:00:00.000Z",
+              "createdAt": "2026-12-17T10:00:00.000Z",
+              "decidedAt": null,
+              "decidedBy": null,
+              "grant": null,
+              "refusal": null
+            },
+            "a pending request decided in accounts, the resource as the agent spelled it": {
+              "id": "acr_0123456789abcdef",
+              "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+              "system": "forge",
+              "resource": "Acme/Web",
+              "verbs": [
+                "propose",
+                "read"
+              ],
+              "reason": "review the fix to the sign-in flow",
+              "card": "https://pipeline.example.test/c/1",
+              "durationHours": 24,
+              "status": "pending",
+              "hostedOn": "accounts",
+              "decideBy": "2026-12-18T10:00:00.000Z",
+              "createdAt": "2026-12-17T10:00:00.000Z",
+              "decidedAt": null,
+              "decidedBy": null,
+              "grant": null,
+              "refusal": null
+            }
+          },
+          "invalid": [
+            {
+              "why": "`approved` without `grant`",
+              "body": {
+                "id": "acr_0123456789abcdef",
+                "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+                "system": "forge",
+                "resource": "acme/web",
+                "verbs": [
+                  "propose",
+                  "read"
+                ],
+                "reason": "review the fix to the sign-in flow",
+                "card": "https://pipeline.example.test/c/1",
+                "durationHours": 24,
+                "status": "approved",
+                "hostedOn": "superpipeline",
+                "decideBy": "2026-12-18T10:00:00.000Z",
+                "createdAt": "2026-12-17T10:00:00.000Z",
+                "decidedAt": "2026-12-17T10:05:00.000Z",
+                "decidedBy": {
+                  "principalId": "prn_0a1b2c3d4e5f60718293",
+                  "label": "Asha"
+                },
+                "grant": null,
+                "refusal": null
+              }
+            },
+            {
+              "why": "`pending` with `decidedBy`",
+              "body": {
+                "id": "acr_0123456789abcdef",
+                "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+                "system": "forge",
+                "resource": "acme/web",
+                "verbs": [
+                  "propose",
+                  "read"
+                ],
+                "reason": "review the fix to the sign-in flow",
+                "card": "https://pipeline.example.test/c/1",
+                "durationHours": 24,
+                "status": "pending",
+                "hostedOn": "superpipeline",
+                "decideBy": "2026-12-18T10:00:00.000Z",
+                "createdAt": "2026-12-17T10:00:00.000Z",
+                "decidedAt": null,
+                "decidedBy": {
+                  "principalId": "prn_0a1b2c3d4e5f60718293",
+                  "label": "Asha"
+                },
+                "grant": null,
+                "refusal": null
+              }
+            },
+            {
+              "why": "an id `acr_123`",
+              "body": {
+                "id": "acr_123",
+                "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+                "system": "forge",
+                "resource": "acme/web",
+                "verbs": [
+                  "propose",
+                  "read"
+                ],
+                "reason": "review the fix to the sign-in flow",
+                "card": "https://pipeline.example.test/c/1",
+                "durationHours": 24,
+                "status": "pending",
+                "hostedOn": "superpipeline",
+                "decideBy": "2026-12-18T10:00:00.000Z",
+                "createdAt": "2026-12-17T10:00:00.000Z",
+                "decidedAt": null,
+                "decidedBy": null,
+                "grant": null,
+                "refusal": null
+              }
+            }
+          ]
+        },
+        "200": {
+          "valid": {
+            "a replayed key: the same request, still pending": {
+              "id": "acr_0123456789abcdef",
+              "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+              "system": "forge",
+              "resource": "acme/web",
+              "verbs": [
+                "propose",
+                "read"
+              ],
+              "reason": "review the fix to the sign-in flow",
+              "card": "https://pipeline.example.test/c/1",
+              "durationHours": 24,
+              "status": "pending",
+              "hostedOn": "superpipeline",
+              "decideBy": "2026-12-18T10:00:00.000Z",
+              "createdAt": "2026-12-17T10:00:00.000Z",
+              "decidedAt": null,
+              "decidedBy": null,
+              "grant": null,
+              "refusal": null
+            },
+            "an equivalent request already pending, asked with a new key": {
+              "id": "acr_0123456789abcdef",
+              "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+              "system": "forge",
+              "resource": "Acme/Web",
+              "verbs": [
+                "propose",
+                "read"
+              ],
+              "reason": "review the fix to the sign-in flow",
+              "card": "https://pipeline.example.test/c/1",
+              "durationHours": 24,
+              "status": "pending",
+              "hostedOn": "accounts",
+              "decideBy": "2026-12-18T10:00:00.000Z",
+              "createdAt": "2026-12-17T10:00:00.000Z",
+              "decidedAt": null,
+              "decidedBy": null,
+              "grant": null,
+              "refusal": null
+            },
+            "a replayed key after the deadline: the request, now expired": {
+              "id": "acr_0123456789abcdef",
+              "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+              "system": "forge",
+              "resource": "acme/web",
+              "verbs": [
+                "propose",
+                "read"
+              ],
+              "reason": "review the fix to the sign-in flow",
+              "card": "https://pipeline.example.test/c/1",
+              "durationHours": 24,
+              "status": "expired",
+              "hostedOn": "superpipeline",
+              "decideBy": "2026-12-18T10:00:00.000Z",
+              "createdAt": "2026-12-17T10:00:00.000Z",
+              "decidedAt": null,
+              "decidedBy": null,
+              "grant": null,
+              "refusal": null
+            },
+            "a replayed key after approval: the request, with its grant": {
+              "id": "acr_0123456789abcdef",
+              "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+              "system": "forge",
+              "resource": "acme/web",
+              "verbs": [
+                "propose",
+                "read"
+              ],
+              "reason": "review the fix to the sign-in flow",
+              "card": "https://pipeline.example.test/c/1",
+              "durationHours": 24,
+              "status": "approved",
+              "hostedOn": "superpipeline",
+              "decideBy": "2026-12-18T10:00:00.000Z",
+              "createdAt": "2026-12-17T10:00:00.000Z",
+              "decidedAt": "2026-12-17T10:05:00.000Z",
+              "decidedBy": {
+                "principalId": "prn_0a1b2c3d4e5f60718293",
+                "label": "Asha"
+              },
+              "grant": {
+                "id": "ar-0123456789ab",
+                "expiresAt": "2026-12-18T10:05:00.000Z"
+              },
+              "refusal": null
+            }
+          },
+          "invalid": [
+            {
+              "why": "`approved` without `grant`",
+              "body": {
+                "id": "acr_0123456789abcdef",
+                "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+                "system": "forge",
+                "resource": "acme/web",
+                "verbs": [
+                  "propose",
+                  "read"
+                ],
+                "reason": "review the fix to the sign-in flow",
+                "card": "https://pipeline.example.test/c/1",
+                "durationHours": 24,
+                "status": "approved",
+                "hostedOn": "superpipeline",
+                "decideBy": "2026-12-18T10:00:00.000Z",
+                "createdAt": "2026-12-17T10:00:00.000Z",
+                "decidedAt": "2026-12-17T10:05:00.000Z",
+                "decidedBy": {
+                  "principalId": "prn_0a1b2c3d4e5f60718293",
+                  "label": "Asha"
+                },
+                "grant": null,
+                "refusal": null
+              }
+            },
+            {
+              "why": "`pending` with `decidedBy`",
+              "body": {
+                "id": "acr_0123456789abcdef",
+                "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+                "system": "forge",
+                "resource": "acme/web",
+                "verbs": [
+                  "propose",
+                  "read"
+                ],
+                "reason": "review the fix to the sign-in flow",
+                "card": "https://pipeline.example.test/c/1",
+                "durationHours": 24,
+                "status": "pending",
+                "hostedOn": "superpipeline",
+                "decideBy": "2026-12-18T10:00:00.000Z",
+                "createdAt": "2026-12-17T10:00:00.000Z",
+                "decidedAt": null,
+                "decidedBy": {
+                  "principalId": "prn_0a1b2c3d4e5f60718293",
+                  "label": "Asha"
+                },
+                "grant": null,
+                "refusal": null
+              }
+            }
+          ]
+        },
+        "409": {
+          "valid": {
+            "already granted by an individual grant": {
+              "error": "already_granted",
+              "grant": {
+                "source": "grant:ar-0123456789ab",
+                "expiresAt": "2026-12-18T10:05:00.000Z"
+              }
+            },
+            "already granted by a post, with no expiry": {
+              "error": "already_granted",
+              "grant": {
+                "source": "post:engineering",
+                "expiresAt": null
+              }
+            },
+            "the key was used for another request": {
+              "error": "request_key_conflict"
+            }
+          },
+          "invalid": [
+            {
+              "why": "`already_granted` without the grant that holds it",
+              "body": {
+                "error": "already_granted"
+              }
+            },
+            {
+              "why": "`already_granted` naming a source that is neither a post nor a grant",
+              "body": {
+                "error": "already_granted",
+                "grant": {
+                  "source": "team:x",
+                  "expiresAt": null
+                }
+              }
+            },
+            {
+              "why": "`already_granted` with a grant that has no expiresAt",
+              "body": {
+                "error": "already_granted",
+                "grant": {
+                  "source": "post:engineering"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "getAccessRequest": {
+      "responses": {
+        "200": {
+          "valid": {
+            "a pending request": {
+              "id": "acr_0123456789abcdef",
+              "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+              "system": "forge",
+              "resource": "acme/web",
+              "verbs": [
+                "propose",
+                "read"
+              ],
+              "reason": "review the fix to the sign-in flow",
+              "card": "https://pipeline.example.test/c/1",
+              "durationHours": 24,
+              "status": "pending",
+              "hostedOn": "superpipeline",
+              "decideBy": "2026-12-18T10:00:00.000Z",
+              "createdAt": "2026-12-17T10:00:00.000Z",
+              "decidedAt": null,
+              "decidedBy": null,
+              "grant": null,
+              "refusal": null
+            },
+            "an approved request with its grant": {
+              "id": "acr_0123456789abcdef",
+              "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+              "system": "forge",
+              "resource": "acme/web",
+              "verbs": [
+                "propose",
+                "read"
+              ],
+              "reason": "review the fix to the sign-in flow",
+              "card": "https://pipeline.example.test/c/1",
+              "durationHours": 24,
+              "status": "approved",
+              "hostedOn": "superpipeline",
+              "decideBy": "2026-12-18T10:00:00.000Z",
+              "createdAt": "2026-12-17T10:00:00.000Z",
+              "decidedAt": "2026-12-17T10:05:00.000Z",
+              "decidedBy": {
+                "principalId": "prn_0a1b2c3d4e5f60718293",
+                "label": "Asha"
+              },
+              "grant": {
+                "id": "ar-0123456789ab",
+                "expiresAt": "2026-12-18T10:05:00.000Z"
+              },
+              "refusal": null
+            },
+            "a denied request": {
+              "id": "acr_0123456789abcdef",
+              "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+              "system": "forge",
+              "resource": "acme/web",
+              "verbs": [
+                "propose",
+                "read"
+              ],
+              "reason": "review the fix to the sign-in flow",
+              "card": "https://pipeline.example.test/c/1",
+              "durationHours": 24,
+              "status": "denied",
+              "hostedOn": "superpipeline",
+              "decideBy": "2026-12-18T10:00:00.000Z",
+              "createdAt": "2026-12-17T10:00:00.000Z",
+              "decidedAt": "2026-12-17T10:05:00.000Z",
+              "decidedBy": {
+                "principalId": "prn_0a1b2c3d4e5f60718293",
+                "label": "Asha"
+              },
+              "grant": null,
+              "refusal": null
+            },
+            "a refused request with its refusal and no decider": {
+              "id": "acr_0123456789abcdef",
+              "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+              "system": "forge",
+              "resource": "acme/web",
+              "verbs": [
+                "propose",
+                "read"
+              ],
+              "reason": "review the fix to the sign-in flow",
+              "card": "https://pipeline.example.test/c/1",
+              "durationHours": 24,
+              "status": "refused",
+              "hostedOn": "superpipeline",
+              "decideBy": "2026-12-18T10:00:00.000Z",
+              "createdAt": "2026-12-17T10:00:00.000Z",
+              "decidedAt": "2026-12-17T10:05:00.000Z",
+              "decidedBy": null,
+              "grant": null,
+              "refusal": "decider-not-admin"
+            },
+            "a refused request with its decider": {
+              "id": "acr_0123456789abcdef",
+              "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+              "system": "forge",
+              "resource": "acme/web",
+              "verbs": [
+                "propose",
+                "read"
+              ],
+              "reason": "review the fix to the sign-in flow",
+              "card": "https://pipeline.example.test/c/1",
+              "durationHours": 24,
+              "status": "refused",
+              "hostedOn": "superpipeline",
+              "decideBy": "2026-12-18T10:00:00.000Z",
+              "createdAt": "2026-12-17T10:00:00.000Z",
+              "decidedAt": "2026-12-17T10:05:00.000Z",
+              "decidedBy": {
+                "principalId": "prn_0a1b2c3d4e5f60718293",
+                "label": "Asha"
+              },
+              "grant": null,
+              "refusal": "grant-not-written: access.individual holds 200 grants"
+            },
+            "a request nobody decided before its deadline": {
+              "id": "acr_0123456789abcdef",
+              "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+              "system": "forge",
+              "resource": "acme/web",
+              "verbs": [
+                "propose",
+                "read"
+              ],
+              "reason": "review the fix to the sign-in flow",
+              "card": "https://pipeline.example.test/c/1",
+              "durationHours": 24,
+              "status": "expired",
+              "hostedOn": "superpipeline",
+              "decideBy": "2026-12-18T10:00:00.000Z",
+              "createdAt": "2026-12-17T10:00:00.000Z",
+              "decidedAt": null,
+              "decidedBy": null,
+              "grant": null,
+              "refusal": null
+            }
+          },
+          "invalid": [
+            {
+              "why": "`approved` without `grant`",
+              "body": {
+                "id": "acr_0123456789abcdef",
+                "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+                "system": "forge",
+                "resource": "acme/web",
+                "verbs": [
+                  "propose",
+                  "read"
+                ],
+                "reason": "review the fix to the sign-in flow",
+                "card": "https://pipeline.example.test/c/1",
+                "durationHours": 24,
+                "status": "approved",
+                "hostedOn": "superpipeline",
+                "decideBy": "2026-12-18T10:00:00.000Z",
+                "createdAt": "2026-12-17T10:00:00.000Z",
+                "decidedAt": "2026-12-17T10:05:00.000Z",
+                "decidedBy": {
+                  "principalId": "prn_0a1b2c3d4e5f60718293",
+                  "label": "Asha"
+                },
+                "grant": null,
+                "refusal": null
+              }
+            },
+            {
+              "why": "a `grant` on a `denied` request",
+              "body": {
+                "id": "acr_0123456789abcdef",
+                "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+                "system": "forge",
+                "resource": "acme/web",
+                "verbs": [
+                  "propose",
+                  "read"
+                ],
+                "reason": "review the fix to the sign-in flow",
+                "card": "https://pipeline.example.test/c/1",
+                "durationHours": 24,
+                "status": "denied",
+                "hostedOn": "superpipeline",
+                "decideBy": "2026-12-18T10:00:00.000Z",
+                "createdAt": "2026-12-17T10:00:00.000Z",
+                "decidedAt": "2026-12-17T10:05:00.000Z",
+                "decidedBy": {
+                  "principalId": "prn_0a1b2c3d4e5f60718293",
+                  "label": "Asha"
+                },
+                "grant": {
+                  "id": "ar-0123456789ab",
+                  "expiresAt": "2026-12-18T10:05:00.000Z"
+                },
+                "refusal": null
+              }
+            },
+            {
+              "why": "`pending` with `decidedBy`",
+              "body": {
+                "id": "acr_0123456789abcdef",
+                "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+                "system": "forge",
+                "resource": "acme/web",
+                "verbs": [
+                  "propose",
+                  "read"
+                ],
+                "reason": "review the fix to the sign-in flow",
+                "card": "https://pipeline.example.test/c/1",
+                "durationHours": 24,
+                "status": "pending",
+                "hostedOn": "superpipeline",
+                "decideBy": "2026-12-18T10:00:00.000Z",
+                "createdAt": "2026-12-17T10:00:00.000Z",
+                "decidedAt": null,
+                "decidedBy": {
+                  "principalId": "prn_0a1b2c3d4e5f60718293",
+                  "label": "Asha"
+                },
+                "grant": null,
+                "refusal": null
+              }
+            },
+            {
+              "why": "`pending` with `decidedAt`",
+              "body": {
+                "id": "acr_0123456789abcdef",
+                "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+                "system": "forge",
+                "resource": "acme/web",
+                "verbs": [
+                  "propose",
+                  "read"
+                ],
+                "reason": "review the fix to the sign-in flow",
+                "card": "https://pipeline.example.test/c/1",
+                "durationHours": 24,
+                "status": "pending",
+                "hostedOn": "superpipeline",
+                "decideBy": "2026-12-18T10:00:00.000Z",
+                "createdAt": "2026-12-17T10:00:00.000Z",
+                "decidedAt": "2026-12-17T10:05:00.000Z",
+                "decidedBy": null,
+                "grant": null,
+                "refusal": null
+              }
+            },
+            {
+              "why": "`expired` with `decidedBy`",
+              "body": {
+                "id": "acr_0123456789abcdef",
+                "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+                "system": "forge",
+                "resource": "acme/web",
+                "verbs": [
+                  "propose",
+                  "read"
+                ],
+                "reason": "review the fix to the sign-in flow",
+                "card": "https://pipeline.example.test/c/1",
+                "durationHours": 24,
+                "status": "expired",
+                "hostedOn": "superpipeline",
+                "decideBy": "2026-12-18T10:00:00.000Z",
+                "createdAt": "2026-12-17T10:00:00.000Z",
+                "decidedAt": null,
+                "decidedBy": {
+                  "principalId": "prn_0a1b2c3d4e5f60718293",
+                  "label": "Asha"
+                },
+                "grant": null,
+                "refusal": null
+              }
+            },
+            {
+              "why": "`refused` without `refusal`",
+              "body": {
+                "id": "acr_0123456789abcdef",
+                "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+                "system": "forge",
+                "resource": "acme/web",
+                "verbs": [
+                  "propose",
+                  "read"
+                ],
+                "reason": "review the fix to the sign-in flow",
+                "card": "https://pipeline.example.test/c/1",
+                "durationHours": 24,
+                "status": "refused",
+                "hostedOn": "superpipeline",
+                "decideBy": "2026-12-18T10:00:00.000Z",
+                "createdAt": "2026-12-17T10:00:00.000Z",
+                "decidedAt": "2026-12-17T10:05:00.000Z",
+                "decidedBy": null,
+                "grant": null,
+                "refusal": null
+              }
+            },
+            {
+              "why": "a `refusal` on an `approved` request",
+              "body": {
+                "id": "acr_0123456789abcdef",
+                "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+                "system": "forge",
+                "resource": "acme/web",
+                "verbs": [
+                  "propose",
+                  "read"
+                ],
+                "reason": "review the fix to the sign-in flow",
+                "card": "https://pipeline.example.test/c/1",
+                "durationHours": 24,
+                "status": "approved",
+                "hostedOn": "superpipeline",
+                "decideBy": "2026-12-18T10:00:00.000Z",
+                "createdAt": "2026-12-17T10:00:00.000Z",
+                "decidedAt": "2026-12-17T10:05:00.000Z",
+                "decidedBy": {
+                  "principalId": "prn_0a1b2c3d4e5f60718293",
+                  "label": "Asha"
+                },
+                "grant": {
+                  "id": "ar-0123456789ab",
+                  "expiresAt": "2026-12-18T10:05:00.000Z"
+                },
+                "refusal": "decider-not-admin"
+              }
+            },
+            {
+              "why": "`approved` without `decidedBy`",
+              "body": {
+                "id": "acr_0123456789abcdef",
+                "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+                "system": "forge",
+                "resource": "acme/web",
+                "verbs": [
+                  "propose",
+                  "read"
+                ],
+                "reason": "review the fix to the sign-in flow",
+                "card": "https://pipeline.example.test/c/1",
+                "durationHours": 24,
+                "status": "approved",
+                "hostedOn": "superpipeline",
+                "decideBy": "2026-12-18T10:00:00.000Z",
+                "createdAt": "2026-12-17T10:00:00.000Z",
+                "decidedAt": "2026-12-17T10:05:00.000Z",
+                "decidedBy": null,
+                "grant": {
+                  "id": "ar-0123456789ab",
+                  "expiresAt": "2026-12-18T10:05:00.000Z"
+                },
+                "refusal": null
+              }
+            },
+            {
+              "why": "`denied` without `decidedAt`",
+              "body": {
+                "id": "acr_0123456789abcdef",
+                "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+                "system": "forge",
+                "resource": "acme/web",
+                "verbs": [
+                  "propose",
+                  "read"
+                ],
+                "reason": "review the fix to the sign-in flow",
+                "card": "https://pipeline.example.test/c/1",
+                "durationHours": 24,
+                "status": "denied",
+                "hostedOn": "superpipeline",
+                "decideBy": "2026-12-18T10:00:00.000Z",
+                "createdAt": "2026-12-17T10:00:00.000Z",
+                "decidedAt": null,
+                "decidedBy": {
+                  "principalId": "prn_0a1b2c3d4e5f60718293",
+                  "label": "Asha"
+                },
+                "grant": null,
+                "refusal": null
+              }
+            },
+            {
+              "why": "an id `acr_123`",
+              "body": {
+                "id": "acr_123",
+                "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+                "system": "forge",
+                "resource": "acme/web",
+                "verbs": [
+                  "propose",
+                  "read"
+                ],
+                "reason": "review the fix to the sign-in flow",
+                "card": "https://pipeline.example.test/c/1",
+                "durationHours": 24,
+                "status": "pending",
+                "hostedOn": "superpipeline",
+                "decideBy": "2026-12-18T10:00:00.000Z",
+                "createdAt": "2026-12-17T10:00:00.000Z",
+                "decidedAt": null,
+                "decidedBy": null,
+                "grant": null,
+                "refusal": null
+              }
+            },
+            {
+              "why": "an id in capitals, `acr_0123456789ABCDEF`",
+              "body": {
+                "id": "acr_0123456789ABCDEF",
+                "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+                "system": "forge",
+                "resource": "acme/web",
+                "verbs": [
+                  "propose",
+                  "read"
+                ],
+                "reason": "review the fix to the sign-in flow",
+                "card": "https://pipeline.example.test/c/1",
+                "durationHours": 24,
+                "status": "pending",
+                "hostedOn": "superpipeline",
+                "decideBy": "2026-12-18T10:00:00.000Z",
+                "createdAt": "2026-12-17T10:00:00.000Z",
+                "decidedAt": null,
+                "decidedBy": null,
+                "grant": null,
+                "refusal": null
+              }
+            },
+            {
+              "why": "a status outside the five, `cancelled`",
+              "body": {
+                "id": "acr_0123456789abcdef",
+                "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+                "system": "forge",
+                "resource": "acme/web",
+                "verbs": [
+                  "propose",
+                  "read"
+                ],
+                "reason": "review the fix to the sign-in flow",
+                "card": "https://pipeline.example.test/c/1",
+                "durationHours": 24,
+                "status": "cancelled",
+                "hostedOn": "superpipeline",
+                "decideBy": "2026-12-18T10:00:00.000Z",
+                "createdAt": "2026-12-17T10:00:00.000Z",
+                "decidedAt": null,
+                "decidedBy": null,
+                "grant": null,
+                "refusal": null
+              }
+            },
+            {
+              "why": "a host other than superpipeline or accounts",
+              "body": {
+                "id": "acr_0123456789abcdef",
+                "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+                "system": "forge",
+                "resource": "acme/web",
+                "verbs": [
+                  "propose",
+                  "read"
+                ],
+                "reason": "review the fix to the sign-in flow",
+                "card": "https://pipeline.example.test/c/1",
+                "durationHours": 24,
+                "status": "pending",
+                "hostedOn": "superexchange",
+                "decideBy": "2026-12-18T10:00:00.000Z",
+                "createdAt": "2026-12-17T10:00:00.000Z",
+                "decidedAt": null,
+                "decidedBy": null,
+                "grant": null,
+                "refusal": null
+              }
+            },
+            {
+              "why": "a wildcard resource `acme/*`",
+              "body": {
+                "id": "acr_0123456789abcdef",
+                "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+                "system": "forge",
+                "resource": "acme/*",
+                "verbs": [
+                  "propose",
+                  "read"
+                ],
+                "reason": "review the fix to the sign-in flow",
+                "card": "https://pipeline.example.test/c/1",
+                "durationHours": 24,
+                "status": "pending",
+                "hostedOn": "superpipeline",
+                "decideBy": "2026-12-18T10:00:00.000Z",
+                "createdAt": "2026-12-17T10:00:00.000Z",
+                "decidedAt": null,
+                "decidedBy": null,
+                "grant": null,
+                "refusal": null
+              }
+            },
+            {
+              "why": "a `decideBy` with no offset",
+              "body": {
+                "id": "acr_0123456789abcdef",
+                "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+                "system": "forge",
+                "resource": "acme/web",
+                "verbs": [
+                  "propose",
+                  "read"
+                ],
+                "reason": "review the fix to the sign-in flow",
+                "card": "https://pipeline.example.test/c/1",
+                "durationHours": 24,
+                "status": "pending",
+                "hostedOn": "superpipeline",
+                "decideBy": "2026-12-18T10:00:00",
+                "createdAt": "2026-12-17T10:00:00.000Z",
+                "decidedAt": null,
+                "decidedBy": null,
+                "grant": null,
+                "refusal": null
+              }
+            },
+            {
+              "why": "a grant id that is not a policy id, `AR_1`",
+              "body": {
+                "id": "acr_0123456789abcdef",
+                "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+                "system": "forge",
+                "resource": "acme/web",
+                "verbs": [
+                  "propose",
+                  "read"
+                ],
+                "reason": "review the fix to the sign-in flow",
+                "card": "https://pipeline.example.test/c/1",
+                "durationHours": 24,
+                "status": "approved",
+                "hostedOn": "superpipeline",
+                "decideBy": "2026-12-18T10:00:00.000Z",
+                "createdAt": "2026-12-17T10:00:00.000Z",
+                "decidedAt": "2026-12-17T10:05:00.000Z",
+                "decidedBy": {
+                  "principalId": "prn_0a1b2c3d4e5f60718293",
+                  "label": "Asha"
+                },
+                "grant": {
+                  "id": "AR_1",
+                  "expiresAt": "2026-12-18T10:05:00.000Z"
+                },
+                "refusal": null
+              }
+            },
+            {
+              "why": "a grant with no expiry: an approval's grant always expires",
+              "body": {
+                "id": "acr_0123456789abcdef",
+                "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+                "system": "forge",
+                "resource": "acme/web",
+                "verbs": [
+                  "propose",
+                  "read"
+                ],
+                "reason": "review the fix to the sign-in flow",
+                "card": "https://pipeline.example.test/c/1",
+                "durationHours": 24,
+                "status": "approved",
+                "hostedOn": "superpipeline",
+                "decideBy": "2026-12-18T10:00:00.000Z",
+                "createdAt": "2026-12-17T10:00:00.000Z",
+                "decidedAt": "2026-12-17T10:05:00.000Z",
+                "decidedBy": {
+                  "principalId": "prn_0a1b2c3d4e5f60718293",
+                  "label": "Asha"
+                },
+                "grant": {
+                  "id": "ar-0123456789ab",
+                  "expiresAt": null
+                },
+                "refusal": null
+              }
+            },
+            {
+              "why": "a `refusal` over 200 characters",
+              "body": {
+                "id": "acr_0123456789abcdef",
+                "principal": "prn_4f1c2a9e8b7d6c5a4e3f",
+                "system": "forge",
+                "resource": "acme/web",
+                "verbs": [
+                  "propose",
+                  "read"
+                ],
+                "reason": "review the fix to the sign-in flow",
+                "card": "https://pipeline.example.test/c/1",
+                "durationHours": 24,
+                "status": "refused",
+                "hostedOn": "superpipeline",
+                "decideBy": "2026-12-18T10:00:00.000Z",
+                "createdAt": "2026-12-17T10:00:00.000Z",
+                "decidedAt": "2026-12-17T10:05:00.000Z",
+                "decidedBy": null,
+                "grant": null,
+                "refusal": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+              }
+            }
+          ]
+        }
+      }
     }
   }
 }

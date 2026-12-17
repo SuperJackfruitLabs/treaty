@@ -433,14 +433,17 @@
       "status": "contracted",
       "contract": [
         "schemas/http/accounts/plane.v1.openapi.json",
-        "fixtures/http/accounts/access-grants.v1.cases.json"
+        "fixtures/http/accounts/access-grants.v1.cases.json",
+        "fixtures/http/accounts/access-requests.v1.cases.json"
       ],
       "evidence": [
         "accounts:src/issuer/token-routes.ts",
         "accounts:src/principals/routes.ts",
         "accounts:src/policy/routes.ts",
         "agentpod:apps/hub/src/auth/org-plane/client.ts",
-        "superexchange:apps/exchange/src/board-chat/accounts.ts"
+        "superexchange:apps/exchange/src/board-chat/accounts.ts",
+        "accounts:src/policy/access-request-routes.ts",
+        "supertoolkit:internal/access/requests.go"
       ]
     },
     {

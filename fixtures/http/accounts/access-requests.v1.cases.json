@@ -1,0 +1,46 @@
+{
+  "description": "Cases for getAccessRequest's query and for the access-request/v1 digest. `query`: each body is a map of query parameter name to its values (valid: label -> map; invalid: {why, body}); checked by scripts/openapi.test.ts only for now, Go does not read it. `digest`: requests as accounts stores them, the canonical JSON their digest is taken over (resource lowercased, verbs sorted, keys sorted, no whitespace: RFC 8785) and the digest; a producer of an access-request/v1 subject must reproduce every one.",
+  "query": {
+    "valid": {
+      "the agent the request was made for": {
+        "principal": [
+          "prn_4f1c2a9e8b7d6c5a4e3f"
+        ]
+      }
+    },
+    "invalid": [
+      {
+        "why": "no principal (invalid_request)",
+        "body": {}
+      },
+      {
+        "why": "a principal that is not a principal id (invalid_request)",
+        "body": {
+          "principal": [
+            "agent-7"
+          ]
+        }
+      }
+    ]
+  },
+  "digest": [
+    {
+      "why": "the resource as the agent spelled it and the verbs in the order asked: the digest takes the lowercased resource and the sorted verbs",
+      "request": {
+        "id": "acr_0123456789abcdef",
+        "principal": "prn_00000000000000000001",
+        "system": "forge",
+        "resource": "Acme/Web",
+        "verbs": [
+          "read",
+          "propose"
+        ],
+        "durationHours": 24,
+        "reason": "review the fix",
+        "card": "https://pipeline.example.test/c/1"
+      },
+      "canonical": "{\"card\":\"https://pipeline.example.test/c/1\",\"durationHours\":24,\"id\":\"acr_0123456789abcdef\",\"principal\":\"prn_00000000000000000001\",\"reason\":\"review the fix\",\"resource\":\"acme/web\",\"schema\":\"access-request/v1\",\"system\":\"forge\",\"verbs\":[\"propose\",\"read\"]}",
+      "digest": "sha256:68783cd0d449fd1f4ad2c4f8f1e6a5f09eebc235770cc35a9a208964e9131819"
+    }
+  ]
+}

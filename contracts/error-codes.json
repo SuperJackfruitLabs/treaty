@@ -842,7 +842,8 @@
       "owner": "accounts",
       "envelope": "flat-error.v1",
       "status": 404,
-      "meaning": "No such principal visible to the caller."
+      "meaning": "No such principal visible to the caller. createAccessRequest answers it 422: the agent named in the body is not an active agent of the caller's workspace.",
+      "alsoStatus": [422]
     },
     {
       "code": "unknown_identity",
@@ -914,6 +915,48 @@
       "envelope": "flat-error.v1",
       "status": 500,
       "meaning": "The device flow's token endpoint: the approved session was gone when the credential was to be minted."
+    },
+    {
+      "code": "verb_not_grantable",
+      "owner": "accounts",
+      "envelope": "flat-error.v1",
+      "status": 422,
+      "meaning": "createAccessRequest: publish or admin asked on a git system (forge, github), where they are never granted."
+    },
+    {
+      "code": "duration_too_long",
+      "owner": "accounts",
+      "envelope": "flat-error.v1",
+      "status": 422,
+      "meaning": "createAccessRequest: durationHours past the workspace's maxHours."
+    },
+    {
+      "code": "request_key_conflict",
+      "owner": "accounts",
+      "envelope": "flat-error.v1",
+      "status": 409,
+      "meaning": "createAccessRequest: the agent's requestKey was used for a different ask."
+    },
+    {
+      "code": "already_granted",
+      "owner": "accounts",
+      "envelope": "flat-error.v1",
+      "status": 409,
+      "meaning": "createAccessRequest: an exact, unexpired grant already gives every verb asked; the body names it as grant ({source, expiresAt})."
+    },
+    {
+      "code": "too_many_pending",
+      "owner": "accounts",
+      "envelope": "flat-error.v1",
+      "status": 429,
+      "meaning": "createAccessRequest: the agent already has 5 pending access requests."
+    },
+    {
+      "code": "not_found",
+      "owner": "accounts",
+      "envelope": "flat-error.v1",
+      "status": 404,
+      "meaning": "getAccessRequest: no such request for that agent in the caller's workspace, or a malformed id."
     },
     {
       "code": "INVALID_DUE_AT",
