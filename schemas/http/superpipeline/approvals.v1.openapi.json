@@ -3,7 +3,7 @@
   "info": {
     "title": "SuperPipeline approvals",
     "version": "1",
-    "description": "The service-token routes a broker (SuperToolkit) uses to host an approval on a board and read the decision back, and the routes an automatic publisher uses to confirm a gate's approval and report its delivery. Written from SuperPipeline's apps/api/src/service-routes.ts and the board handlers it calls. Every refusal is the error.v1 envelope with the status statusForCode gives its code. Response bodies are open: a reader ignores properties it does not know."
+    "description": "The service-token routes a broker (SuperToolkit) uses to host an approval on a board and read the decision back, which Accounts also uses to host an agent's access request, and the routes an automatic publisher uses to confirm a gate's approval and report its delivery. Written from SuperPipeline's apps/api/src/service-routes.ts and the board handlers it calls. Every refusal is the error.v1 envelope with the status statusForCode gives its code. Response bodies are open: a reader ignores properties it does not know."
   },
   "x-treaty-error-envelope": "error.v1",
   "x-treaty-gate-refusals": {
@@ -36,11 +36,14 @@
       ],
       "post": {
         "operationId": "createApprovalRequest",
-        "summary": "Host a broker's approval request on the board",
-        "description": "Creates a request bound to an stk-capability/v1 subject, or returns the one this principal already created under the same requestId (200). A replay naming a different question or subject is refused with REQUEST_ID_CONFLICT. A subject that has already expired is refused with INVALID_APPROVAL_REQUEST. The board offers its own options (allow_once, deny); the caller sends none.",
+        "summary": "Host a broker's approval request, or an access request, on the board",
+        "description": "Creates a request bound to an stk-capability/v1 or an access-request/v1 subject, or returns the one this principal already created under the same requestId (200). A replay naming a different question or subject is refused with REQUEST_ID_CONFLICT. A subject that has already expired is refused with INVALID_APPROVAL_REQUEST. The board offers its own options (allow_once, deny); the caller sends none. An access-request/v1 subject needs access-requests:write and an stk-capability/v1 subject approval-requests:write; a token holding only the other is refused with FORBIDDEN. An access request is offered as allow_once, labelled Grant access, and deny.",
         "security": [
           {
             "serviceToken": ["approval-requests:write"]
+          },
+          {
+            "serviceToken": ["access-requests:write"]
           }
         ],
         "x-treaty-error-codes": [
@@ -113,13 +116,16 @@
       "get": {
         "operationId": "readApprovalRequest",
         "summary": "Read a broker approval request's decision back",
-        "description": "Any service principal holding approval-requests:read or approval-requests:write reads it, not only its creator. The body is the view itself, not wrapped.",
+        "description": "Any service principal holding approval-requests:read, approval-requests:write or access-requests:write reads it, not only its creator. The body is the view itself, not wrapped.",
         "security": [
           {
             "serviceToken": ["approval-requests:read"]
           },
           {
             "serviceToken": ["approval-requests:write"]
+          },
+          {
+            "serviceToken": ["access-requests:write"]
           }
         ],
         "x-treaty-error-codes": [
@@ -380,7 +386,7 @@
     "schemas": {
       "Expiry": {
         "type": "string",
-        "description": "An RFC 3339 date-time with seconds and an explicit offset (2030-01-02T03:04:05Z, 2030-01-02T08:34:05.5+05:30). The same form as dev.superpipeline.question.v2's subject.expires_at, minus null: an stk-capability/v1 subject always expires.",
+        "description": "An RFC 3339 date-time with seconds and an explicit offset (2030-01-02T03:04:05Z, 2030-01-02T08:34:05.5+05:30). The same form as dev.superpipeline.question.v2's subject.expires_at, minus null: an stk-capability/v1 or access-request/v1 subject always expires.",
         "format": "date-time",
         "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(\\.\\d+)?(Z|[+-]([01]\\d|2[0-3]):[0-5]\\d)$"
       },
@@ -488,6 +494,51 @@
           }
         }
       },
+      "AccessRequestSubject": {
+        "type": "object",
+        "description": "An access request's subject, posted by Accounts for one agent's request for access (accounts' createAccessRequest): `id` is the request's id (`acr_` and 16 lowercase hex), `expires_at` its decision deadline, and the preview what the person grants. Strict, as the board parses it. Always revision 1. The board compares the digest byte for byte; Accounts computes it: The digest is `sha256:` and the hex SHA-256 of the RFC 8785 canonical JSON of `{schema, id, principal, system, resource (lowercased), verbs (sorted), durationHours, reason, card}`. A grant written from an approval expires `durationHours` after `decidedAt`.",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "id",
+          "digest",
+          "revision",
+          "expires_at",
+          "preview",
+          "preview_complete"
+        ],
+        "properties": {
+          "schema": {
+            "const": "access-request/v1"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "digest": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "revision": {
+            "const": 1
+          },
+          "expires_at": {
+            "$ref": "#/components/schemas/Expiry"
+          },
+          "preview": {
+            "type": "array",
+            "maxItems": 64,
+            "items": {
+              "$ref": "#/components/schemas/PreviewBlock"
+            }
+          },
+          "preview_complete": {
+            "type": "boolean"
+          }
+        }
+      },
       "CreateApprovalRequest": {
         "type": "object",
         "description": "Other top-level properties are ignored.",
@@ -505,7 +556,14 @@
             "pattern": "^\\s*\\S(?:[\\s\\S]{0,998}\\S)?\\s*$"
           },
           "subject": {
-            "$ref": "#/components/schemas/StkCapabilitySubject"
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StkCapabilitySubject"
+              },
+              {
+                "$ref": "#/components/schemas/AccessRequestSubject"
+              }
+            ]
           }
         }
       },

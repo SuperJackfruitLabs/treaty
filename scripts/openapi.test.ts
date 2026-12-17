@@ -448,6 +448,77 @@ describe("accounts plane: access requests", () => {
   });
 });
 
+describe("superpipeline approvals: the access-request subject", () => {
+  const path = "schemas/http/superpipeline/approvals.v1.openapi.json";
+  const api = openApi(bundle, path);
+  const raw = bundle.files.get(path);
+  const cases = bundle.files.get(
+    "fixtures/http/superpipeline/approvals.v1.cases.json",
+  );
+  const ops =
+    isRecord(cases) && isRecord(cases.operations) ? cases.operations : {};
+  const create = ops.createApprovalRequest;
+  const request = isRecord(create) ? create.request : undefined;
+
+  test("an access-request/v1 subject is taken, a later schema is not", () => {
+    if (!isCases(request)) throw new Error("no cases");
+    const valid = Object.values(request.valid).filter(
+      (b) => schemaOf(b) === "access-request/v1",
+    );
+    expect(valid.length).toBeGreaterThan(0);
+    for (const b of valid)
+      expect(
+        validateRequest(bundle, api, "createApprovalRequest", b).errors,
+      ).toEqual([]);
+    const later = request.invalid.filter(
+      (c) => schemaOf(c.body) === "access-request/v2",
+    );
+    expect(later.length).toBe(1);
+    for (const c of later)
+      expect(
+        validateRequest(bundle, api, "createApprovalRequest", c.body).valid,
+      ).toBe(false);
+  });
+
+  test("CreateApprovalRequest.subject is one of the two subjects", () => {
+    const schemas =
+      isRecord(raw) &&
+      isRecord(raw.components) &&
+      isRecord(raw.components.schemas)
+        ? raw.components.schemas
+        : {};
+    const body = schemas.CreateApprovalRequest;
+    const subject =
+      isRecord(body) && isRecord(body.properties)
+        ? body.properties.subject
+        : undefined;
+    expect(subject).toEqual({
+      oneOf: [
+        { $ref: "#/components/schemas/StkCapabilitySubject" },
+        { $ref: "#/components/schemas/AccessRequestSubject" },
+      ],
+    });
+    const access = schemas.AccessRequestSubject;
+    const props =
+      isRecord(access) && isRecord(access.properties) ? access.properties : {};
+    expect(props.schema).toEqual({ const: "access-request/v1" });
+    expect(props.revision).toEqual({ const: 1 });
+  });
+
+  test("an access-request subject is posted only with access-requests:write", () => {
+    const paths = isRecord(raw) && isRecord(raw.paths) ? raw.paths : {};
+    const item = paths["/v1/boards/{boardId}/approval-requests"];
+    const post = isRecord(item) && isRecord(item.post) ? item.post : {};
+    expect(post.security).toEqual([
+      { serviceToken: ["approval-requests:write"] },
+      { serviceToken: ["access-requests:write"] },
+    ]);
+    expect(String(post.description)).toContain(
+      "An access-request/v1 subject needs access-requests:write and an stk-capability/v1 subject approval-requests:write; a token holding only the other is refused with FORBIDDEN.",
+    );
+  });
+});
+
 describe("superpipeline claim reasons", () => {
   const sentence =
     "`access_denied`: the workspace does not let the claimant propose on a repository the card writes to. `access_unavailable`: the board could not get that answer.";
@@ -494,6 +565,12 @@ function holdCases(
     expect([l, validate(body).errors]).toEqual([l, []]);
   for (const { why, body } of cases.invalid)
     expect([why, validate(body).valid]).toEqual([why, false]);
+}
+
+function schemaOf(body: unknown): unknown {
+  return isRecord(body) && isRecord(body.subject)
+    ? body.subject.schema
+    : undefined;
 }
 
 function resourcesOf(body: unknown): unknown[] {

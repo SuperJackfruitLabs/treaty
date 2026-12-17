@@ -406,14 +406,15 @@
       "id": "superpipeline.approvals",
       "title": "Hosted approval requests and gated publishing",
       "owner": "superpipeline",
-      "consumers": ["supertoolkit"],
+      "consumers": ["supertoolkit", "accounts"],
       "kind": "http",
       "status": "contracted",
       "contract": ["schemas/http/superpipeline/approvals.v1.openapi.json"],
       "evidence": [
         "superpipeline:apps/api/src/board/approval-requests.ts",
         "supertoolkit:internal/approval/hosted_http.go",
-        "supertoolkit:internal/approval/publisher.go"
+        "supertoolkit:internal/approval/publisher.go",
+        "accounts:src/policy/access-request-hosting.ts"
       ]
     },
     {

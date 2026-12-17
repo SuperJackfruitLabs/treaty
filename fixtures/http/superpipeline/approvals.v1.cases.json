@@ -438,6 +438,70 @@
               ],
               "preview_complete": true
             }
+          },
+          "an access request from accounts": {
+            "requestId": "acr_0123456789abcdef",
+            "question": "Grant coder-7 propose, read on forge:Acme/Web for 24h?",
+            "subject": {
+              "schema": "access-request/v1",
+              "id": "acr_0123456789abcdef",
+              "digest": "sha256:68783cd0d449fd1f4ad2c4f8f1e6a5f09eebc235770cc35a9a208964e9131819",
+              "revision": 1,
+              "expires_at": "2026-12-18T10:00:00.000Z",
+              "preview": [
+                {
+                  "type": "field",
+                  "label": "Agent",
+                  "value": "coder-7 (prn_00000000000000000001)"
+                },
+                {
+                  "type": "field",
+                  "label": "System",
+                  "value": "forge"
+                },
+                {
+                  "type": "field",
+                  "label": "Resource",
+                  "value": "Acme/Web"
+                },
+                {
+                  "type": "field",
+                  "label": "Access",
+                  "value": "propose, read"
+                },
+                {
+                  "type": "field",
+                  "label": "For",
+                  "value": "24 hours after approval"
+                },
+                {
+                  "type": "link",
+                  "label": "Card",
+                  "url": "https://pipeline.example.test/c/1"
+                },
+                {
+                  "type": "field",
+                  "label": "Requested via",
+                  "value": "access-requests"
+                },
+                {
+                  "type": "field",
+                  "label": "Decide by",
+                  "value": "2026-12-18T10:00:00.000Z"
+                },
+                {
+                  "type": "field",
+                  "label": "Request id",
+                  "value": "acr_0123456789abcdef"
+                },
+                {
+                  "type": "text",
+                  "label": "Reason",
+                  "text": "review the fix"
+                }
+              ],
+              "preview_complete": true
+            }
           }
         },
         "invalid": [
@@ -2160,6 +2224,275 @@
             "body": [
               "requestId"
             ]
+          },
+          {
+            "why": "an access-request subject of a later schema, access-request/v2",
+            "body": {
+              "requestId": "acr_0123456789abcdef",
+              "question": "Grant coder-7 propose, read on forge:Acme/Web for 24h?",
+              "subject": {
+                "schema": "access-request/v2",
+                "id": "acr_0123456789abcdef",
+                "digest": "sha256:68783cd0d449fd1f4ad2c4f8f1e6a5f09eebc235770cc35a9a208964e9131819",
+                "revision": 1,
+                "expires_at": "2026-12-18T10:00:00.000Z",
+                "preview": [
+                  {
+                    "type": "field",
+                    "label": "Agent",
+                    "value": "coder-7 (prn_00000000000000000001)"
+                  },
+                  {
+                    "type": "field",
+                    "label": "System",
+                    "value": "forge"
+                  },
+                  {
+                    "type": "field",
+                    "label": "Resource",
+                    "value": "Acme/Web"
+                  },
+                  {
+                    "type": "field",
+                    "label": "Access",
+                    "value": "propose, read"
+                  },
+                  {
+                    "type": "field",
+                    "label": "For",
+                    "value": "24 hours after approval"
+                  },
+                  {
+                    "type": "link",
+                    "label": "Card",
+                    "url": "https://pipeline.example.test/c/1"
+                  },
+                  {
+                    "type": "field",
+                    "label": "Requested via",
+                    "value": "access-requests"
+                  },
+                  {
+                    "type": "field",
+                    "label": "Decide by",
+                    "value": "2026-12-18T10:00:00.000Z"
+                  },
+                  {
+                    "type": "field",
+                    "label": "Request id",
+                    "value": "acr_0123456789abcdef"
+                  },
+                  {
+                    "type": "text",
+                    "label": "Reason",
+                    "text": "review the fix"
+                  }
+                ],
+                "preview_complete": true
+              }
+            }
+          },
+          {
+            "why": "an access-request subject at revision 2: a changed request is a new request",
+            "body": {
+              "requestId": "acr_0123456789abcdef",
+              "question": "Grant coder-7 propose, read on forge:Acme/Web for 24h?",
+              "subject": {
+                "schema": "access-request/v1",
+                "id": "acr_0123456789abcdef",
+                "digest": "sha256:68783cd0d449fd1f4ad2c4f8f1e6a5f09eebc235770cc35a9a208964e9131819",
+                "revision": 2,
+                "expires_at": "2026-12-18T10:00:00.000Z",
+                "preview": [
+                  {
+                    "type": "field",
+                    "label": "Agent",
+                    "value": "coder-7 (prn_00000000000000000001)"
+                  },
+                  {
+                    "type": "field",
+                    "label": "System",
+                    "value": "forge"
+                  },
+                  {
+                    "type": "field",
+                    "label": "Resource",
+                    "value": "Acme/Web"
+                  },
+                  {
+                    "type": "field",
+                    "label": "Access",
+                    "value": "propose, read"
+                  },
+                  {
+                    "type": "field",
+                    "label": "For",
+                    "value": "24 hours after approval"
+                  },
+                  {
+                    "type": "link",
+                    "label": "Card",
+                    "url": "https://pipeline.example.test/c/1"
+                  },
+                  {
+                    "type": "field",
+                    "label": "Requested via",
+                    "value": "access-requests"
+                  },
+                  {
+                    "type": "field",
+                    "label": "Decide by",
+                    "value": "2026-12-18T10:00:00.000Z"
+                  },
+                  {
+                    "type": "field",
+                    "label": "Request id",
+                    "value": "acr_0123456789abcdef"
+                  },
+                  {
+                    "type": "text",
+                    "label": "Reason",
+                    "text": "review the fix"
+                  }
+                ],
+                "preview_complete": true
+              }
+            }
+          },
+          {
+            "why": "an access-request subject with a property the board does not know",
+            "body": {
+              "requestId": "acr_0123456789abcdef",
+              "question": "Grant coder-7 propose, read on forge:Acme/Web for 24h?",
+              "subject": {
+                "schema": "access-request/v1",
+                "id": "acr_0123456789abcdef",
+                "digest": "sha256:68783cd0d449fd1f4ad2c4f8f1e6a5f09eebc235770cc35a9a208964e9131819",
+                "revision": 1,
+                "expires_at": "2026-12-18T10:00:00.000Z",
+                "preview": [
+                  {
+                    "type": "field",
+                    "label": "Agent",
+                    "value": "coder-7 (prn_00000000000000000001)"
+                  },
+                  {
+                    "type": "field",
+                    "label": "System",
+                    "value": "forge"
+                  },
+                  {
+                    "type": "field",
+                    "label": "Resource",
+                    "value": "Acme/Web"
+                  },
+                  {
+                    "type": "field",
+                    "label": "Access",
+                    "value": "propose, read"
+                  },
+                  {
+                    "type": "field",
+                    "label": "For",
+                    "value": "24 hours after approval"
+                  },
+                  {
+                    "type": "link",
+                    "label": "Card",
+                    "url": "https://pipeline.example.test/c/1"
+                  },
+                  {
+                    "type": "field",
+                    "label": "Requested via",
+                    "value": "access-requests"
+                  },
+                  {
+                    "type": "field",
+                    "label": "Decide by",
+                    "value": "2026-12-18T10:00:00.000Z"
+                  },
+                  {
+                    "type": "field",
+                    "label": "Request id",
+                    "value": "acr_0123456789abcdef"
+                  },
+                  {
+                    "type": "text",
+                    "label": "Reason",
+                    "text": "review the fix"
+                  }
+                ],
+                "preview_complete": true,
+                "grant": "ar-0123456789ab"
+              }
+            }
+          },
+          {
+            "why": "an access-request subject with a null expiry: an access request always has a deadline",
+            "body": {
+              "requestId": "acr_0123456789abcdef",
+              "question": "Grant coder-7 propose, read on forge:Acme/Web for 24h?",
+              "subject": {
+                "schema": "access-request/v1",
+                "id": "acr_0123456789abcdef",
+                "digest": "sha256:68783cd0d449fd1f4ad2c4f8f1e6a5f09eebc235770cc35a9a208964e9131819",
+                "revision": 1,
+                "expires_at": null,
+                "preview": [
+                  {
+                    "type": "field",
+                    "label": "Agent",
+                    "value": "coder-7 (prn_00000000000000000001)"
+                  },
+                  {
+                    "type": "field",
+                    "label": "System",
+                    "value": "forge"
+                  },
+                  {
+                    "type": "field",
+                    "label": "Resource",
+                    "value": "Acme/Web"
+                  },
+                  {
+                    "type": "field",
+                    "label": "Access",
+                    "value": "propose, read"
+                  },
+                  {
+                    "type": "field",
+                    "label": "For",
+                    "value": "24 hours after approval"
+                  },
+                  {
+                    "type": "link",
+                    "label": "Card",
+                    "url": "https://pipeline.example.test/c/1"
+                  },
+                  {
+                    "type": "field",
+                    "label": "Requested via",
+                    "value": "access-requests"
+                  },
+                  {
+                    "type": "field",
+                    "label": "Decide by",
+                    "value": "2026-12-18T10:00:00.000Z"
+                  },
+                  {
+                    "type": "field",
+                    "label": "Request id",
+                    "value": "acr_0123456789abcdef"
+                  },
+                  {
+                    "type": "text",
+                    "label": "Reason",
+                    "text": "review the fix"
+                  }
+                ],
+                "preview_complete": true
+              }
+            }
           }
         ]
       },
