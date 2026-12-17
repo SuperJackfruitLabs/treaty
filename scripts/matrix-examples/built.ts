@@ -193,6 +193,58 @@ export function built(out: Examples): void {
       }),
     ),
   );
+  add(
+    "dev.superpipeline.question.v2",
+    "an access request",
+    questionV2Content(
+      question({
+        cardId: "",
+        runId: "",
+        stageKey: "",
+        cardTitle: "Access request",
+        elicitationId: "apr_0e7b3a9c51d24f68",
+        approvalRequestId: "apr_0e7b3a9c51d24f68",
+        agentId: "prn_00000000000000000002",
+        question: "Grant coder-7 propose, read on forge:acme/web for 24h?",
+        options: [
+          {
+            id: "allow_once",
+            label: "Grant access",
+            meaning: "approve",
+            scope: "once",
+            requires: "workspace-admin",
+          },
+          { id: "deny", label: "Deny", meaning: "reject", scope: "once" },
+        ],
+        approvalSubject: {
+          ...post,
+          id: "acr_0123456789abcdef",
+          schema: "access-request/v1",
+          digest:
+            "sha256:68783cd0d449fd1f4ad2c4f8f1e6a5f09eebc235770cc35a9a208964e9131819",
+          expiresAt: "2026-12-18T10:00:00.000Z",
+          preview: [
+            {
+              type: "field",
+              label: "Agent",
+              value: "coder-7 (prn_00000000000000000001)",
+            },
+            { type: "field", label: "System", value: "forge" },
+            { type: "field", label: "Resource", value: "acme/web" },
+            { type: "field", label: "Access", value: "propose, read" },
+            { type: "field", label: "For", value: "24 hours after approval" },
+            {
+              type: "link",
+              label: "Card",
+              url: "https://pipeline.example.test/c/1",
+            },
+            { type: "field", label: "Requested via", value: "access-requests" },
+            { type: "text", label: "Reason", text: "review the fix" },
+          ],
+        },
+      }),
+    ),
+  );
 
   add(
     "dev.superpipeline.delivery.v2",

@@ -116,3 +116,40 @@ describe("schemas/matrix", () => {
     }
   }
 });
+
+describe("dev.superpipeline.question.v2: an access request", () => {
+  const examples = corpus.schemas["dev.superpipeline.question.v2"];
+
+  test("is a hosted approval request, offered as Grant access", () => {
+    const c: unknown = examples?.valid["built: an access request"];
+    expect(c).toMatchObject({
+      card_id: "",
+      approval_request_id: "apr_0e7b3a9c51d24f68",
+      subject: { schema: "access-request/v1" },
+      options: [
+        {
+          id: "allow_once",
+          label: "Grant access",
+          requires: "workspace-admin",
+        },
+        { id: "deny" },
+      ],
+    });
+    const body =
+      typeof c === "object" && c !== null && "body" in c ? String(c.body) : "";
+    expect(body.split("\n")[0]).toBe(
+      "An access request is waiting on a workspace owner or admin.",
+    );
+  });
+
+  test("with a subject of another schema is refused by the schema", () => {
+    expect(
+      (examples?.invalid ?? []).some(
+        (c) =>
+          c.refusedBy === "schema" &&
+          c.why ===
+            "an access request whose subject is of another schema, other/v1",
+      ),
+    ).toBe(true);
+  });
+});

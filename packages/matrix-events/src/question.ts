@@ -212,8 +212,8 @@ export const SUBJECT_QUESTION_NOTE =
   "This approves an exact operation. Approve it in an updated app, which shows what it does, or on the board. A reply here can only decline it.";
 
 /**
- * Is this a SuperToolkit approval request hosted on the board (charter: "Waiting cards and broker
- * approvals reach chat" §3)? It belongs to no card, run or stage: the board sends them empty, and
+ * Is this an approval request hosted on the board (charter: "Waiting cards and broker approvals
+ * reach chat" §3): a SuperToolkit approval request, or an agent's access request? It belongs to no card, run or stage: the board sends them empty, and
  * names the request in `approvalRequestId`. Either is enough here — a question with no card can
  * be described only by what it asks, never as a card at a stage.
  */
@@ -226,6 +226,9 @@ export function isApprovalRequest(
   );
 }
 
+/** The subject schema of an agent's access request, which Accounts hosts on the board. */
+const ACCESS_REQUEST_SCHEMA = "access-request/v1";
+
 /** What a stock client reads under an approval request, after its choices. */
 export const APPROVAL_REQUEST_NOTE =
   "Only workspace owners and admins can allow this. Allow it in an updated app, which shows exactly what it does. A reply here can only deny it.";
@@ -237,7 +240,9 @@ export const APPROVAL_REQUEST_NOTE =
 function approvalRequestProse(d: ElicitationPendingDelivery): string {
   const subject = questionSubjectV2(d);
   const head =
-    "A SuperToolkit approval request is waiting on a workspace owner or admin.";
+    subject?.schema === ACCESS_REQUEST_SCHEMA
+      ? "An access request is waiting on a workspace owner or admin."
+      : "A SuperToolkit approval request is waiting on a workspace owner or admin.";
   const asked = d.question.trim();
   const preview = subject ? previewMarkdown(subject.preview) : "";
   const shown = !subject

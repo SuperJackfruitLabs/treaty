@@ -15078,6 +15078,88 @@
             "preview_complete": true
           },
           "approval_request_id": "apr_5d2e9c41"
+        },
+        "built: an access request": {
+          "msgtype": "m.text",
+          "body": "An access request is waiting on a workspace owner or admin.\n\nGrant coder-7 propose, read on forge:acme/web for 24h?\n\nAgent: coder-7 (prn_00000000000000000001)\n\nSystem: forge\n\nResource: acme/web\n\nAccess: propose, read\n\nFor: 24 hours after approval\n\nCard: <https://pipeline.example.test/c/1>\n\nRequested via: access-requests\n\nReason:\n```\nreview the fix\n```\n\n1. Grant access\n2. Deny\n\nOnly workspace owners and admins can allow this. Allow it in an updated app, which shows exactly what it does. A reply here can only deny it.",
+          "suite_event_type": "dev.superpipeline.question.v2",
+          "schema_version": 1,
+          "elicitation_id": "apr_0e7b3a9c51d24f68",
+          "board_id": "brd_7c1f",
+          "card_id": "",
+          "run_id": "",
+          "stage_key": "",
+          "card_title": "Access request",
+          "asked_by": "prn_00000000000000000002",
+          "question": "Grant coder-7 propose, read on forge:acme/web for 24h?",
+          "options": [
+            {
+              "id": "allow_once",
+              "label": "Grant access",
+              "meaning": "approve",
+              "needs_comment": false,
+              "scope": "once",
+              "requires": "workspace-admin"
+            },
+            {
+              "id": "deny",
+              "label": "Deny",
+              "meaning": "reject",
+              "needs_comment": false,
+              "scope": "once"
+            }
+          ],
+          "subject": {
+            "id": "acr_0123456789abcdef",
+            "digest": "sha256:68783cd0d449fd1f4ad2c4f8f1e6a5f09eebc235770cc35a9a208964e9131819",
+            "schema": "access-request/v1",
+            "revision": 1,
+            "expires_at": "2026-12-18T10:00:00.000Z",
+            "preview": [
+              {
+                "type": "field",
+                "label": "Agent",
+                "value": "coder-7 (prn_00000000000000000001)"
+              },
+              {
+                "type": "field",
+                "label": "System",
+                "value": "forge"
+              },
+              {
+                "type": "field",
+                "label": "Resource",
+                "value": "acme/web"
+              },
+              {
+                "type": "field",
+                "label": "Access",
+                "value": "propose, read"
+              },
+              {
+                "type": "field",
+                "label": "For",
+                "value": "24 hours after approval"
+              },
+              {
+                "type": "link",
+                "label": "Card",
+                "url": "https://pipeline.example.test/c/1"
+              },
+              {
+                "type": "field",
+                "label": "Requested via",
+                "value": "access-requests"
+              },
+              {
+                "type": "text",
+                "label": "Reason",
+                "text": "review the fix"
+              }
+            ],
+            "preview_complete": true
+          },
+          "approval_request_id": "apr_0e7b3a9c51d24f68"
         }
       },
       "invalid": [
@@ -16503,6 +16585,92 @@
             "question": "The tests need network access. May I run them?",
             "options": [],
             "deep_link": "https://superpipeline.dev/b/brd_7c1f/c/crd_51d0"
+          }
+        },
+        {
+          "why": "an access request whose subject is of another schema, other/v1",
+          "refusedBy": "schema",
+          "body": {
+            "msgtype": "m.text",
+            "body": "An access request is waiting on a workspace owner or admin.\n\nGrant coder-7 propose, read on forge:acme/web for 24h?\n\nAgent: coder-7 (prn_00000000000000000001)\n\nSystem: forge\n\nResource: acme/web\n\nAccess: propose, read\n\nFor: 24 hours after approval\n\nCard: <https://pipeline.example.test/c/1>\n\nRequested via: access-requests\n\nReason:\n```\nreview the fix\n```\n\n1. Grant access\n2. Deny\n\nOnly workspace owners and admins can allow this. Allow it in an updated app, which shows exactly what it does. A reply here can only deny it.",
+            "suite_event_type": "dev.superpipeline.question.v2",
+            "schema_version": 1,
+            "elicitation_id": "apr_0e7b3a9c51d24f68",
+            "board_id": "brd_7c1f",
+            "card_id": "",
+            "run_id": "",
+            "stage_key": "",
+            "card_title": "Access request",
+            "asked_by": "prn_00000000000000000002",
+            "question": "Grant coder-7 propose, read on forge:acme/web for 24h?",
+            "options": [
+              {
+                "id": "allow_once",
+                "label": "Grant access",
+                "meaning": "approve",
+                "needs_comment": false,
+                "scope": "once",
+                "requires": "workspace-admin"
+              },
+              {
+                "id": "deny",
+                "label": "Deny",
+                "meaning": "reject",
+                "needs_comment": false,
+                "scope": "once"
+              }
+            ],
+            "subject": {
+              "id": "acr_0123456789abcdef",
+              "digest": "sha256:68783cd0d449fd1f4ad2c4f8f1e6a5f09eebc235770cc35a9a208964e9131819",
+              "schema": "other/v1",
+              "revision": 1,
+              "expires_at": "2026-12-18T10:00:00.000Z",
+              "preview": [
+                {
+                  "type": "field",
+                  "label": "Agent",
+                  "value": "coder-7 (prn_00000000000000000001)"
+                },
+                {
+                  "type": "field",
+                  "label": "System",
+                  "value": "forge"
+                },
+                {
+                  "type": "field",
+                  "label": "Resource",
+                  "value": "acme/web"
+                },
+                {
+                  "type": "field",
+                  "label": "Access",
+                  "value": "propose, read"
+                },
+                {
+                  "type": "field",
+                  "label": "For",
+                  "value": "24 hours after approval"
+                },
+                {
+                  "type": "link",
+                  "label": "Card",
+                  "url": "https://pipeline.example.test/c/1"
+                },
+                {
+                  "type": "field",
+                  "label": "Requested via",
+                  "value": "access-requests"
+                },
+                {
+                  "type": "text",
+                  "label": "Reason",
+                  "text": "review the fix"
+                }
+              ],
+              "preview_complete": true
+            },
+            "approval_request_id": "apr_0e7b3a9c51d24f68"
           }
         }
       ]

@@ -149,6 +149,17 @@ export function derivedInvalid(out: Examples): void {
     body: { ...linked, references: [ref, ref] },
   });
 
+  // An approval request with no card is bound to one of the two hosted subjects, nothing else.
+  const access = firstValid(
+    "dev.superpipeline.question.v2",
+    (v) => subjectOf(v)?.schema === "access-request/v1",
+  );
+  bad(
+    "dev.superpipeline.question.v2",
+    "an access request whose subject is of another schema, other/v1",
+    { ...access, subject: { ...subjectOf(access), schema: "other/v1" } },
+  );
+
   const consoleLinked = firstValid(
     "dev.agentpod.permission.v2",
     (v) => typeof v.deep_link === "string",
