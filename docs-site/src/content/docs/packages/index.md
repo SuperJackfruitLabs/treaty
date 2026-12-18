@@ -3,7 +3,7 @@ title: Which package
 description: "The six @superjackfruitlabs/treaty-* packages on npm, what each holds, and when to use it."
 ---
 
-Treaty gives you six MIT packages, all published together at the version of each release (v0.0.30
+Treaty gives you six MIT packages, all published together at the version of each release (v0.0.31
 today). Choose the boundary you need from the table below, then pin its exact version.
 
 | You want to | Use |
@@ -17,7 +17,7 @@ today). Choose the boundary you need from the table below, then pin its exact ve
 | Do any of that from Go: validate against a schema or an HTTP body, or run treaty's cases through your own parser | the Go module, [`github.com/SuperJackfruitLabs/treaty`](/packages/go/) |
 
 ```sh
-npm install @superjackfruitlabs/treaty-cloudevents@0.0.30
+npm install @superjackfruitlabs/treaty-cloudevents@0.0.31
 ```
 
 That command gives your project the CloudEvents codec and types at the same version this page
